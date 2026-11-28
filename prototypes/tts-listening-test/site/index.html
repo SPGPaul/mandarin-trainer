@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- THROWAWAY. Wayfinder ticket: "TTS listening test". Blind comparison; the label-to-engine mapping is only revealed in the copied result. -->
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stimmen-Test</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1d1f;--mute:#6b6b70;--line:#e2dfd8;--accent:#d23f31;--sel:#fdeee9}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1f1f23;--ink:#f2f2f2;--mute:#a0a0a8;--line:#34343a;--accent:#ff6b5b;--sel:#3a2320}}
+*{box-sizing:border-box}body{margin:0 auto;max-width:640px;padding:16px 16px 60px;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+h1{font-size:22px;margin:6px 0}h2{font-size:17px;margin:22px 0 8px}.mute{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.hz{font-size:26px}.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;cursor:pointer}
+button.play.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.stars button{padding:4px 7px;border:none;background:none;font-size:20px;color:var(--line)}.stars button.on{color:#e0a100}
+.cta{width:100%;background:var(--accent);color:#fff;border:none;padding:13px;font-weight:700;margin-top:10px}
+input,textarea{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.tag{font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+</style></head><body>
+<h1>Stimmen-Test</h1>
+<div class="mute">Hör dir jede Zeile mit allen Stimmen an (am besten mit Kopfhörern). Bewerte unten jede Stimme und wähle deinen Favoriten. Die Namen der Stimmen sind absichtlich versteckt. Am Ende „Ergebnis kopieren“ und an Paul schicken.</div>
+<div class="card"><label class="mute">Dein Name</label><input id="who" placeholder="z. B. Paul"></div>
+<div id="clips"></div>
+<h2>Deine Bewertung</h2>
+<div class="card"><table id="rate"></table>
+<div class="mute" style="margin-top:8px">Natürlich = klingt wie ein Mensch · Töne = die vier Töne klar unterscheidbar (siehe „Ton“-Zeilen)</div></div>
+<div class="card"><label class="mute">Favorit</label><div class="row" id="fav"></div>
+<label class="mute" style="display:block;margin-top:10px">Anmerkungen (optional)</label><textarea id="notes" rows="3"></textarea></div>
+<button class="cta" id="copy">Ergebnis kopieren</button>
+<script>
+const D = {"clips": [{"id": "w-shui", "group": "Wort", "hz": "水", "py": "shuǐ", "de": "Wasser"}, {"id": "w-cha", "group": "Wort", "hz": "茶", "py": "chá", "de": "Tee"}, {"id": "w-zhege", "group": "Wort", "hz": "这个", "py": "zhège", "de": "dieses hier"}, {"id": "w-maidan", "group": "Phrase", "hz": "买单", "py": "mǎidān", "de": "Die Rechnung, bitte"}, {"id": "w-bula", "group": "Phrase", "hz": "不辣", "py": "bú là", "de": "nicht scharf"}, {"id": "w-xiexie", "group": "Phrase", "hz": "谢谢", "py": "xièxie", "de": "Danke"}, {"id": "w-nihao", "group": "Phrase", "hz": "你好", "py": "nǐ hǎo", "de": "Hallo"}, {"id": "w-chuzuche", "group": "Wort", "hz": "出租车", "py": "chūzūchē", "de": "Taxi"}, {"id": "w-duoshaoqian", "group": "Phrase", "hz": "多少钱", "py": "duōshao qián", "de": "Wie viel kostet das?"}, {"id": "s-1", "group": "Satz", "hz": "你好！我要这个。", "py": "Nǐ hǎo! Wǒ yào zhège.", "de": "Hallo! Ich möchte das hier."}, {"id": "s-2", "group": "Satz", "hz": "不辣，谢谢。我要茶。", "py": "Bú là, xièxie. Wǒ yào chá.", "de": "Nicht scharf, danke. Ich möchte Tee."}, {"id": "s-3", "group": "Satz", "hz": "请问，厕所在哪儿？", "py": "Qǐngwèn, cèsuǒ zài nǎr?", "de": "Entschuldigung, wo ist die Toilette?"}, {"id": "s-4", "group": "Satz", "hz": "这个多少钱？", "py": "Zhège duōshao qián?", "de": "Wie viel kostet das?"}, {"id": "s-5", "group": "Satz", "hz": "我是德国人。", "py": "Wǒ shì Déguó rén.", "de": "Ich bin Deutsche(r)."}, {"id": "t-ma1", "group": "Ton", "hz": "妈", "py": "mā (1. Ton)", "de": "Mama"}, {"id": "t-ma2", "group": "Ton", "hz": "麻", "py": "má (2. Ton)", "de": "Hanf / taub"}, {"id": "t-ma3", "group": "Ton", "hz": "马", "py": "mǎ (3. Ton)", "de": "Pferd"}, {"id": "t-ma4", "group": "Ton", "hz": "骂", "py": "mà (4. Ton)", "de": "schimpfen"}, {"id": "t-cha", "group": "Ton", "hz": "茶", "py": "chá (2. Ton)", "de": "Tee"}, {"id": "t-mai", "group": "Ton", "hz": "买", "py": "mǎi (3. Ton)", "de": "kaufen"}, {"id": "t-la", "group": "Ton", "hz": "辣", "py": "là (4. Ton)", "de": "scharf"}, {"id": "a-xing", "group": "Mehrdeutig", "hz": "行", "py": "erwartet: xíng (allein) – oder háng?", "de": "gehen / okay"}, {"id": "a-yinhang", "group": "Mehrdeutig", "hz": "银行", "py": "yínháng", "de": "Bank"}, {"id": "a-chang", "group": "Mehrdeutig", "hz": "长", "py": "erwartet: cháng (allein) – oder zhǎng?", "de": "lang"}, {"id": "a-changcheng", "group": "Mehrdeutig", "hz": "长城", "py": "Chángchéng", "de": "Große Mauer"}, {"id": "a-chang-forced", "group": "Erzwungen", "hz": "长", "py": "cháng (erzwungen)", "de": "lang"}, {"id": "a-xing-forced", "group": "Erzwungen", "hz": "行", "py": "xíng (erzwungen)", "de": "gehen / okay"}, {"id": "w-bula-forced", "group": "Erzwungen", "hz": "不辣", "py": "bú là (Tonänderung erzwungen)", "de": "nicht scharf"}], "voices": [{"label": "Stimme A", "key": "melo-zh", "files": {"a-chang": "a-chang.wav", "a-changcheng": "a-changcheng.wav", "a-xing": "a-xing.wav", "a-yinhang": "a-yinhang.wav", "s-1": "s-1.wav", "s-2": "s-2.wav", "s-3": "s-3.wav", "s-4": "s-4.wav", "s-5": "s-5.wav", "t-cha": "t-cha.wav", "t-la": "t-la.wav", "t-ma1": "t-ma1.wav", "t-ma2": "t-ma2.wav", "t-ma3": "t-ma3.wav", "t-ma4": "t-ma4.wav", "t-mai": "t-mai.wav", "w-bula": "w-bula.wav", "w-cha": "w-cha.wav", "w-chuzuche": "w-chuzuche.wav", "w-duoshaoqian": "w-duoshaoqian.wav", "w-maidan": "w-maidan.wav", "w-nihao": "w-nihao.wav", "w-shui": "w-shui.wav", "w-xiexie": "w-xiexie.wav", "w-zhege": "w-zhege.wav"}}, {"label": "Stimme B", "key": "edge-xiaoxiao", "files": {"a-chang": "a-chang.mp3", "a-changcheng": "a-changcheng.mp3", "a-xing": "a-xing.mp3", "a-yinhang": "a-yinhang.mp3", "s-1": "s-1.mp3", "s-2": "s-2.mp3", "s-3": "s-3.mp3", "s-4": "s-4.mp3", "s-5": "s-5.mp3", "t-cha": "t-cha.mp3", "t-la": "t-la.mp3", "t-ma1": "t-ma1.mp3", "t-ma2": "t-ma2.mp3", "t-ma3": "t-ma3.mp3", "t-ma4": "t-ma4.mp3", "t-mai": "t-mai.mp3", "w-bula": "w-bula.mp3", "w-cha": "w-cha.mp3", "w-chuzuche": "w-chuzuche.mp3", "w-duoshaoqian": "w-duoshaoqian.mp3", "w-maidan": "w-maidan.mp3", "w-nihao": "w-nihao.mp3", "w-shui": "w-shui.mp3", "w-xiexie": "w-xiexie.mp3", "w-zhege": "w-zhege.mp3"}}, {"label": "Stimme C", "key": "phone", "files": {}}, {"label": "Stimme D", "key": "kokoro-yunxi", "files": {"a-chang-forced": "a-chang-forced.wav", "a-chang": "a-chang.wav", "a-changcheng": "a-changcheng.wav", "a-xing-forced": "a-xing-forced.wav", "a-xing": "a-xing.wav", "a-yinhang": "a-yinhang.wav", "s-1": "s-1.wav", "s-2": "s-2.wav", "s-3": "s-3.wav", "s-4": "s-4.wav", "s-5": "s-5.wav", "t-cha": "t-cha.wav", "t-la": "t-la.wav", "t-ma1": "t-ma1.wav", "t-ma2": "t-ma2.wav", "t-ma3": "t-ma3.wav", "t-ma4": "t-ma4.wav", "t-mai": "t-mai.wav", "w-bula-forced": "w-bula-forced.wav", "w-bula": "w-bula.wav", "w-cha": "w-cha.wav", "w-chuzuche": "w-chuzuche.wav", "w-duoshaoqian": "w-duoshaoqian.wav", "w-maidan": "w-maidan.wav", "w-nihao": "w-nihao.wav", "w-shui": "w-shui.wav", "w-xiexie": "w-xiexie.wav", "w-zhege": "w-zhege.wav"}}, {"label": "Stimme E", "key": "edge-yunxi", "files": {"a-chang": "a-chang.mp3", "a-changcheng": "a-changcheng.mp3", "a-xing": "a-xing.mp3", "a-yinhang": "a-yinhang.mp3", "s-1": "s-1.mp3", "s-2": "s-2.mp3", "s-3": "s-3.mp3", "s-4": "s-4.mp3", "s-5": "s-5.mp3", "t-cha": "t-cha.mp3", "t-la": "t-la.mp3", "t-ma1": "t-ma1.mp3", "t-ma2": "t-ma2.mp3", "t-ma3": "t-ma3.mp3", "t-ma4": "t-ma4.mp3", "t-mai": "t-mai.mp3", "w-bula": "w-bula.mp3", "w-cha": "w-cha.mp3", "w-chuzuche": "w-chuzuche.mp3", "w-duoshaoqian": "w-duoshaoqian.mp3", "w-maidan": "w-maidan.mp3", "w-nihao": "w-nihao.mp3", "w-shui": "w-shui.mp3", "w-xiexie": "w-xiexie.mp3", "w-zhege": "w-zhege.mp3"}}, {"label": "Stimme F", "key": "kokoro-xiaobei", "files": {"a-chang-forced": "a-chang-forced.wav", "a-chang": "a-chang.wav", "a-changcheng": "a-changcheng.wav", "a-xing-forced": "a-xing-forced.wav", "a-xing": "a-xing.wav", "a-yinhang": "a-yinhang.wav", "s-1": "s-1.wav", "s-2": "s-2.wav", "s-3": "s-3.wav", "s-4": "s-4.wav", "s-5": "s-5.wav", "t-cha": "t-cha.wav", "t-la": "t-la.wav", "t-ma1": "t-ma1.wav", "t-ma2": "t-ma2.wav", "t-ma3": "t-ma3.wav", "t-ma4": "t-ma4.wav", "t-mai": "t-mai.wav", "w-bula-forced": "w-bula-forced.wav", "w-bula": "w-bula.wav", "w-cha": "w-cha.wav", "w-chuzuche": "w-chuzuche.wav", "w-duoshaoqian": "w-duoshaoqian.wav", "w-maidan": "w-maidan.wav", "w-nihao": "w-nihao.wav", "w-shui": "w-shui.wav", "w-xiexie": "w-xiexie.wav", "w-zhege": "w-zhege.wav"}}]};
+const st = {nat:{}, tone:{}, fav:null};
+const audio = new Audio();
+function phone(t){ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='zh-CN'; u.rate=.85;
+  const v=speechSynthesis.getVoices().find(v=>/zh[-_]CN/i.test(v.lang)); if(v) u.voice=v; speechSynthesis.speak(u); }
+function play(btn, v, c){ document.querySelectorAll('.play.on').forEach(b=>b.classList.remove('on')); btn.classList.add('on');
+  if (v.key==='phone') return phone(c.hz);
+  audio.src = 'audio/'+v.key+'/'+v.files[c.id]; audio.play(); audio.onended=()=>btn.classList.remove('on'); }
+const box = document.getElementById('clips'); let lastGroup='';
+D.clips.forEach(c=>{
+  if (c.group!==lastGroup){ lastGroup=c.group; box.insertAdjacentHTML('beforeend', `<h2>${{Wort:'Wörter',Phrase:'Phrasen',Satz:'Sätze',Ton:'Töne (einzelne Silben)',Mehrdeutig:'Zeichen mit mehreren Lesungen',Erzwungen:'Lesung/Ton erzwungen (nur wo möglich)'}[c.group]}</h2>`); }
+  const el=document.createElement('div'); el.className='card';
+  el.innerHTML=`<span class="tag">${c.group}</span><div><span class="hz">${c.hz}</span> <span class="mute">${c.py} · ${c.de}</span></div><div class="row"></div>`;
+  D.voices.forEach(v=>{ const b=document.createElement('button'); b.className='play'; b.textContent='▶ '+v.label.replace('Stimme ',''); if(v.key!=='phone' && !v.files[c.id]){ b.disabled=true; b.textContent='– '+v.label.replace('Stimme ',''); b.style.opacity=.35; }
+    b.title=v.label; b.onclick=()=>play(b,v,c); el.querySelector('.row').appendChild(b); });
+  box.appendChild(el);
+});
+function stars(kind, label){ const cur=st[kind][label]||0; return `<span class="stars">${[1,2,3,4,5].map(n=>`<button class="${n<=cur?'on':''}" onclick="st.${kind}['${label}']=${n};draw()">★</button>`).join('')}</span>`; }
+function draw(){
+  document.getElementById('rate').innerHTML = '<tr><th></th><th>Natürlich</th><th>Töne</th></tr>' +
+    D.voices.map(v=>`<tr><td>${v.label}</td><td>${stars('nat',v.label)}</td><td>${stars('tone',v.label)}</td></tr>`).join('');
+  document.getElementById('fav').innerHTML = D.voices.map(v=>`<button class="${st.fav===v.label?'play on':''}" onclick="st.fav='${v.label}';draw()">${v.label}</button>`).join('');
+}
+draw();
+document.getElementById('copy').onclick = async ()=>{
+  const res = {name:document.getElementById('who').value, favourite:st.fav, natural:st.nat, tones:st.tone, notes:document.getElementById('notes').value,
+               mapping:Object.fromEntries(D.voices.map(v=>[v.label,v.key])), ua:navigator.userAgent};
+  const t = JSON.stringify(res,null,1);
+  try{ await navigator.clipboard.writeText(t);}catch{ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  document.getElementById('copy').textContent='Kopiert ✓ – jetzt an Paul schicken';
+};
+</script></body></html>
