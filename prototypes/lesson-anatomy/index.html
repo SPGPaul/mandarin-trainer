@@ -175,7 +175,7 @@ function render(){
   const st = S.steps[S.i], app = document.getElementById('app');
   const pct = Math.round(100*S.i/S.steps.length);
   let body='', canCheck=false, ctaLabel='Prüfen';
-  if (!st){ app.innerHTML = top(100) + doneView(); foot(''); renderState(); return; }
+  if (!st){ app.innerHTML = topBar(100) + doneView(); foot(''); renderState(); return; }
   switch(st.t){
     case 'teach': { const it=ITEMS[st.id];
       body=`<div class="tag">Neues ${it.kind==='Phrase'?'Phrase':'Word'}</div><div class="card"><div class="big">${hz(st.id)}</div>
@@ -228,11 +228,11 @@ function render(){
       if (st.canStop) body+=`<button class="cta ghost" onclick="S.stoppedEarly=true;S.i=S.steps.length;render()">Hier aufhören (zählt als Lektion)</button>`;
       break; }
   }
-  app.innerHTML = top(pct) + body;
+  app.innerHTML = topBar(pct) + body;
   foot(S.fb ? '' : `<button class="cta" ${canCheck?'':'disabled'} onclick="check()">${ctaLabel}</button>`);
   renderState();
 }
-function top(p){ return `<div class="top"><button style="border:none;background:none;font-size:20px" onclick="reset()">✕</button><div class="bar"><i style="width:${p}%"></i></div></div>`; }
+function topBar(p){ return `<div class="top"><button style="border:none;background:none;font-size:20px" onclick="reset()">✕</button><div class="bar"><i style="width:${p}%"></i></div></div>`; }
 function foot(cta){
   const f = document.querySelector('.foot') || Object.assign(document.body.appendChild(document.createElement('div')),{className:'foot'});
   f.className = 'foot' + (S.fb? (S.fb.ok?' ok':' bad') : '');
