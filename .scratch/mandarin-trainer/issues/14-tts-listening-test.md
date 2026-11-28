@@ -1,7 +1,7 @@
 # TTS listening test
 
 Type: task
-Status: claimed
+Status: resolved
 Blocked by: —
 
 ## Question
@@ -52,3 +52,20 @@ The human step: the three Learners vote. Record the winning voice(s), how tone-d
   | phone (Firefox on Windows) | 1 | 1 |
 
   The phone score here reflects a desktop voice, not a phone.
+- 2026-11-28, votes 2 and 3 (the two colleagues, reported by the developer): both also favoured **B (edge-xiaoxiao)** and **D (kokoro-yunxi)**.
+
+## Answer
+
+Done on 2026-11-28. A blind test of 6 voices was run at https://stimmen-test.pages.dev; clips, scripts and the page are on the throwaway branch `task/tts-listening-test`.
+
+- **Result**: all three Learners favoured edge-tts Xiaoxiao and Kokoro Yunxi. The developer chose **Kokoro v1.0, voice `zm_yunxi`**. It scored the same as Xiaoxiao (natural 4, tones 5), its Apache-2.0 licence lets the audio ship, and tones can be forced.
+- **Generation**:
+  - Python ≥3.10 with PyTorch CPU and `kokoro>=0.9` + `misaki[zh]`. Use `KPipeline(lang_code="z")`, voice `zm_yunxi`, `speed=0.9`, output 24 kHz WAV. It runs on CPU; no account, no card.
+  - Reference script: `prototypes/tts-listening-test/gen_kokoro.py` on the throwaway branch.
+- **Tone drills and ambiguous readings**: feed phonemes directly with `KPipeline.generate_from_tokens(tokens=…)`. Tones are written as arrows (→ 1, ↗ 2, ↓ 3, ↘ 4); e.g. 长 cháng = `ꭧʰa↗ŋ`, 不辣 bú là = `pu↗la↘`. See `force_kokoro.py`.
+- **Known Kokoro G2P gaps**: it reads 长 on its own as zhǎng and does not apply 不/一 tone sandhi. The content pipeline should therefore keep an explicit Pinyin/phoneme override per item where the text reading is wrong.
+- **Rejected**:
+  - edge-tts: audio-rights terms, and tones can't be forced.
+  - MeloTTS: tones scored 1.
+  - The phone's built-in voice: quality depends on the device.
+- **Not yet done**: trimming silence, and converting the WAVs to a smaller format (about 100 KB per clip as WAV).

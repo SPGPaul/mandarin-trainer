@@ -39,12 +39,13 @@ A build-ready spec for v1 of a free, Duolingo-style PWA in which three German-sp
 - [Tech stack and architecture](issues/08-tech-stack-and-architecture.md): React + TypeScript + Vite PWA; username login over hidden Supabase Auth; Supabase Free holds per-Learner state; static content and audio on Cloudflare Pages; online-only (no China or offline needs); no payment card anywhere.
 - [XP, Streak and Leaderboard rules](issues/10-xp-streak-leaderboard-rules.md): Lesson 10 XP (+5 if no mistakes, 5 for a redo), 1 XP per reviewed item; a Studied day needs at least 10 XP; Berlin time with a 04:00 cutoff; one automatic Streak freeze per week; the weekly Leaderboard crowns last week's winner.
 - [Test microphone and speech recognition in an iPhone Home Screen app](issues/11-iphone-mic-test.md): in the iPhone Home Screen app the microphone and an in-browser recogniser work, but built-in Web Speech fails; Whisper-tiny is too inaccurate for Mandarin.
+- [TTS listening test](issues/14-tts-listening-test.md): a blind vote chose Kokoro v1.0 voice `zm_yunxi` (Apache-2.0, runs on CPU, tones forceable through phoneme input); edge-tts rejected for its terms.
 
 ## Not yet specified
 
 - **Character progression**: Pinyin fades automatically per item ([What one Lesson looks like](issues/07-lesson-anatomy.md)), and Stage 2 adds Signs & menus. Still open: whether character-only Exercises (no Pinyin, no audio) exist outside that Unit.
 - **Content quality**: whether AI-drafted Mandarin gets a native-speaker spot check, and how errors get reported from inside the app.
-- **Tone sandhi** in tone drills and audio (e.g. 你好, 不 / 一 changes).
+- **Tone sandhi** in tone drills and audio (e.g. 你好, 不 / 一 changes). Kokoro doesn't apply 不/一 sandhi, so the content pipeline needs per-item phoneme overrides ([TTS listening test](issues/14-tts-listening-test.md)). Still open: whether tone drills teach the base tone or the changed tone.
 - **Deployment and backups**: how v1 gets shipped and progress data protected.
 
 ## Out of scope
