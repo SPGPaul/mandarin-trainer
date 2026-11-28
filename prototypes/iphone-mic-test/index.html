@@ -1,0 +1,144 @@
+<!doctype html>
+<!-- THROWAWAY test page. Wayfinder ticket: "Test microphone and speech recognition in an iPhone Home Screen app". -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mic-Test">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Mic-Test</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1d1f;--mute:#6b6b70;--line:#e2dfd8;--accent:#d23f31;--ok:#1f8a4c;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1f1f23;--ink:#f2f2f2;--mute:#a0a0a8;--line:#34343a;--accent:#ff6b5b;--ok:#5fd393;--bad:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif;padding:16px 16px 40px;max-width:520px;margin:0 auto}
+h1{font-size:22px;margin:8px 0 4px}h2{font-size:17px;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+button{font:inherit;padding:12px 14px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-weight:600;width:100%;margin-top:8px}
+button:disabled{opacity:.4}
+.st{font-weight:700}.ok{color:var(--ok)}.bad{color:var(--bad)}.mute{color:var(--mute);font-size:14px}
+.meter{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}.meter i{display:block;height:100%;width:0;background:var(--ok)}
+.zh{font-size:24px;margin-top:6px;min-height:1.4em}
+pre{white-space:pre-wrap;font-size:12px;background:var(--bg);padding:8px;border-radius:8px;max-height:220px;overflow:auto}
+</style>
+</head>
+<body>
+<h1>Mikrofon-Test</h1>
+<div class="mute">Mach die Tests einmal <b>in Safari</b>. Danach: Teilen → „Zum Home-Bildschirm“, die App vom Home-Bildschirm öffnen und alles <b>noch einmal</b> machen. Zum Schluss „Ergebnis kopieren“ und an Paul schicken.</div>
+
+<div class="card"><h2>Umgebung</h2><div id="env" class="mute"></div></div>
+
+<div class="card"><h2>1 · Mikrofon</h2>
+  <div class="mute">Tippen, Erlaubnis geben, 3 Sekunden sprechen. Danach wird die Aufnahme abgespielt.</div>
+  <button id="b1">Aufnahme starten (3 s)</button>
+  <div class="meter"><i id="lvl"></i></div>
+  <div id="r1" class="st"></div>
+</div>
+
+<div class="card"><h2>2 · Eingebaute Spracherkennung (Chinesisch)</h2>
+  <div class="mute">Tippen und deutlich sagen: <b>你好，我要茶</b> (nǐ hǎo, wǒ yào chá)</div>
+  <button id="b2">Spracherkennung starten</button>
+  <div id="t2" class="zh"></div>
+  <div id="r2" class="st"></div>
+</div>
+
+<div class="card"><h2>3 · Spracherkennung im Browser (Whisper, offline)</h2>
+  <div class="mute">Lädt einmalig ca. 40 MB (WLAN!). Dann 3 Sekunden sprechen: <b>你好，我要茶</b></div>
+  <button id="b3">Modell laden &amp; aufnehmen</button>
+  <div id="t3" class="zh"></div>
+  <div id="r3" class="st"></div>
+</div>
+
+<div class="card"><h2>Ergebnis</h2>
+  <pre id="out"></pre>
+  <button id="copy">Ergebnis kopieren</button>
+</div>
+
+<script type="module">
+const R = { env:{}, mic:{status:'nicht getestet'}, webspeech:{status:'nicht getestet'}, whisper:{status:'nicht getestet'} };
+const $ = id => document.getElementById(id);
+const standalone = (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true);
+R.env = { mode: standalone ? 'HOME-BILDSCHIRM-APP' : 'Browser-Tab', ua: navigator.userAgent, secure: window.isSecureContext,
+          webSpeechApi: !!(window.SpeechRecognition || window.webkitSpeechRecognition), getUserMedia: !!navigator.mediaDevices?.getUserMedia };
+$('env').innerHTML = `Modus: <b>${R.env.mode}</b><br>Sicherer Kontext: ${R.env.secure}<br>Web Speech API vorhanden: ${R.env.webSpeechApi}<br><span style="font-size:12px">${R.env.ua}</span>`;
+function show(){ $('out').textContent = JSON.stringify(R, null, 2); }
+function set(id, ok, msg){ const e=$(id); e.className='st '+(ok?'ok':'bad'); e.textContent=(ok?'✅ ':'❌ ')+msg; show(); }
+show();
+
+// record N seconds of mono PCM; returns {pcm: Float32Array, rate}
+async function record(seconds){
+  const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+  const ctx = new (window.AudioContext||window.webkitAudioContext)(); await ctx.resume();
+  const src = ctx.createMediaStreamSource(stream), proc = ctx.createScriptProcessor(4096,1,1), chunks=[]; let peak=0;
+  proc.onaudioprocess = e => { const d=e.inputBuffer.getChannelData(0); chunks.push(new Float32Array(d));
+    let m=0; for(const v of d) m=Math.max(m,Math.abs(v)); peak=Math.max(peak,m); $('lvl').style.width=Math.min(100,m*300)+'%'; };
+  src.connect(proc); proc.connect(ctx.destination);
+  await new Promise(r=>setTimeout(r, seconds*1000));
+  proc.disconnect(); src.disconnect(); stream.getTracks().forEach(t=>t.stop());
+  const len=chunks.reduce((a,c)=>a+c.length,0), pcm=new Float32Array(len); let o=0; for(const c of chunks){pcm.set(c,o);o+=c.length;}
+  const rate=ctx.sampleRate; await ctx.close(); $('lvl').style.width='0';
+  return {pcm, rate, peak};
+}
+async function play({pcm, rate}){
+  const ctx = new (window.AudioContext||window.webkitAudioContext)(); const buf=ctx.createBuffer(1,pcm.length,rate); buf.copyToChannel(pcm,0);
+  const s=ctx.createBufferSource(); s.buffer=buf; s.connect(ctx.destination); s.start(); await new Promise(r=>s.onended=r); ctx.close();
+}
+async function to16k({pcm, rate}){
+  if (rate===16000) return pcm;
+  const off = new OfflineAudioContext(1, Math.ceil(pcm.length*16000/rate), 16000);
+  const buf = off.createBuffer(1, pcm.length, rate); buf.copyToChannel(pcm,0);
+  const s = off.createBufferSource(); s.buffer=buf; s.connect(off.destination); s.start();
+  return (await off.startRendering()).getChannelData(0);
+}
+
+$('b1').onclick = async () => {
+  $('b1').disabled=true;
+  try { const rec = await record(3); R.mic = {status: rec.peak>0.01?'OK':'stumm', peak:+rec.peak.toFixed(3), sampleRate:rec.rate};
+        set('r1', rec.peak>0.01, rec.peak>0.01 ? `Mikrofon funktioniert (Pegel ${rec.peak.toFixed(2)}). Spiele ab …` : 'Aufnahme war stumm');
+        await play(rec); }
+  catch(e){ R.mic={status:'FEHLER', error:`${e.name}: ${e.message}`}; set('r1', false, R.mic.error); }
+  $('b1').disabled=false; show();
+};
+
+$('b2').onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR){ R.webspeech={status:'NICHT VORHANDEN'}; return set('r2', false, 'Web Speech API gibt es hier nicht'); }
+  try {
+    const r = new SR(); r.lang='zh-CN'; r.interimResults=true; r.maxAlternatives=1; let last='';
+    r.onresult = e => { last = Array.from(e.results).map(x=>x[0].transcript).join(''); $('t2').textContent = last; };
+    r.onerror = e => { R.webspeech={status:'FEHLER', error:e.error}; set('r2', false, 'Fehler: '+e.error); };
+    r.onend = () => { if (R.webspeech.status!=='FEHLER'){ R.webspeech={status: last?'OK':'kein Ergebnis', transcript:last}; set('r2', !!last, last?`Erkannt: ${last}`:'Nichts erkannt'); } $('b2').disabled=false; };
+    $('b2').disabled=true; $('t2').textContent='… sprich jetzt'; R.webspeech={status:'läuft'}; r.start();
+  } catch(e){ R.webspeech={status:'FEHLER', error:`${e.name}: ${e.message}`}; set('r2', false, R.webspeech.error); $('b2').disabled=false; }
+};
+
+let asr = null;
+$('b3').onclick = async () => {
+  $('b3').disabled=true;
+  try {
+    if (!asr){
+      $('t3').textContent='Lade Modell …'; const t0=performance.now();
+      const { pipeline } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2');
+      asr = await pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny', {
+        progress_callback: p => { if (p.status==='progress' && p.file?.endsWith('.onnx')) $('t3').textContent=`Lade Modell … ${Math.round(p.progress)}%`; } });
+      R.whisper.loadSeconds = +((performance.now()-t0)/1000).toFixed(1);
+    }
+    $('t3').textContent='🎙️ Sprich jetzt (3 s) …';
+    const rec = await record(3); $('t3').textContent='Erkenne …'; const t1=performance.now();
+    const out = await asr(await to16k(rec), { language:'chinese', task:'transcribe' });
+    R.whisper = {...R.whisper, status:'OK', transcript: out.text, recognizeSeconds:+((performance.now()-t1)/1000).toFixed(1)};
+    $('t3').textContent = out.text; set('r3', true, `Erkannt in ${R.whisper.recognizeSeconds}s (Laden ${R.whisper.loadSeconds}s)`);
+  } catch(e){ R.whisper={status:'FEHLER', error:`${e.name||'Error'}: ${e.message||e}`}; set('r3', false, R.whisper.error); $('t3').textContent=''; }
+  $('b3').disabled=false; show();
+};
+
+$('copy').onclick = async () => {
+  const txt = JSON.stringify(R, null, 2);
+  try { await navigator.clipboard.writeText(txt); $('copy').textContent='Kopiert ✓'; }
+  catch { const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); $('copy').textContent='Kopiert ✓'; }
+};
+</script>
+</body>
+</html>
