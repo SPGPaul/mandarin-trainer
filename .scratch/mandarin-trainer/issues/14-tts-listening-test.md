@@ -40,3 +40,15 @@ The human step: the three Learners vote. Record the winning voice(s), how tone-d
   - **Licences**: Kokoro Apache-2.0 and MeloTTS MIT, so the generated audio can ship. edge-tts has the known terms caveat: audio-output rights are for paid customers only.
   - **Effort**: everything runs on CPU, with no card or account. Kokoro needs Python ≥3.10 + PyTorch CPU. MeloTTS needs Python 3.10, `torch==2.5.1`/`torchaudio==2.5.1`, `setuptools<70`, and the unidic-lite dictionary copied into `unidic/dicdir`.
   - **Waiting for** the three Learners' votes. Each gets JSON from the page's copy button.
+- 2026-11-28, vote 1 (**Paul**, Windows desktop, Firefox). Favourite: **edge-xiaoxiao**. Natural / tones per voice:
+
+  | Voice | Natural | Tones |
+  |---|---|---|
+  | edge-xiaoxiao | 4 | 5 |
+  | kokoro-yunxi | 4 | 5 |
+  | edge-yunxi | 4 | 4 |
+  | kokoro-xiaobei | 3 | 3 |
+  | melo-zh | 3 | 1 |
+  | phone (Firefox on Windows) | 1 | 1 |
+
+  The phone score here reflects a desktop voice, not a phone.
