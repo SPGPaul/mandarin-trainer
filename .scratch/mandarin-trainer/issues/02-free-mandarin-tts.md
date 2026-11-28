@@ -21,3 +21,7 @@ Findings: branch `research/free-mandarin-tts`, file `research/free-mandarin-tts.
 - **Tone drills with any engine**: isolated syllables must be forced with pinyin markup. Characters with several readings (行, 长) otherwise come out in the default reading.
 - **Batch generation**: low effort. Trim the silence from the clips.
 - **Not verified**: Google and Polly were not heard. A listening comparison by the Learners is advised before committing.
+
+## Comments
+
+- 2026-11-28: **Superseded in part** by the €0 no-card rule from [Tech stack and architecture](08-tech-stack-and-architecture.md). Google Cloud TTS and Amazon Polly both need a card, so both are out. The choice moves to the [TTS listening test](14-tts-listening-test.md), which now compares only no-card options.

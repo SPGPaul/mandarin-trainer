@@ -12,14 +12,14 @@ A build-ready spec for v1 of a free, Duolingo-style PWA in which three German-sp
 - **Skills**: every grilling session calls `grilling` + `domain-modeling`; prototype tickets call `prototype`; research tickets call `research`.
 - **Standing decisions** (from charting, 2026-11-28):
   - Learners: exactly 3 fixed people, no public sign-up. Mobile-first PWA.
-  - Running cost: €0 if at all possible.
+  - Running cost: €0, with **no payment card on any account**. Hitting a free limit and having things stop is accepted.
   - Course is organised as trip-scenario **Units**; HSK lists only check vocabulary coverage.
   - Target level: between survival phrases and HSK 3. Listening and speaking first, characters second.
   - v1 Exercises: listen and pick the meaning, sentence tiles (both directions), match pairs, tone drills. Speaking is pending research.
   - Characters are shown with Pinyin above them; a Learner can fade Pinyin out per word. No handwriting.
   - A daily spaced-repetition **Review queue** is core. The Learner wants a push reminder so they don't miss a day.
   - Motivation: XP, Streak and a weekly Leaderboard only.
-  - Progress syncs through a small backend. Offline-first is **not** required; mainland reachability is assumed fine (e.g. Supabase).
+  - Progress syncs through a small backend. The app is online-only: it doesn't need to work offline or from mainland China (confirmed in [Tech stack and architecture](issues/08-tech-stack-and-architecture.md)).
   - Audio is pre-generated once by a TTS and shipped as files, not produced by the phone's built-in voice.
   - Content lives as files in the repo: AI-drafted from open sources, reviewed by a human through git.
   - Development is AI-first, so prefer mainstream, well-documented tech. The developer has no stack preference.
@@ -33,16 +33,16 @@ A build-ready spec for v1 of a free, Duolingo-style PWA in which three German-sp
 - [PWA capabilities on iPhone and Android](issues/03-pwa-capabilities.md): daily push is feasible at €0 (iPhone needs the Home Screen install and a server cron sender); speaking works via Web Speech on Android but not in iPhone Home Screen apps, so it needs a WASM or Azure fallback.
 - [Spaced-repetition algorithm and library](issues/04-spaced-repetition-algorithm.md): FSRS via `ts-fsrs` (pinned to FSRS-6), graded automatically from Exercise results (Again/Hard/Good), with the review log kept.
 - [Open German–Mandarin content sources](issues/01-open-content-sources.md): AI drafts built on HSK 3.0 levels 1–3 (vocabulary budget), HanDeDict (German), CC-CEDICT (Pinyin cross-check), Tatoeba (example sentences) and Wikivoyage phrasebooks (coverage checklists); no Anki import; content licensed CC BY-SA 4.0.
-- [Free Mandarin TTS for pre-generated audio](issues/02-free-mandarin-tts.md): Google Cloud TTS free tier (Chirp 3 HD for words and sentences, WaveNet with pinyin markup for tone syllables), Amazon Polly as fallback; a listening test still has to confirm it.
+- [Free Mandarin TTS for pre-generated audio](issues/02-free-mandarin-tts.md): Google Cloud TTS free tier (Chirp 3 HD for words and sentences, WaveNet with pinyin markup for tone syllables), Amazon Polly as fallback. *Superseded in part*: both need a payment card, so the voice choice moved to the no-card listening test.
 - [Unit list and vocabulary budget](issues/06-unit-list-and-vocab-budget.md): tourism; about 800 Words and 250 Phrases over two Stages (Survival by month 6, Conversation by month 13, then review only); 10 scenario Units starting with Pinyin & tones, plus Small talk and Signs & menus in Stage 2; reading, listening and speaking only.
 - [What one Lesson looks like](issues/07-lesson-anatomy.md): scene first (a Scene with tap-to-open teaching cards, then 10–15 Exercises drawn from it, missed ones back once, ending in a Role-play); about 5–8 minutes; Pinyin fades automatically.
+- [Tech stack and architecture](issues/08-tech-stack-and-architecture.md): React + TypeScript + Vite PWA; username login over hidden Supabase Auth; Supabase Free holds per-Learner state; static content and audio on Cloudflare Pages; online-only (no China or offline needs); no payment card anywhere.
 
 ## Not yet specified
 
 - **Character progression**: Pinyin fades automatically per item ([What one Lesson looks like](issues/07-lesson-anatomy.md)), and Stage 2 adds Signs & menus. Still open: whether character-only Exercises (no Pinyin, no audio) exist outside that Unit.
 - **Content quality**: whether AI-drafted Mandarin gets a native-speaker spot check, and how errors get reported from inside the app.
 - **Tone sandhi** in tone drills and audio (e.g. 你好, 不 / 一 changes).
-- **Mainland-China reachability vs. offline**: research found no proof that Supabase is reachable from mainland China, says Cloudflare `pages.dev` is not available there, and expects Android push (through FCM) to fail. This may reopen the "offline-first not required" decision: precache audio and queue progress for later sync, use a custom domain, or rely on a VPN. A pre-trip reachability test is needed.
 - **Deployment and backups**: how v1 gets shipped and progress data protected.
 
 ## Out of scope
