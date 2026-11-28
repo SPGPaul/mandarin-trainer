@@ -1,0 +1,54 @@
+id: hello-3
+unit: hello
+order: 3
+title: Woher kommst du?
+
+# Im Taxi vom Flughafen
+scene:
+  - speaker: Fahrer
+    hanzi: 你好！你是哪国人？
+    pinyin: nǐ hǎo! nǐ shì nǎ guó rén?
+    german: Hallo! Woher kommst du?
+    items: [shi, naguoren]
+  - speaker: Du
+    learner: true
+    hanzi: 我是德国人。
+    pinyin: wǒ shì Déguó rén.
+    german: Ich bin aus Deutschland.
+    items: [deguo, ren]
+  - speaker: Du
+    learner: true
+    hanzi: 你是北京人吗？
+    pinyin: nǐ shì Běijīng rén ma?
+    german: Bist du aus Peking?
+    items: [beijing, ma]
+  - speaker: Fahrer
+    hanzi: 不是，我是上海人。
+    pinyin: bú shì, wǒ shì Shànghǎi rén.
+    german: Nein, ich bin aus Shanghai.
+    items: [bushi, shanghai]
+  - speaker: Fahrer
+    hanzi: 你是北京人吗？
+    pinyin: nǐ shì Běijīng rén ma?
+    german: Bist du aus Peking?
+  - speaker: Du
+    learner: true
+    hanzi: 不是，我是德国人。
+    pinyin: bú shì, wǒ shì Déguó rén.
+    german: Nein, ich bin aus Deutschland.
+
+newItems: [shi, naguoren, deguo, ren, beijing, ma, bushi, shanghai]
+
+sentences:
+  - id: from-germany
+    items: [wo, shi, deguo, ren]
+    german: Ich bin aus Deutschland.
+  - id: where-from
+    items: [ni, shi, naguoren]
+    german: Woher kommst du?
+  - id: from-beijing-question
+    items: [ni, shi, beijing, ren, ma]
+    german: Bist du aus Peking?
+  - id: not-from-shanghai
+    items: [wo, bushi, shanghai, ren]
+    german: Ich bin nicht aus Shanghai.

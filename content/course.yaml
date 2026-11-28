@@ -10,6 +10,11 @@ stages:
     budget: { words: 500, phrases: 100 }
 
 units:
+  - id: hello
+    stage: 1
+    order: 1
+    title: Hallo & über mich
+
   - id: food-drink
     stage: 1
     order: 4

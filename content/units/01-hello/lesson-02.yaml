@@ -1,0 +1,45 @@
+id: hello-2
+unit: hello
+order: 2
+title: Wie heißt du?
+
+# Im Gemeinschaftsraum des Hostels
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 你好！请问，你叫什么名字？
+    pinyin: nǐ hǎo! qǐngwèn, nǐ jiào shénme míngzi?
+    german: Hallo! Darf ich fragen, wie heißt du?
+    items: [qingwen, ni, jiao, shenme, mingzi]
+  - speaker: Wang Li
+    hanzi: 我叫王丽。你呢？
+    pinyin: wǒ jiào Wáng Lì. nǐ ne?
+    german: Ich heiße Wang Li. Und du?
+    items: [wo, ne]
+  - speaker: Du
+    learner: true
+    hanzi: 我叫安娜。
+    pinyin: wǒ jiào Ānnà.
+    german: Ich heiße Anna.
+  - speaker: Wang Li
+    hanzi: 你好，安娜！
+    pinyin: nǐ hǎo, Ānnà!
+    german: Hallo, Anna!
+  - speaker: Du
+    learner: true
+    hanzi: 你好，王丽！
+    pinyin: nǐ hǎo, Wáng Lì!
+    german: Hallo, Wang Li!
+
+newItems: [qingwen, ni, jiao, shenme, mingzi, wo, ne]
+
+sentences:
+  - id: whats-your-name
+    items: [ni, jiao, shenme, mingzi]
+    german: Wie heißt du?
+  - id: may-i-ask-name
+    items: [qingwen, ni, jiao, shenme, mingzi]
+    german: Darf ich fragen, wie du heißt?
+  - id: and-you
+    items: [ni, ne]
+    german: Und du?

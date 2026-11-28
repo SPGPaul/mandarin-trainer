@@ -14,7 +14,8 @@
     "content:check": "node scripts/content/check.ts",
     "content:dicts": "node scripts/content/fetch-dictionaries.ts",
     "audio": "node scripts/audio/generate.ts",
-    "build:e2e": "vite build --mode e2e"
+    "build:e2e": "vite build --mode e2e",
+    "content:lookup": "node scripts/content/lookup.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

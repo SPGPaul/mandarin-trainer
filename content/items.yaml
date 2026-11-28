@@ -10,13 +10,30 @@
 # source    handedict | cc-cedict | wikivoyage | tatoeba:#<id> | ai
 # phonemes  optional Kokoro phonemes, when the audio would otherwise read it wrong
 
-# Unit 1 Hello & about me (reviewed in the Unit 4 sample Lesson)
+# Unit 1 Hello & about me
+# Lesson 1 Hallo und danke
+- id: ninhao
+  hanzi: 您好
+  pinyin: nín hǎo
+  german: Guten Tag (höflich)
+  kind: phrase
+  level: travel
+  source: handedict
+
 - id: nihao
   hanzi: 你好
   pinyin: nǐ hǎo
   german: Hallo
   kind: phrase
   level: travel
+  source: handedict
+
+- id: qing
+  hanzi: 请
+  pinyin: qǐng
+  german: bitte
+  kind: word
+  level: 1
   source: handedict
 
 - id: xiexie
@@ -26,6 +43,298 @@
   kind: phrase
   level: 1
   source: handedict
+
+- id: bukeqi
+  hanzi: 不客气
+  pinyin: bú kèqi
+  german: Gern geschehen
+  kind: phrase
+  level: 1
+  source: handedict
+  phonemes: pu↗ kʰɤ↘ʨʰi   # Kokoro reads bù kèqì; force the spoken bú kèqi
+
+- id: duibuqi
+  hanzi: 对不起
+  pinyin: duìbuqǐ
+  german: Entschuldigung
+  kind: word
+  level: 1
+  source: handedict
+  phonemes: twei↘puʨʰi↓   # Kokoro stresses 不 as bù; it is neutral here
+
+- id: meiguanxi
+  hanzi: 没关系
+  pinyin: méi guānxi
+  german: Macht nichts
+  kind: phrase
+  level: 1
+  source: handedict
+
+- id: zaijian
+  hanzi: 再见
+  pinyin: zàijiàn
+  german: Auf Wiedersehen
+  kind: word
+  level: 1
+  source: handedict
+
+# Lesson 2 Wie heißt du?
+- id: qingwen
+  hanzi: 请问
+  pinyin: qǐngwèn
+  german: Entschuldigung, darf ich fragen …
+  kind: word
+  level: 1
+  source: handedict
+
+- id: ni
+  hanzi: 你
+  pinyin: nǐ
+  german: du
+  kind: word
+  level: 1
+  source: handedict
+
+- id: jiao
+  hanzi: 叫
+  pinyin: jiào
+  german: heißen
+  kind: word
+  level: 1
+  source: handedict
+
+- id: shenme
+  hanzi: 什么
+  pinyin: shénme
+  german: was
+  kind: word
+  level: 1
+  source: handedict
+
+- id: mingzi
+  hanzi: 名字
+  pinyin: míngzi
+  german: Name
+  kind: word
+  level: 1
+  source: handedict
+  phonemes: mi↗ŋʦɨ   # Kokoro gives 字 a fourth tone; it is neutral
+
+- id: wo
+  hanzi: 我
+  pinyin: wǒ
+  german: ich
+  kind: word
+  level: 1
+  source: handedict
+
+- id: ne
+  hanzi: 呢
+  pinyin: ne
+  german: und du? (Rückfrage)
+  kind: word
+  level: 1
+  source: handedict
+
+# Lesson 3 Woher kommst du?
+- id: naguoren
+  hanzi: 哪国人
+  pinyin: nǎ guó rén
+  german: aus welchem Land
+  kind: phrase
+  level: travel
+  source: handedict
+
+- id: shi
+  hanzi: 是
+  pinyin: shì
+  german: sein (ich bin, du bist …)
+  kind: word
+  level: 1
+  source: handedict
+
+- id: deguo
+  hanzi: 德国
+  pinyin: Déguó
+  german: Deutschland
+  kind: word
+  level: travel
+  source: handedict
+
+- id: ren
+  hanzi: 人
+  pinyin: rén
+  german: Mensch, Person
+  kind: word
+  level: 1
+  source: handedict
+
+- id: ma
+  hanzi: 吗
+  pinyin: ma
+  german: (Fragewort am Satzende)
+  kind: word
+  level: 1
+  source: handedict
+
+- id: beijing
+  hanzi: 北京
+  pinyin: Běijīng
+  german: Peking
+  kind: word
+  level: 1
+  source: handedict
+
+- id: bushi
+  hanzi: 不是
+  pinyin: bú shì
+  german: nein, nicht sein
+  kind: phrase
+  level: travel
+  source: handedict
+
+- id: shanghai
+  hanzi: 上海
+  pinyin: Shànghǎi
+  german: Shanghai
+  kind: word
+  level: travel
+  source: handedict
+
+# Lesson 4 Freut mich!
+- id: ta-she
+  hanzi: 她
+  pinyin: tā
+  german: sie (eine Frau)
+  kind: word
+  level: 1
+  source: handedict
+
+- id: pengyou
+  hanzi: 朋友
+  pinyin: péngyou
+  german: Freund, Freundin
+  kind: word
+  level: 1
+  source: handedict
+  phonemes: pʰə↗ŋjou   # Kokoro gives 友 a third tone; it is neutral
+
+- id: hengaoxingrenshini
+  hanzi: 很高兴认识你
+  pinyin: hěn gāoxìng rènshi nǐ
+  german: Freut mich, dich kennenzulernen
+  kind: phrase
+  level: travel
+  source: handedict
+  phonemes: xə↓n kau→ɕi↘ŋ ɻə↘nʂɨ ni↓   # Kokoro reads 认识 as rènshí; 识 is neutral
+
+- id: ye
+  hanzi: 也
+  pinyin: yě
+  german: auch
+  kind: word
+  level: 1
+  source: handedict
+
+- id: xihuan
+  hanzi: 喜欢
+  pinyin: xǐhuan
+  german: mögen
+  kind: word
+  level: 1
+  source: handedict
+
+- id: zhongguo
+  hanzi: 中国
+  pinyin: Zhōngguó
+  german: China
+  kind: word
+  level: 1
+  source: handedict
+
+- id: hen
+  hanzi: 很
+  pinyin: hěn
+  german: sehr
+  kind: word
+  level: 1
+  source: handedict
+
+- id: hao
+  hanzi: 好
+  pinyin: hǎo
+  german: gut
+  kind: word
+  level: 1
+  source: handedict
+
+# Lesson 5 Ich verstehe nicht
+- id: hui
+  hanzi: 会
+  pinyin: huì
+  german: können (gelernt haben)
+  kind: word
+  level: 1
+  source: handedict
+
+- id: shuo
+  hanzi: 说
+  pinyin: shuō
+  german: sprechen, sagen
+  kind: word
+  level: 1
+  source: handedict
+
+- id: zhongwen
+  hanzi: 中文
+  pinyin: Zhōngwén
+  german: Chinesisch
+  kind: word
+  level: 1
+  source: handedict
+
+- id: yingyu
+  hanzi: 英语
+  pinyin: Yīngyǔ
+  german: Englisch
+  kind: word
+  level: 2
+  source: handedict
+
+- id: yidianr
+  hanzi: 一点儿
+  pinyin: yìdiǎnr
+  german: ein bisschen
+  kind: word
+  level: 1
+  source: handedict
+  phonemes: i↘tjɛ↓nɚ   # Kokoro gives 儿 a second tone; it only adds the r
+
+- id: tingbudong
+  hanzi: 听不懂
+  pinyin: tīng bu dǒng
+  german: (beim Hören) nicht verstehen
+  kind: phrase
+  level: travel
+  source: handedict
+  phonemes: tʰi→ŋputʊ↓ŋ   # Kokoro reads 不 as bù; it is neutral here
+
+- id: manyidian
+  hanzi: 慢一点
+  pinyin: màn yìdiǎn
+  german: etwas langsamer
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: zaishuoyibian
+  hanzi: 再说一遍
+  pinyin: zài shuō yí biàn
+  german: noch einmal sagen
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: ʦai↘ʂwo→ i↗pjɛ↘n   # Kokoro reads 一遍 as yī biàn; force the spoken yí biàn
 
 # Unit 4 Food & drink
 - id: shui

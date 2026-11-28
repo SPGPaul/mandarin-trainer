@@ -1,0 +1,50 @@
+id: hello-4
+unit: hello
+order: 4
+title: Freut mich!
+
+# Wang Li stellt dir im Teehaus eine Freundin vor
+scene:
+  - speaker: Wang Li
+    hanzi: 她是我朋友。
+    pinyin: tā shì wǒ péngyou.
+    german: Sie ist meine Freundin.
+    items: [ta-she, pengyou]
+  - speaker: Freundin
+    hanzi: 你好！很高兴认识你。
+    pinyin: nǐ hǎo! hěn gāoxìng rènshi nǐ.
+    german: Hallo! Freut mich, dich kennenzulernen.
+    items: [hengaoxingrenshini]
+  - speaker: Du
+    learner: true
+    hanzi: 我也很高兴认识你。
+    pinyin: wǒ yě hěn gāoxìng rènshi nǐ.
+    german: Mich freut es auch.
+    items: [ye]
+  - speaker: Freundin
+    hanzi: 你喜欢中国吗？
+    pinyin: nǐ xǐhuan Zhōngguó ma?
+    german: Magst du China?
+    items: [xihuan, zhongguo]
+  - speaker: Du
+    learner: true
+    hanzi: 很喜欢！中国很好。
+    pinyin: hěn xǐhuan! Zhōngguó hěn hǎo.
+    german: Sehr! China ist toll.
+    items: [hen, hao]
+
+newItems: [ta-she, pengyou, hengaoxingrenshini, ye, xihuan, zhongguo, hen, hao]
+
+sentences:
+  - id: she-is-my-friend
+    items: [ta-she, shi, wo, pengyou]
+    german: Sie ist meine Freundin.
+  - id: i-like-china
+    items: [wo, xihuan, zhongguo]
+    german: Ich mag China.
+  - id: me-too-germany
+    items: [wo, ye, shi, deguo, ren]
+    german: Ich bin auch aus Deutschland.
+  - id: china-is-great
+    items: [zhongguo, hen, hao]
+    german: China ist toll.

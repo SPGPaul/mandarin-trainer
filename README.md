@@ -15,6 +15,7 @@ npm run e2e        # browser tests (Playwright; first run `npx playwright instal
 npm run build      # production build into dist/ (fails on content errors)
 npm run content:check   # validate content/ on its own
 npm run content:dicts   # after changing Chinese text: download CC-CEDICT + HanDeDict, refresh the extracts
+npm run content:lookup -- 你好 再见   # while drafting: HSK 3.0 level, CC-CEDICT and HanDeDict entries
 npm run audio           # after changing content: generate the missing audio clips (needs the Python setup below)
 ```
 
@@ -27,6 +28,8 @@ npm run audio           # after changing content: generate the missing audio cli
 - Words missing from CC-CEDICT or HanDeDict
 - duplicate ids, or an Item introduced by two Lessons
 - Stage budget overruns
+
+New Units are drafted by Claude, one Unit per session, following [`content/DRAFTING.md`](content/DRAFTING.md) (sources, budget, Scene style, pronunciation checks).
 
 The dictionaries are checked against small committed extracts in `content/dictionaries/`, so CI and Cloudflare builds need no download. Sources and licences are listed in [`content/ATTRIBUTION.md`](content/ATTRIBUTION.md).
 

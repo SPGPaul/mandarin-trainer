@@ -1,7 +1,44 @@
 {
   "items": {
+    "ninhao": "b7032340b423d4e9.mp3",
     "nihao": "b33efe2a958214ae.mp3",
+    "qing": "43c4b6a1b26ef988.mp3",
     "xiexie": "21b212f5bb272073.mp3",
+    "bukeqi": "e8e5dbe2b3f650eb.mp3",
+    "duibuqi": "34ca4f806b386063.mp3",
+    "meiguanxi": "d8d7cebc2a70c243.mp3",
+    "zaijian": "f91334a0a8332c97.mp3",
+    "qingwen": "ce7b1edd37a3657a.mp3",
+    "ni": "3034f6c35239c4fb.mp3",
+    "jiao": "e9205738448b7c90.mp3",
+    "shenme": "f16e494d324ad16c.mp3",
+    "mingzi": "9a3e4b32ee75ab1a.mp3",
+    "wo": "a59978e4add70f76.mp3",
+    "ne": "a3f71cdd7a48e346.mp3",
+    "naguoren": "71d7ac1d856170f1.mp3",
+    "shi": "b2fa6990063cd9f5.mp3",
+    "deguo": "039ed5068121d971.mp3",
+    "ren": "9fd1d1d05fe3a98a.mp3",
+    "ma": "37bf805612b8db18.mp3",
+    "beijing": "e03e70f5b2801565.mp3",
+    "bushi": "9c2d556e357d8801.mp3",
+    "shanghai": "e7c18da44592ede4.mp3",
+    "ta-she": "7b43dae111a2047a.mp3",
+    "pengyou": "512f8e299d56616a.mp3",
+    "hengaoxingrenshini": "9986daa9fc9feabc.mp3",
+    "ye": "ac8fd110239e093b.mp3",
+    "xihuan": "acbe2fc77f89d444.mp3",
+    "zhongguo": "43202ffa2574c24e.mp3",
+    "hen": "53f0dde09a9831a0.mp3",
+    "hao": "0155c784fdd3e1b1.mp3",
+    "hui": "57078531f58b1c57.mp3",
+    "shuo": "bba36ef6d16fdbc2.mp3",
+    "zhongwen": "05ee9c063ddaceae.mp3",
+    "yingyu": "2063507698712035.mp3",
+    "yidianr": "ea47b88e8dd87824.mp3",
+    "tingbudong": "3fe9ec2c5ab6b58c.mp3",
+    "manyidian": "97d7813570626fd6.mp3",
+    "zaishuoyibian": "d1a584c372aad7a9.mp3",
     "shui": "b06f0be417cf0fb2.mp3",
     "cha": "b356ddd4d56acb32.mp3",
     "woyao": "766a68d6f50a00dd.mp3",
@@ -10,6 +47,46 @@
     "maidan": "eb39421eb2d1986f.mp3"
   },
   "lines": {
+    "hello-1": [
+      "621de74aad2a3472.mp3",
+      "33612bdb7296858e.mp3",
+      "111f784a26ce9f65.mp3",
+      "d2ec3c17f5c908b0.mp3",
+      "d651bc745325532c.mp3",
+      "18f0952d635c44b3.mp3",
+      "b576830507b2b9b1.mp3",
+      "cd4f76b08d061a3f.mp3"
+    ],
+    "hello-2": [
+      "47fd0f5ca8f185c4.mp3",
+      "2dca3c17a172c99d.mp3",
+      "becfeb2a6709d70f.mp3",
+      "b450fdfc745557b0.mp3",
+      "5e7e3a8304ea2c69.mp3"
+    ],
+    "hello-3": [
+      "19cb84e7d4507fee.mp3",
+      "d00ba2a49b7d1dbb.mp3",
+      "4c4559d082779c64.mp3",
+      "b53a3bb6ba4a5fa8.mp3",
+      "4c4559d082779c64.mp3",
+      "8fc8d0fbf9cff6e2.mp3"
+    ],
+    "hello-4": [
+      "6f66150c30bad984.mp3",
+      "ae1f24ec82db87db.mp3",
+      "a91058f84078051c.mp3",
+      "e5547674119896df.mp3",
+      "c4ebeb8bd5ed0dde.mp3"
+    ],
+    "hello-5": [
+      "9ed3455a5f5c900a.mp3",
+      "f57335c432663d7c.mp3",
+      "d6a08e4164f46414.mp3",
+      "acdc2f4ba88dc420.mp3",
+      "892cabf25a431e41.mp3",
+      "6328b95c16163ca6.mp3"
+    ],
     "food-drink-1": [
       "33612bdb7296858e.mp3",
       "279adb34d227ca2b.mp3",
@@ -21,6 +98,34 @@
     ]
   },
   "sentences": {
+    "hello-1": {
+      "thanks-bye": "99080aa9c6df2dec.mp3",
+      "hello-thanks": "629428d0431cff70.mp3"
+    },
+    "hello-2": {
+      "whats-your-name": "16e7e1421a404ba5.mp3",
+      "may-i-ask-name": "0a9032d91f2bfe1b.mp3",
+      "and-you": "1486c71f2f275cef.mp3"
+    },
+    "hello-3": {
+      "from-germany": "31a01de66e9ecb73.mp3",
+      "where-from": "8f4d3520c4801f8c.mp3",
+      "from-beijing-question": "d93b948c3876ab5b.mp3",
+      "not-from-shanghai": "87d753a6032f98a0.mp3"
+    },
+    "hello-4": {
+      "she-is-my-friend": "5bf647dd4b8968fe.mp3",
+      "i-like-china": "11fe00fbf0d2b7bc.mp3",
+      "me-too-germany": "c864ed8de44af9cf.mp3",
+      "china-is-great": "445b760c0a8babc8.mp3"
+    },
+    "hello-5": {
+      "speak-chinese-question": "1ee917e8ddb6c778.mp3",
+      "speak-english-question": "4c57799861407404.mp3",
+      "dont-understand": "786c9fa110420456.mp3",
+      "say-again": "c584aacad30db262.mp3",
+      "slower-please": "058fdd940c88b7a8.mp3"
+    },
     "food-drink-1": {
       "want-this": "ad5d5b3c4e96777c.mp3",
       "want-tea": "2b210a9194b38d04.mp3",

@@ -1,0 +1,57 @@
+id: hello-5
+unit: hello
+order: 5
+title: Ich verstehe nicht
+
+# Am Obststand auf dem Markt
+scene:
+  - speaker: Verkäuferin
+    hanzi: 你好！你会说中文吗？
+    pinyin: nǐ hǎo! nǐ huì shuō Zhōngwén ma?
+    german: Hallo! Sprichst du Chinesisch?
+    items: [hui, shuo, zhongwen]
+  - speaker: Du
+    learner: true
+    hanzi: 会一点儿。你会说英语吗？
+    pinyin: huì yìdiǎnr. nǐ huì shuō Yīngyǔ ma?
+    german: Ein bisschen. Sprichst du Englisch?
+    items: [yidianr, yingyu]
+  - speaker: Verkäuferin
+    hanzi: 不会。你是哪国人？你喜欢北京吗？
+    pinyin: bú huì. nǐ shì nǎ guó rén? nǐ xǐhuan Běijīng ma?
+    german: Nein. Woher kommst du? Magst du Peking?
+  - speaker: Du
+    learner: true
+    hanzi: 对不起，我听不懂。请再说一遍。
+    pinyin: duìbuqǐ, wǒ tīng bu dǒng. qǐng zài shuō yí biàn.
+    german: Entschuldigung, ich verstehe nicht. Bitte noch einmal.
+    items: [tingbudong, zaishuoyibian]
+  - speaker: Verkäuferin
+    hanzi: 你喜欢北京吗？
+    pinyin: nǐ xǐhuan Běijīng ma?
+    german: Magst du Peking?
+  - speaker: Du
+    learner: true
+    hanzi: 喜欢！请慢一点说。
+    pinyin: xǐhuan! qǐng màn yìdiǎn shuō.
+    german: Ja! Bitte sprich etwas langsamer.
+    items: [manyidian]
+
+newItems: [hui, shuo, zhongwen, yingyu, yidianr, tingbudong, zaishuoyibian, manyidian]
+
+sentences:
+  - id: speak-chinese-question
+    items: [ni, hui, shuo, zhongwen, ma]
+    german: Sprichst du Chinesisch?
+  - id: speak-english-question
+    items: [ni, hui, shuo, yingyu, ma]
+    german: Sprichst du Englisch?
+  - id: dont-understand
+    items: [wo, tingbudong]
+    german: Ich verstehe nicht.
+  - id: say-again
+    items: [qing, zaishuoyibian]
+    german: Bitte noch einmal.
+  - id: slower-please
+    items: [qing, manyidian, shuo]
+    german: Bitte sprich etwas langsamer.
