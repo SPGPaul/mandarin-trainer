@@ -26,3 +26,4 @@ dist-ssr
 *.sw?
 test-results/
 playwright-report/
+.cache/

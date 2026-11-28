@@ -1,0 +1,52 @@
+# Extract for this repo's content/, written by scripts/content/fetch-dictionaries.ts.
+# Source: https://handedict.zydeo.net/api/export/download/handedict.u8.gz
+# Licence: CC BY-SA 3.0 (file header) / 2.0 DE (website). Only entries whose headword occurs in the content are kept.
+#
+# HanDeDict
+# Kollaborativ entwickeltes, freies chinesisch-deutsches Wörterbuch
+# Veröffentlicht von Gábor L Ugray
+# Datenstand: 2026-11-28T02:30:01Z
+#
+# Lizenz: CC-BY-SA 3.0
+# https://creativecommons.org/licenses/by-sa/3.0/deed.de
+#
+# Online-Suche und Redaktionsoberfläche:
+# https://handedict.zydeo.net/
+#
+# Ursprünglich erstellt mit der Unterstützung der Chinesisch-Deutschen Gesellschaft e.V. Hamburg,
+# unter der Leitung von Dr. Michael Klaus Engel und Jan Hefti
+# https://web.archive.org/web/20150325185952/http://www.handedict.de/chinesisch_deutsch.php?mode=dl
+# https://web.archive.org/web/20150325174145/http://www.handedict.de/chinesisch_deutsch.php?mode=about
+#
+# Format: Diese Datei ist kompatibel mit dem ursprünglichen CEDICT-Format.
+# Als Erweiterung enthält die Datei die gesamte Änderungsgeschichte jedes Eintrags.
+# Die Benutzernamen deuten die Urheber der Änderungen/Beiträge an.
+# Siehe https://handedict.zydeo.net/de/read/details oder https://github.com/gugray/HanDeDict
+# ID-a00af3L
+# Ver 2011-05-28T01:27:49Z HanDeDict Stat-New 001>Originalversion HanDeDict-Datei
+# 直前 直前 [zhi2 qian2] /geradeaus (u.E.)/
+# Ver 2016-10-23T15:32:07Z zydeo-robot Stat-New 002>Datenbereinigung
+# 直前 直前 [zhi2 qian2] /geradeaus/
+# Ver 2023-11-02T17:12:17Z nikolaus Stat-New >Wortart
+這 这 [zhei4] /diese, dieser, dieses (Pron)/
+呢 呢 [ne5] /(wird am Ende eines Fragesatzes verwendet); Bsp.: 我是中國人，你呢？ 我是中国人，你呢？ -- Ich bin Chinese, und du?; Bsp.: 怎麼辦呢？ 怎么办呢？ -- Was machen wir jetzt?/(drückt am Ende eines Aussagesatzes aus, dass eine Handlung oder ein Zustand andauert); Bsp.: 我現在忙著呢。 我现在忙着呢。 -- Ich bin im Moment beschäftigt./(markiert eine Pause im Satz); Bsp.: 想去呢，你就去。 想去呢，你就去。 -- Wenn du gehen willst, dann geh./
+好 好 [hao3] /gut; schön (Adj); Bsp.: 好天氣 好天气 -- schönes Wetter; Bsp.: 好主意 好主意 -- gute Idee; Bsp.: 好地方 好地方 -- netter Ort/nett; gut (Adj); Bsp.: 好朋友 好朋友 -- guter Freund/gesund (Adj); in guter Gesundheit (S); Bsp.: 他的身體很好。 他的身体很好。 -- Er erfreut sich guter Gesundheit./leicht; angenehm (Adj); Bsp.: 好懂 好懂 -- leicht zu verstehen; Bsp.: 好回答 好回答 -- einfach zu beantworten/fertig; bereit (Adj); Bsp.: 我準備好了。 我准备好了。 -- Ich bin bereit./einige (Num); viele (Pron); Bsp.: 好幾天 好几天 -- einige Tage; Bsp.: 好多人 好多人 -- viele Leute/in Ordnung (S); okay (Adj); Bsp.: 好了，不要再說了。 好了，不要再说了。 -- Okay, lasst uns nicht mehr darüber sprechen./sehr (Adv); Bsp.: 今天好熱啊！ 今天好热啊！ -- Wie heiß es heute ist!/dürfen; können; sollen (V); Bsp.: 我好進來嗎？ 我好进来吗？ -- Darf ich reinkommen?; Bsp.: 時間不早了，我好走了。 时间不早了，我好走了。 -- Es wird spät, ich sollte jetzt gehen./(wird verwendet, um Lob auszudrücken); Bsp.: 叫好 叫好 -- applaudieren; Beifall klatschen/
+茶 茶 [cha2] /Tee (S, Ess); Bsp.: 綠茶 绿茶 -- grüner Tee; Bsp.: 紅茶 红茶 -- schwarzer Tee; Schwarztee; Bsp.: 茶杯 茶杯 -- Teetasse; Bsp.: 喝茶 喝茶 -- Tee trinken; Bsp.: 倒茶 倒茶 -- Tee eingießen; Bsp.: 摘茶 摘茶 -- Tee pflücken; Bsp.: 半杯茶 半杯茶 -- eine halbe Tasse Tee; Bsp.: 綠茶很對我的胃口。 绿茶很对我的胃口。 -- Grüner Tee ist ganz nach meinem Geschmack./dunkelbraun (Adj); Bsp.: 茶色 茶色 -- dunkelbraun/Cha (Eig, Fam)/
+你 你 [ni3] /du, dir, dich (männliche Form) (Pron); Bsp.: 你在那兒？ 你在哪儿？ -- Wo bist du?; Bsp.: 你媽媽 你妈妈 -- deine Mama/(Plural) ihr (Pron); Bsp.: 你校 你校 -- ihre Schule/man (Pron)/
+我要 我要 [wo3 yao4] /Ich möchte (Phrase)/
+單 单 [dan1] /allein (Konj)/einzeln (Adj)/Formular (S)/
+個 个 [ge4] /ZEW für allgemeine Dinge (Zähl); Bsp.: 一個人 一个人 -- allein; Bsp.: 三個月 三个月 -- drei Monate; Bsp.: 四個星期 四个星期 -- vier Wochen; Bsp.: 每兩個星期 每两个星期 -- alle zwei Wochen; Bsp.: 幾個人 几个人 -- ein paar Leute/(ZEW zwischen einem Verb und seinem Objekt); Bsp.: 說個話兒 说个话儿 -- mal was sagen/individuell; persönlich (Adj); Bsp.: 個別 个别 -- individuell; speziell; spezifisch; Bsp.: 個人 个人 -- individuell; persönlich; Bsp.: 個體 个体 -- individuell; einzeln; Bsp.: 個性 个性 -- Individualität; Persönlichkeit/(wird zwischen einem Verb und einem Komplement verwendet); Bsp.: 他們玩個高興。 他们玩个高兴。 -- Sie haben eine gute Zeit./
+水 水 [shui3] /Wasser (S); Bsp.: 喝水 喝水 -- Wasser trinken; Bsp.: 冷水 冷水 -- kaltes Wasser; Bsp.: 白水 白水 -- abgekochtes Wasser; Bsp.: 水開了。 水开了。 -- Das Wasser kocht./Fluss (S); Bsp.: 漢水 汉水 -- Han-Fluss/Gewässer (S); Bsp.: 水陸聯運 水陆联运 -- Transport zu Wasser und zu Lande/Flüssigkeit (S); Bsp.: 桔子水 桔子水 -- Orangeade; Orangensaft; Bsp.: 墨水兒 墨水儿 -- Tinte; Bsp.: 藥水 药水 -- flüssige Medizin; Balsam; Lotion/schwimmen (V); Bsp.: 你會水嗎？ 你会水吗？ -- Kannst du schwimmen?/ZEW für Waschgang, Waschung (Zähl)/(Nationalität) Shui (S, Ethn)/Shui (Eig, Fam)/
+這 这 [zhe4] /diese, das (Pron); Bsp.: 這本書 这本书 -- dieses Buch; Bsp.: 這孩子 这孩子 -- dieses Kind; Bsp.: 這是我的朋友。 这是我的朋友。 -- Das ist mein Freund./nun, jetzt (Adv); Bsp.: 我這就去。 我这就去。 -- Ich gehe jetzt./
+謝謝 谢谢 [xie4 xie5] /danken (V); danke; vielen Dank (Int); Bsp.: 謝謝，不客氣。 谢谢，不客气。 -- Danke, gern geschehen./
+買單 买单 [mai3 dan1] /Kaufauftrag (S)/bezahlen (V)/
+要 要 [yao4] /Hauptpunkt, wesentlicher Punkt (S); Bsp.: 摘要 摘要 -- Zusammenfassung; Auszug; Exzerpt/wichtig, bedeutend (Adj); Bsp.: 重要 重要 -- wichtig; bedeutend; Bsp.: 主要 主要 -- wesentlich; hauptsächlich/wollen, mögen, wünschen (V); Bsp.: 你要什麼？ 你要什么？ -- Was möchtest du?; Bsp.: 我要一杯水。 我要一杯水。 -- Ich möchte ein Glas Wasser./etw. haben wollen; verlangen; fordern; um etw. bitten (V); Bsp.: 他要我等一下。 他要我等一下。 -- Er bat mich zu warten./müssen (V); Bsp.: 路很滑，大家要小心。 路很滑，大家要小心。 -- Der Weg ist glitschig, jeder sollte sich vorsehen./benötigen (V); Bsp.: 到那里要五個小時。 到那里要五个小时。 -- Bis dorthin braucht man fünf Stunden./werden (V); Bsp.: 要下雨了。 要下雨了。 -- Es wird gleich regnen./(wird in Vergleichen verwendet, um den Unterschied hervorzuheben); Bsp.: 你的工作要比我的輕鬆得多。 你的工作要比我的轻松得多。 -- Deine Arbeit ist viel leichter als meine./wenn, falls (Konj); im Fall; Bsp.: 要是 要是 -- wenn; falls; im Fall; Bsp.: 明天要下雨，我們就不去了。 明天要下雨，我们就不去了。 -- Wenn es morgen regnet, gehen wir nicht hin./entweder...oder... (Phrase)/
+單 单 [shan4] /Schan (Eig, Fam)/Häuptling (S)/Schan (Titel eines Hunnenhäuptlings) (S, Gesch)/
+買 买 [mai3] /kaufen; einkaufen (V); Bsp.: 買蘋果 买苹果 -- Äpfel kaufen; Bsp.: 買東西 买东西 -- einkaufen gehen/
+我 我 [wo3] /ich (Pron); Bsp.: 我和你 我和你 -- ich und du; Bsp.: 我是中國人。 我是中国人。 -- Ich bin Chinese./wir; unsere (Pron); Bsp.: 我國 我国 -- unser Land; Bsp.: 我校 我校 -- unsere Schule/selbst (Pron); Bsp.: 自我 自我 -- selbst; die eigene Person; Bsp.: 忘我 忘我 -- selbstlos; uneigennützig/
+這個 这个 [zhe4 ge5] /dieser (Pron)/
+辣 辣 [la4] /scharf (Adj, Ess)/scharfer Geschmack (S, Ess)/
+你好 你好 [ni3 hao3] /Hallo! (Int)/Guten Tag! (Int)/
+謝 谢 [xie4] /danken, sich bedanken (V)/welken, vertrocknen, verblühen (V)/Xie (Eig, Fam)/
+嗎 吗 [ma5] /(wird am Ende eines Fragesatzes verwendet); Bsp.: 你學生嗎？ 你学生吗？ -- Bist du Student?; Bsp.: 我好進來嗎？ 我好进来吗？ -- Darf ich reinkommen?; Bsp.: 屋里有人嗎？ 屋里有人吗？ -- Ist jemand im Zimmer?/
+不 不 [bu4] /nicht (Adv); Bsp.: 他不會說漢語。 他不会说汉语。 -- Er kann nicht Chinesisch sprechen.; Bsp.: 我不吃蘋果。 我不吃苹果。 -- Ich esse keine Äpfel./nein (Adv); Bsp.: 他是學生嗎？不，他不是。 他是学生吗？不，他不是。 -- Ist er Student? Nein, er ist keiner./

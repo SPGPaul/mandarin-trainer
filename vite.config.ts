@@ -3,9 +3,11 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { coursePlugin } from './scripts/content/vite-plugin.ts'
 
 export default defineConfig({
   plugins: [
+    coursePlugin(),
     react(),
     tailwindcss(),
     VitePWA({

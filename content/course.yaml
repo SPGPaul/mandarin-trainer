@@ -1,0 +1,16 @@
+# The Course structure: Stages with their Item budgets, and the Units in path order.
+# Lessons live in units/<nn-unit>/lesson-NN.yaml; Items in items.yaml.
+
+stages:
+  - stage: 1
+    title: Survival
+    budget: { words: 300, phrases: 150 }
+  - stage: 2
+    title: Konversation
+    budget: { words: 500, phrases: 100 }
+
+units:
+  - id: food-drink
+    stage: 1
+    order: 4
+    title: Essen & Trinken

@@ -1,0 +1,55 @@
+id: food-drink-1
+unit: food-drink
+order: 1
+title: Im Restaurant bestellen
+
+scene:
+  - speaker: Kellnerin
+    hanzi: 你好！
+    pinyin: nǐ hǎo!
+    german: Hallo!
+  - speaker: Du
+    learner: true
+    hanzi: 你好！我要这个。
+    pinyin: nǐ hǎo! wǒ yào zhège.
+    german: Hallo! Ich möchte das hier.
+    items: [woyao, zhege]
+  - speaker: Kellnerin
+    hanzi: 辣吗？
+    pinyin: là ma?
+    german: Scharf?
+  - speaker: Du
+    learner: true
+    hanzi: 不辣，谢谢。我要茶。
+    pinyin: bú là, xièxie. wǒ yào chá.
+    german: Nicht scharf, danke. Ich möchte Tee.
+    items: [bula, cha]
+  - speaker: Kellnerin
+    hanzi: 水呢？
+    pinyin: shuǐ ne?
+    german: Und Wasser?
+    items: [shui]
+  - speaker: Du
+    learner: true
+    hanzi: 要，谢谢！
+    pinyin: yào, xièxie!
+    german: Ja, danke!
+  - speaker: Du
+    learner: true
+    hanzi: 买单！
+    pinyin: mǎidān!
+    german: Die Rechnung, bitte!
+    items: [maidan]
+
+newItems: [shui, cha, woyao, zhege, bula, maidan]
+
+sentences:
+  - id: want-this
+    items: [woyao, zhege]
+    german: Ich möchte das hier.
+  - id: want-tea
+    items: [woyao, cha]
+    german: Ich möchte Tee.
+  - id: not-spicy-thanks
+    items: [bula, xiexie]
+    german: Nicht scharf, danke.

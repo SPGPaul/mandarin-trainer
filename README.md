@@ -12,8 +12,22 @@ npm install
 npm run dev        # local dev server
 npm test           # unit tests (Vitest)
 npm run e2e        # browser tests (Playwright; first run `npx playwright install chromium`)
-npm run build      # production build into dist/
+npm run build      # production build into dist/ (fails on content errors)
+npm run content:check   # validate content/ on its own
+npm run content:dicts   # after changing Chinese text: download CC-CEDICT + HanDeDict, refresh the extracts
 ```
+
+## Content
+
+`content/course.yaml` holds the Stages (with their Item budgets) and Units, `content/items.yaml` the Item registry, and `content/units/<nn-unit>/lesson-NN.yaml` one file per Lesson. At build time `scripts/content/` validates it and compiles it into the typed Course that the app imports from `src/content`. The validator rejects:
+- schema errors and misspelt fields
+- unknown Item or Unit references
+- Pinyin that doesn't match CC-CEDICT (spoken tone for 不/一, third-tone sandhi unmarked)
+- Words missing from CC-CEDICT or HanDeDict
+- duplicate ids, or an Item introduced by two Lessons
+- Stage budget overruns
+
+The dictionaries are checked against small committed extracts in `content/dictionaries/`, so CI and Cloudflare builds need no download. Sources and licences are listed in [`content/ATTRIBUTION.md`](content/ATTRIBUTION.md).
 
 ## Layout
 

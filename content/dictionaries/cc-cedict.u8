@@ -1,0 +1,67 @@
+# Extract for this repo's content/, written by scripts/content/fetch-dictionaries.ts.
+# Source: https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz
+# Licence: CC BY-SA 4.0. Only entries whose headword occurs in the content are kept.
+#
+# CC-CEDICT
+# Community maintained free Chinese-English dictionary.
+# 
+# Published by MDBG
+# 
+# License:
+# Creative Commons Attribution-ShareAlike 4.0 International License
+# https://creativecommons.org/licenses/by-sa/4.0/
+# 
+# Referenced works:
+# CEDICT - Copyright (C) 1997, 1998 Paul Andrew Denisowski
+# 
+# CC-CEDICT can be downloaded from:
+# https://www.mdbg.net/chinese/dictionary?page=cc-cedict
+# 
+# Additions and corrections can be sent through:
+# https://cc-cedict.org/editor/editor.php
+# 
+# For more information about CC-CEDICT see:
+# https://cc-cedict.org/wiki/
+# 
+#! version=1
+#! subversion=0
+#! format=ts
+#! charset=UTF-8
+#! entries=125485
+#! publisher=MDBG
+#! license=https://creativecommons.org/licenses/by-sa/4.0/
+#! date=2026-11-28T03:00:53Z
+#! time=1795834853
+不 不 [bu4] /no; not so/(bound form) not; un-/
+你 你 [ni3] /you (informal, as opposed to courteous 您[nin2])/
+你好 你好 [ni3 hao3] /hello; hi/
+個 个 [ge3] /used in 自個兒|自个儿[zi4 ge3 r5]/
+個 个 [ge4] /(classifier used before a noun that has no specific classifier)/(bound form) individual/
+呢 呢 [ne5] /(sentence-final particle) used in questions to link back to prior discourse or context ("what about...?", "and...?")/(sentence-final particle) indicating that a state or situation still holds/(discourse particle) used to mark a slight pause or emphasis in speech/
+呢 呢 [ni2] /dense wool fabric (used for coats and jackets)/
+單 单 [Shan4] /surname Shan/
+單 单 [chan2] /used in 單于|单于[chan2 yu2]/
+單 单 [dan1] /bill/list/form/single/only/sole/odd number/CL:個|个[ge4]/
+嗎 吗 [ma2] /(coll.) what?/
+嗎 吗 [ma3] /used in 嗎啡|吗啡[ma3 fei1]/
+嗎 吗 [ma5] /(question particle for "yes-no" questions)/
+好 好 [hao3] /good/appropriate; proper/all right!/(before a verb) easy to/(before a verb) good to/(before an adjective for exclamatory effect) so/(verb complement indicating completion)/(of two people) close; on intimate terms/(after a form of address) hello/
+好 好 [hao4] /to be fond of; to have a tendency to; to be prone to/
+妳 你 [ni3] /you (Note: In Taiwan, 妳 is used to address females, but in mainland China, it is not commonly used. Instead, 你 is used to address both males and females.)/
+我 我 [wo3] /I; me; my/
+水 水 [Shui3] /surname Shui/Shui ethnic group/
+水 水 [shui3] /water/(after a name) ... River/to swim (used mostly in 會水|会水[hui4 shui3] and 水性[shui3 xing4])/(coll.) lacking in substance; shoddy/(bound form) additional cost; extra income/classifier for washings of a garment/
+箇 个 [ge4] /variant of 個|个[ge4]/
+茶 茶 [cha2] /tea/tea plant/CL:杯[bei1],壺|壶[hu2]/
+要 要 [yao1] /(bound form) to demand; to coerce/
+要 要 [yao4] /to want; to need; to ask for/will; shall; about to/need to; should/if (same as 要是[yao4 shi5])/(bound form) important/
+謝 谢 [Xie4] /surname Xie/
+謝 谢 [xie4] /to thank/(bound form) to apologize/(bound form) to decline; to refuse/(bound form) (of flowers, leaves etc) to wither/
+謝謝 谢谢 [xie4 xie5] /to thank/thanks/thank you/
+買 买 [mai3] /to buy/to purchase/
+買單 买单 [mai3 dan1] /to pay the bill; to pick up the tab/
+辢 辣 [la4] /old variant of 辣[la4]/
+辣 辣 [la4] /hot (spicy)/pungent/(of chili pepper, raw onions etc) to sting/to burn/
+這 这 [zhe4] /(pronoun) this; these/(bound form) this; the (followed by a noun)/(bound form) this; these (followed by a classifier) (in this sense, commonly pr. [zhei4], esp. in Beijing)/
+這 这 [zhei4] /(coll.) this/
+這個 这个 [zhe4 ge5] /(pronoun) this/(adjective) this/

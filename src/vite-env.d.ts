@@ -6,3 +6,8 @@ interface ImportMetaEnv {
   /** "fake" in the e2e build: use the in-memory backend instead of Supabase. */
   readonly VITE_BACKEND?: 'fake'
 }
+
+declare module 'virtual:course' {
+  const course: import('./content/types.ts').Course
+  export default course
+}
