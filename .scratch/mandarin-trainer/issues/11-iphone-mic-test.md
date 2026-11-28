@@ -1,7 +1,7 @@
 # Test microphone and speech recognition in an iPhone Home Screen app
 
 Type: task
-Status: open
+Status: claimed
 Blocked by: —
 
 ## Question
