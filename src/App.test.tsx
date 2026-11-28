@@ -2,19 +2,22 @@ import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { App } from './App.tsx'
+import { createFakeBackend } from './backend/fake.ts'
 
-function renderAt(path: string) {
+async function renderAt(path: string) {
+  const backend = createFakeBackend([{ username: 'paul', password: 'pw', displayName: 'Paul' }])
+  await backend.signIn('paul', 'pw')
   return render(
     <MemoryRouter initialEntries={[path]}>
-      <App />
+      <App backend={backend} />
     </MemoryRouter>,
   )
 }
 
 describe('App shell', () => {
-  it('shows the lesson path on Home', () => {
-    renderAt('/')
-    expect(screen.getByRole('heading', { name: 'Lernen' })).toBeInTheDocument()
+  it('shows the lesson path on Home', async () => {
+    await renderAt('/')
+    expect(await screen.findByRole('heading', { name: 'Lernen' })).toBeInTheDocument()
   })
 
   it.each([
@@ -22,14 +25,14 @@ describe('App shell', () => {
     ['/leaderboard', 'Rangliste'],
     ['/settings', 'Profil'],
     ['/lesson/u4-l1', 'Lektion'],
-  ])('routes %s to its page', (path, heading) => {
-    renderAt(path)
-    expect(screen.getByRole('heading', { name: heading })).toBeInTheDocument()
+  ])('routes %s to its page', async (path, heading) => {
+    await renderAt(path)
+    expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument()
   })
 
-  it('has a bottom navigation to every main page', () => {
-    renderAt('/')
-    const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' })
+  it('has a bottom navigation to every main page', async () => {
+    await renderAt('/')
+    const nav = await screen.findByRole('navigation', { name: 'Hauptnavigation' })
     for (const label of ['Lernen', 'Wiederholen', 'Rangliste', 'Profil']) {
       expect(nav).toHaveTextContent(label)
     }

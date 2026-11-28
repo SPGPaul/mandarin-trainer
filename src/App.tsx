@@ -1,8 +1,11 @@
 import { NavLink, Route, Routes } from 'react-router'
+import { AuthProvider, useAuth } from './auth/AuthContext.tsx'
+import type { Backend } from './backend/types.ts'
 import { HomePage } from './pages/HomePage.tsx'
 import { LessonPage } from './pages/LessonPage.tsx'
 import { ReviewPage } from './pages/ReviewPage.tsx'
 import { LeaderboardPage } from './pages/LeaderboardPage.tsx'
+import { LoginPage } from './pages/LoginPage.tsx'
 import { SettingsPage } from './pages/SettingsPage.tsx'
 
 const NAV = [
@@ -12,7 +15,23 @@ const NAV = [
   { to: '/settings', label: 'Profil', icon: '⚙️' },
 ]
 
-export function App() {
+export function App({ backend }: { backend: Backend }) {
+  return (
+    <AuthProvider backend={backend}>
+      <Gate />
+    </AuthProvider>
+  )
+}
+
+/** Every page needs a logged-in Learner; otherwise the login screen shows, whatever the URL. */
+function Gate() {
+  const { status, learner } = useAuth()
+  if (status === 'loading') return <div className="min-h-dvh bg-bg" aria-busy="true" />
+  if (!learner) return <LoginPage />
+  return <Shell />
+}
+
+function Shell() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-bg text-ink">
       <main className="flex-1 px-4 pt-4 pb-24">
