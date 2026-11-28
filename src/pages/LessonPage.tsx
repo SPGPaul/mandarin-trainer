@@ -1,8 +1,143 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link, useParams } from 'react-router'
+import { course } from '../content/index.ts'
+import type { Course, Lesson } from '../content/types.ts'
+import { answer, current, next, progress, result, startLesson, type Answer, type LessonRun, type Step } from '../lesson/engine.ts'
+import { EndScreen } from './lesson/EndScreen.tsx'
+import { ExerciseView, RolePlayView } from './lesson/ExerciseView.tsx'
+import { Scene } from './lesson/Scene.tsx'
+
+const allLessons = (c: Course) => c.stages.flatMap((s) => s.units.flatMap((u) => u.lessons))
+
 export function LessonPage() {
+  const { lessonId } = useParams()
+  const lesson = allLessons(course).find((l) => l.id === lessonId)
+  if (!lesson) {
+    return (
+      <section>
+        <h1 className="text-2xl font-bold">Lektion</h1>
+        <p className="mt-2 text-mute">Diese Lektion gibt es nicht.</p>
+        <Link to="/" className="mt-4 inline-block font-bold text-accent">
+          Zur Übersicht
+        </Link>
+      </section>
+    )
+  }
+  return <PlayLesson key={lesson.id} lesson={lesson} />
+}
+
+function solution(step: Step, lesson: Lesson): string {
+  if (step.type === 'role-play') return lesson.scene[step.turn.line].hanzi
+  if (step.type !== 'exercise') return ''
+  const e = step.exercise
+  const item = (id: string) => course.items[id]
+  switch (e.kind) {
+    case 'listen':
+      return `${item(e.item).hanzi} (${item(e.item).pinyin}) = ${item(e.item).german}`
+    case 'tone':
+      return `${e.syllable.hanzi} = ${e.syllable.pinyin}`
+    case 'tiles-zh':
+      return e.answer.map((id) => item(id).hanzi).join('')
+    case 'tiles-de':
+      return e.answer.join(' ')
+    case 'match':
+      return ''
+  }
+}
+
+function PlayLesson({ lesson }: { lesson: Lesson }) {
+  const [run, setRun] = useState<LessonRun>(() => startLesson(course, lesson.id))
+  const [given, setGiven] = useState<Answer>()
+  const [feedback, setFeedback] = useState<{ correct: boolean; solution: string }>()
+  // When the current step appeared, to tell slow answers (Hard) from quick ones.
+  const shownAt = useRef(0)
+  useEffect(() => {
+    shownAt.current = Date.now()
+  }, [run.index])
+  const step = current(run)
+
+  const advance = () => {
+    setRun(next(run))
+    setGiven(undefined)
+    setFeedback(undefined)
+    window.scrollTo?.(0, 0)
+  }
+  const check = () => {
+    if (!given) return
+    const checked = answer(run, given, { ms: Date.now() - shownAt.current })
+    setRun(checked.run)
+    setFeedback({ correct: checked.correct, solution: checked.correct ? '' : solution(step, lesson) })
+  }
+
+  if (step.type === 'done') return <EndScreen course={course} result={result(run)} />
+
+  const view = { course, lesson, onChange: setGiven, locked: feedback !== undefined }
   return (
-    <section>
-      <h1 className="text-2xl font-bold">Lektion</h1>
-      <p className="mt-2 text-mute">Hier läuft bald eine Lesson: Scene, Übungen, Role-play.</p>
-    </section>
+    <div className="pb-40">
+      <div className="mb-4 flex items-center gap-3">
+        <Link to="/" aria-label="Lektion beenden" className="text-xl text-mute">
+          ✕
+        </Link>
+        <div
+          role="progressbar"
+          aria-label="Fortschritt"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(progress(run) * 100)}
+          className="h-3 flex-1 overflow-hidden rounded-full bg-line"
+        >
+          <div className="h-full bg-accent transition-[width]" style={{ width: `${progress(run) * 100}%` }} />
+        </div>
+      </div>
+
+      {/* A new key per step resets the views' own selection state. */}
+      <div key={`${run.index}/${run.steps.length}`}>
+        {step.type === 'scene' && <Scene course={course} lesson={lesson} />}
+        {step.type === 'exercise' && (
+          <>
+            {step.retry && <p className="mb-1 text-xs font-bold text-mute">Noch einmal</p>}
+            <ExerciseView {...view} exercise={step.exercise} />
+          </>
+        )}
+        {step.type === 'role-play' && <RolePlayView {...view} turn={step.turn} />}
+      </div>
+
+      <footer
+        className={`fixed inset-x-0 bottom-0 z-10 border-t border-line px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] ${
+          feedback === undefined ? 'bg-bg' : feedback.correct ? 'bg-[color-mix(in_srgb,var(--color-ok)_15%,var(--color-bg))]' : 'bg-[color-mix(in_srgb,var(--color-bad)_15%,var(--color-bg))]'
+        }`}
+      >
+        <div className="mx-auto max-w-md">
+          {feedback && (
+            <div role="status" className="mb-2">
+              <p className={`font-bold ${feedback.correct ? 'text-ok' : 'text-bad'}`}>{feedback.correct ? 'Richtig!' : 'Nicht ganz.'}</p>
+              {feedback.solution && <p lang="zh-CN">Lösung: {feedback.solution}</p>}
+            </div>
+          )}
+          {step.type === 'scene' ? (
+            <Cta onClick={advance}>Jetzt üben</Cta>
+          ) : feedback ? (
+            <Cta onClick={advance}>Weiter</Cta>
+          ) : (
+            <Cta onClick={check} disabled={!given}>
+              Prüfen
+            </Cta>
+          )}
+        </div>
+      </footer>
+    </div>
+  )
+}
+
+function Cta({ onClick, disabled, children }: { onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      className="w-full rounded-2xl bg-accent p-3.5 text-lg font-bold text-on-accent disabled:opacity-40"
+    >
+      {children}
+    </button>
   )
 }

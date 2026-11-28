@@ -1,0 +1,45 @@
+import { Link } from 'react-router'
+import type { Course } from '../../content/types.ts'
+import type { Grade, LessonResult } from '../../lesson/engine.ts'
+import { ItemRuby } from './Ruby.tsx'
+
+const GRADE: Record<Grade, { label: string; className: string; note: string }> = {
+  again: { label: 'Nochmal', className: 'text-bad', note: 'mit Fehler' },
+  hard: { label: 'Schwer', className: 'text-hard', note: 'mit Hilfe oder langsam' },
+  good: { label: 'Gut', className: 'text-ok', note: 'sauber' },
+}
+
+/** The end of a Lesson: XP and how each Item went. Nothing is saved yet. */
+export function EndScreen({ course, result }: { course: Course; result: LessonResult }) {
+  return (
+    <div>
+      <h1 className="text-2xl font-bold">Lektion geschafft!</h1>
+      <p className="mt-3 rounded-2xl border border-line bg-card p-4 text-xl font-bold">
+        +{result.xp} XP
+        <span className="ml-2 text-sm font-normal text-mute">
+          {result.mistakes === 0 ? 'ohne Fehler' : `${result.mistakes} Fehler`}
+        </span>
+      </p>
+      <section className="mt-3 rounded-2xl border border-line bg-card p-4">
+        <h2 className="font-bold">So lief es</h2>
+        <ul aria-label="Bewertung pro Wort" className="mt-2 divide-y divide-line">
+          {Object.entries(result.grades).map(([id, grade]) => (
+            <li key={id} className="flex items-center justify-between gap-3 py-2">
+              <span className="text-2xl">
+                <ItemRuby item={course.items[id]} />
+              </span>
+              <span className="flex-1 text-sm text-mute">{course.items[id].german}</span>
+              <span className={`font-bold ${GRADE[grade].className}`} title={GRADE[grade].note}>
+                {GRADE[grade].label}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 text-xs text-mute">Nochmal = Fehler · Schwer = Hilfe genutzt oder langsam · Gut = sauber</p>
+      </section>
+      <Link to="/" className="mt-4 block rounded-2xl bg-accent p-3.5 text-center font-bold text-on-accent">
+        Fertig
+      </Link>
+    </div>
+  )
+}

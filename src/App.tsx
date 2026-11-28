@@ -1,4 +1,6 @@
-import { NavLink, Route, Routes } from 'react-router'
+import { NavLink, Route, Routes, useMatch } from 'react-router'
+import { AudioProvider } from './audio/AudioContext.tsx'
+import { createBrowserPlayer, type AudioPlayer } from './audio/player.ts'
 import { AuthProvider, useAuth } from './auth/AuthContext.tsx'
 import type { Backend } from './backend/types.ts'
 import { HomePage } from './pages/HomePage.tsx'
@@ -15,10 +17,14 @@ const NAV = [
   { to: '/settings', label: 'Profil', icon: '⚙️' },
 ]
 
-export function App({ backend }: { backend: Backend }) {
+const browserPlayer = createBrowserPlayer()
+
+export function App({ backend, audio = browserPlayer }: { backend: Backend; audio?: AudioPlayer }) {
   return (
     <AuthProvider backend={backend}>
-      <Gate />
+      <AudioProvider player={audio}>
+        <Gate />
+      </AudioProvider>
     </AuthProvider>
   )
 }
@@ -32,9 +38,11 @@ function Gate() {
 }
 
 function Shell() {
+  // A Lesson takes the whole screen; its ✕ leads back.
+  const inLesson = useMatch('/lesson/:lessonId') !== null
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-bg text-ink">
-      <main className="flex-1 px-4 pt-4 pb-24">
+      <main className={inLesson ? 'flex-1 px-4 pt-4' : 'flex-1 px-4 pt-4 pb-24'}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/lesson/:lessonId" element={<LessonPage />} />
@@ -43,6 +51,7 @@ function Shell() {
           <Route path="/settings" element={<SettingsPage />} />
         </Routes>
       </main>
+      {!inLesson && (
       <nav aria-label="Hauptnavigation" className="fixed inset-x-0 bottom-0 border-t border-line bg-card pb-[env(safe-area-inset-bottom)]">
         <ul className="mx-auto flex max-w-md justify-around">
           {NAV.map((item) => (
@@ -61,6 +70,7 @@ function Shell() {
           ))}
         </ul>
       </nav>
+      )}
     </div>
   )
 }

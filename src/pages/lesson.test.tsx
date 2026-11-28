@@ -1,0 +1,111 @@
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router'
+import { describe, expect, it } from 'vitest'
+import manifest from '../../audio/manifest.json'
+import { App } from '../App.tsx'
+import type { AudioPlayer } from '../audio/player.ts'
+import { createFakeBackend } from '../backend/fake.ts'
+
+const LESSON = 'food-drink-1'
+
+/** Stands in for the browser's audio: records which clip files were played. */
+function fakePlayer() {
+  const played: string[] = []
+  const player: AudioPlayer = { play: (file) => void played.push(file) }
+  return { played, player }
+}
+
+async function openLesson() {
+  const backend = createFakeBackend([{ username: 'paul', password: 'pw', displayName: 'Paul' }])
+  await backend.signIn('paul', 'pw')
+  const audio = fakePlayer()
+  render(
+    <MemoryRouter initialEntries={[`/lesson/${LESSON}`]}>
+      <App backend={backend} audio={audio.player} />
+    </MemoryRouter>,
+  )
+  await screen.findByRole('heading', { name: 'Im Restaurant bestellen' })
+  return { user: userEvent.setup(), played: audio.played }
+}
+
+describe('playing a Lesson', () => {
+  it('opens with the Scene: tapping a line plays it and reveals its German', async () => {
+    const { user, played } = await openLesson()
+
+    const line = screen.getByRole('button', { name: /辣吗？/ })
+    expect(line).not.toHaveTextContent('Scharf?')
+    await user.click(line)
+
+    expect(played).toEqual([manifest.lines[LESSON][2]])
+    expect(line).toHaveTextContent('Scharf?')
+  })
+
+  it('highlights new Items in the Scene; tapping one opens its teaching card with Pinyin above the characters', async () => {
+    const { user, played } = await openLesson()
+
+    await user.click(screen.getByRole('button', { name: '不辣 (neu)' }))
+
+    const card = screen.getByRole('dialog', { name: '不辣' })
+    expect(within(card).getByText('bú là')).toBeInTheDocument()
+    expect(within(card).getByText('nicht scharf')).toBeInTheDocument()
+    expect(played).toEqual([manifest.items.bula])
+    await user.click(within(card).getByRole('button', { name: 'Anhören' }))
+    expect(played).toEqual([manifest.items.bula, manifest.items.bula])
+  })
+
+  it('plays every Exercise kind and the Role-play with Check and feedback, to an end screen with XP and a grade per Item', async () => {
+    const { user, played } = await openLesson()
+    await user.click(screen.getByRole('button', { name: 'Jetzt üben' }))
+
+    const seen = new Set<string>()
+    for (let guard = 0; guard < 80 && !screen.queryByRole('heading', { name: 'Lektion geschafft!' }); guard++) {
+      const heading = screen.getByRole('heading', { level: 2 }).textContent!
+      seen.add(heading)
+      if (heading === 'Welcher Ton?') {
+        await user.click(screen.getByRole('button', { name: 'Anhören' }))
+        expect(Object.values(manifest.syllables)).toContain(played.at(-1))
+      }
+      await answerSomehow(user, heading)
+      await user.click(screen.getByRole('button', { name: 'Prüfen' }))
+      expect(screen.getByRole('status')).toHaveTextContent(/Richtig!|Nicht ganz\./)
+      await user.click(screen.getByRole('button', { name: 'Weiter' }))
+    }
+
+    expect(seen).toEqual(
+      new Set(['Was hörst du?', 'Welcher Ton?', 'Übersetze ins Chinesische', 'Was bedeutet das?', 'Finde die Paare', 'Rollenspiel: Was sagst du?']),
+    )
+    expect(screen.getByText(/^\+1[05] XP$/)).toBeInTheDocument()
+    const grades = screen.getByRole('list', { name: 'Bewertung pro Wort' })
+    for (const hanzi of ['水', '茶', '我要', '这个', '不辣', '买单']) expect(grades).toHaveTextContent(hanzi)
+    expect(within(grades).getAllByText(/^(Nochmal|Schwer|Gut)$/).length).toBeGreaterThanOrEqual(6)
+  }, 30_000)
+
+  it('lets the Learner quit midway, back to Home', async () => {
+    const { user } = await openLesson()
+    await user.click(screen.getByRole('link', { name: 'Lektion beenden' }))
+    expect(await screen.findByRole('heading', { name: 'Lernen' })).toBeInTheDocument()
+  })
+})
+
+type User = ReturnType<typeof userEvent.setup>
+
+/** Gives some answer (not necessarily the right one), so Check can be pressed. */
+async function answerSomehow(user: User, heading: string) {
+  if (heading === 'Finde die Paare') {
+    // Tap each character, then German cells until the pair disappears.
+    const enabled = (label: string) => within(screen.getByRole('group', { name: label })).queryAllByRole('button').filter((b) => !b.hasAttribute('disabled'))
+    for (let left = enabled('Zeichen')[0]; left; left = enabled('Zeichen')[0]) {
+      await user.click(left)
+      for (const right of enabled('Deutsch')) {
+        await user.click(right)
+        if (left.hasAttribute('disabled')) break
+      }
+    }
+    return
+  }
+  const option = screen.queryAllByRole('button').find((b) => b.hasAttribute('aria-pressed') && !b.hasAttribute('disabled'))
+  if (option) return user.click(option)
+  const [tile] = within(screen.getByRole('group', { name: 'Bausteine' })).getAllByRole('button')
+  await user.click(tile)
+}

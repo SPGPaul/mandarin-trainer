@@ -84,3 +84,15 @@ export function drillSyllables(item: Pick<Item, 'hanzi' | 'pinyin'>): DrillSylla
     return [{ hanzi, pinyin: markTone(letters, tone), tone, key: `${letters}${tone}` }]
   })
 }
+
+/**
+ * Pairs each Han character with its Pinyin syllable, for ruby text over the characters.
+ * Punctuation gets no Pinyin. When the Pinyin can't be split per character, it goes over the whole text.
+ */
+export function annotate(hanzi: string, pinyin: string): { text: string; pinyin?: string }[] {
+  const chars = [...hanzi]
+  const syllables = splitSyllables(pinyin, chars.filter((c) => HAN.test(c)).length)
+  if (!syllables) return [{ text: hanzi, pinyin }]
+  let k = 0
+  return chars.map((c) => (HAN.test(c) ? { text: c, pinyin: syllables[k++] } : { text: c }))
+}

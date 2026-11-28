@@ -20,6 +20,11 @@ describe('App shell', () => {
     expect(await screen.findByRole('heading', { name: 'Lernen' })).toBeInTheDocument()
   })
 
+  it('links Home to the sample Lesson', async () => {
+    await renderAt('/')
+    expect(await screen.findByRole('link', { name: /Im Restaurant bestellen/ })).toHaveAttribute('href', '/lesson/food-drink-1')
+  })
+
   it.each([
     ['/review', 'Wiederholen'],
     ['/leaderboard', 'Rangliste'],
