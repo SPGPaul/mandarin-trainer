@@ -30,6 +30,10 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    // Audio clips stay files (never data: URLs in the bundle), loaded only when tapped.
+    assetsInlineLimit: (file) => (file.endsWith('.mp3') ? false : undefined),
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test-setup.ts'],
