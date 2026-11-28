@@ -33,6 +33,7 @@ A build-ready spec for v1 of a free, Duolingo-style PWA in which three German-sp
 - [PWA capabilities on iPhone and Android](issues/03-pwa-capabilities.md): daily push is feasible at €0 (iPhone needs the Home Screen install and a server cron sender); speaking works via Web Speech on Android but not in iPhone Home Screen apps, so it needs a WASM or Azure fallback.
 - [Spaced-repetition algorithm and library](issues/04-spaced-repetition-algorithm.md): FSRS via `ts-fsrs` (pinned to FSRS-6), graded automatically from Exercise results (Again/Hard/Good), with the review log kept.
 - [Open German–Mandarin content sources](issues/01-open-content-sources.md): AI drafts built on HSK 3.0 levels 1–3 (vocabulary budget), HanDeDict (German), CC-CEDICT (Pinyin cross-check), Tatoeba (example sentences) and Wikivoyage phrasebooks (coverage checklists); no Anki import; content licensed CC BY-SA 4.0.
+- [Free Mandarin TTS for pre-generated audio](issues/02-free-mandarin-tts.md): Google Cloud TTS free tier (Chirp 3 HD for words and sentences, WaveNet with pinyin markup for tone syllables), Amazon Polly as fallback; a listening test still has to confirm it.
 
 ## Not yet specified
 
