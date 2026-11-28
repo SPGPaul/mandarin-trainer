@@ -30,11 +30,10 @@ A build-ready spec for v1 of a free, Duolingo-style PWA in which three German-sp
 <!-- one line per resolved ticket: [title](issues/NN-slug.md): gist -->
 
 - [Free backend and hosting fit](issues/05-free-backend-hosting.md): Supabase Free (auth, sync, Leaderboard, daily cron) + Cloudflare Pages for the PWA and audio; reachability from mainland China is unverified.
+- [PWA capabilities on iPhone and Android](issues/03-pwa-capabilities.md): daily push is feasible at €0 (iPhone needs the Home Screen install and a server cron sender); speaking works via Web Speech on Android but not in iPhone Home Screen apps, so it needs a WASM or Azure fallback.
 
 ## Not yet specified
 
-- **Speaking Exercises**: in or out of v1, and in what form. Depends on [PWA capabilities on iPhone and Android](issues/03-pwa-capabilities.md).
-- **Daily reminder**: when it fires, what it says, and how it relates to the Streak and the Review queue.
 - **Character progression**: how and when a Learner moves from Pinyin-led to character recognition (signs, menus).
 - **Content quality**: whether AI-drafted Mandarin gets a native-speaker spot check, and how errors get reported from inside the app.
 - **Tone sandhi** in tone drills and audio (e.g. 你好, 不 / 一 changes).
