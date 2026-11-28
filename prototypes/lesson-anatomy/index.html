@@ -1,0 +1,294 @@
+<!doctype html>
+<!--
+  PROTOTYPE, throwaway. Wayfinder ticket: "What one Lesson looks like".
+  Plan: three structurally different Lesson anatomies for the same Food & drink content,
+  switchable via ?variant=A|B|C (bottom bar or arrow keys). The audio is the browser's
+  zh-CN voice, used only as a stand-in for the pre-generated TTS. Grades, intervals and XP are placeholders.
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson prototype</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1d1f;--mute:#6b6b70;--line:#e2dfd8;--accent:#d23f31;--accent-ink:#fff;--ok:#1f8a4c;--okbg:#e3f4ea;--bad:#b3261e;--badbg:#fbe4e2;--new:#7a4cc2;--sel:#fdeee9}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1f1f23;--ink:#f2f2f2;--mute:#a0a0a8;--line:#34343a;--accent:#ff6b5b;--accent-ink:#141416;--ok:#5fd393;--okbg:#17321f;--bad:#ff8a80;--badbg:#3a1a18;--new:#b892ff;--sel:#3a2320}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+.phone{max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:12px 16px 120px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.bar{flex:1;height:12px;background:var(--line);border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.tag{font-size:12px;color:var(--mute)}
+h2{font-size:20px;margin:6px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.big{font-size:56px;text-align:center;margin:10px 0}
+ruby{ruby-position:over}rt{font-size:.38em;color:var(--mute);letter-spacing:.02em}
+.big rt{font-size:22px}
+rt.faded{visibility:hidden}
+.reveal{cursor:pointer;border-bottom:2px dotted var(--mute)}
+.de{text-align:center;color:var(--mute);font-size:18px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--new);color:#fff;vertical-align:middle}
+.badge.rev{background:var(--mute)}
+button{font:inherit;color:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;padding:14px;margin:8px 0;background:var(--card);border:2px solid var(--line);border-radius:14px;font-size:17px}
+.opt.sel{border-color:var(--accent);background:var(--sel)}
+.spk{display:block;margin:10px auto;width:84px;height:84px;border-radius:24px;border:none;background:var(--accent);color:var(--accent-ink);font-size:36px}
+.spk.sm{display:inline-block;width:40px;height:40px;font-size:18px;border-radius:12px;margin:0 8px 0 0;vertical-align:middle}
+.tones{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tones .opt{text-align:center;font-size:24px;margin:0}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:64px;padding:10px;border-bottom:2px solid var(--line);margin-bottom:12px;align-items:flex-end}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{padding:8px 12px;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--card);font-size:22px}
+.tile.de{font-size:17px;color:var(--ink)}
+.tile.used{visibility:hidden}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}.match .opt{margin:0;text-align:center;min-height:64px}
+.opt.done{opacity:.25;pointer-events:none}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.line{display:flex;gap:10px;margin:10px 0;align-items:flex-start}.line.me{flex-direction:row-reverse}
+.bubble{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;max-width:78%;font-size:22px}
+.line.me .bubble{background:var(--sel)}
+.bubble small{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.who{font-size:12px;color:var(--mute);margin-top:12px;min-width:56px}
+.foot{position:fixed;left:0;right:0;bottom:52px;padding:12px 16px;background:var(--bg);border-top:1px solid var(--line)}
+.foot .in{max-width:430px;margin:0 auto}
+.foot.ok{background:var(--okbg)}.foot.bad{background:var(--badbg)}
+.fb{font-weight:700;margin-bottom:8px}.foot.ok .fb{color:var(--ok)}.foot.bad .fb{color:var(--bad)}
+.cta{width:100%;padding:14px;border:none;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:17px}
+.cta:disabled{opacity:.4}
+.ghost{background:none;border:2px solid var(--line);color:var(--ink);margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left}
+.g-Again{color:var(--bad);font-weight:700}.g-Hard{color:#c98a00;font-weight:700}.g-Good{color:var(--ok);font-weight:700}
+#statebtn{position:fixed;top:10px;right:10px;z-index:20;font-size:12px;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+#state{position:fixed;top:44px;right:10px;width:min(360px,calc(100vw - 20px));max-height:60vh;overflow:auto;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;box-shadow:0 8px 30px rgba(0,0,0,.2);display:none}
+#switch{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:6px;background:#111;color:#fff;border-radius:99px;padding:6px 8px;box-shadow:0 4px 18px rgba(0,0,0,.35);font-size:13px;white-space:nowrap}
+#switch button{background:#333;border:none;color:#fff;border-radius:99px;width:30px;height:30px}
+.note{font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<button id="statebtn" onclick="toggleState()">State</button>
+<div id="state"></div>
+<div class="phone" id="app"></div>
+<div id="switch"><button onclick="cycle(-1)">←</button><span id="vlabel"></span><button onclick="cycle(1)">→</button></div>
+<script>
+// ---------- content: Unit 4 "Food & drink", Stage 1, one Lesson ----------
+const ITEMS = {
+  shui:  {hz:'水',   py:'shuǐ',    de:'Wasser',              kind:'Word'},
+  cha:   {hz:'茶',   py:'chá',     de:'Tee',                 kind:'Word'},
+  woyao: {hz:'我要', py:'wǒ yào',  de:'Ich möchte …',        kind:'Phrase'},
+  zhege: {hz:'这个', py:'zhège',   de:'dieses hier',         kind:'Word'},
+  bula:  {hz:'不辣', py:'bú là',   de:'nicht scharf',        kind:'Phrase'},
+  maidan:{hz:'买单', py:'mǎidān',  de:'Die Rechnung, bitte!', kind:'Phrase'},
+  // from the Review queue (learned in Unit 1, Pinyin already faded)
+  xiexie:{hz:'谢谢', py:'xièxie',  de:'Danke',               kind:'Phrase', review:true},
+  nihao: {hz:'你好', py:'nǐ hǎo',  de:'Hallo',               kind:'Phrase', review:true},
+};
+const TONE = {
+  cha:{say:'茶', opts:['chā','chá','chǎ','chà'], ans:1},
+  shui:{say:'水', opts:['shuī','shuí','shuǐ','shuì'], ans:2},
+  la:{say:'辣', opts:['lā','lá','lǎ','là'], ans:3, item:'bula'},
+  mai:{say:'买', opts:['māi','mái','mǎi','mài'], ans:2, item:'maidan'},
+};
+const DIALOGUE = [
+  {who:'Kellnerin', hz:'你好！', py:'nǐ hǎo!', de:'Hallo!'},
+  {who:'Du', me:1, hz:'你好！我要这个。', py:'nǐ hǎo! wǒ yào zhège.', de:'Hallo! Ich möchte das hier.', ids:['woyao','zhege']},
+  {who:'Kellnerin', hz:'辣吗？', py:'là ma?', de:'Scharf?'},
+  {who:'Du', me:1, hz:'不辣，谢谢。我要茶。', py:'bú là, xièxie. wǒ yào chá.', de:'Nicht scharf, danke. Ich möchte Tee.', ids:['bula','woyao','cha']},
+  {who:'Kellnerin', hz:'水呢？', py:'shuǐ ne?', de:'Und Wasser?'},
+  {who:'Du', me:1, hz:'要，谢谢！', py:'yào, xièxie!', de:'Ja, danke!', ids:['shui']},
+  {who:'· später ·', hz:'', de:''},
+  {who:'Du', me:1, hz:'买单！', py:'mǎidān!', de:'Die Rechnung, bitte!', ids:['maidan']},
+];
+
+// ---------- step builders ----------
+const teach = id => ({t:'teach', id});
+const listen = (id, opts, intro) => ({t:'listen', id, opts, intro});
+const tone = k => ({t:'tone', k});
+const tilesZh = (de, ans, bank) => ({t:'tilesZh', de, ans, bank});
+const tilesDe = (ids, ans, bank) => ({t:'tilesDe', ids, ans, bank});
+const match = ids => ({t:'match', ids});
+
+const VARIANTS = {
+  A:{name:'Erst lernen, dann üben', steps:()=>[
+    teach('shui'), teach('cha'), listen('shui',['cha','shui','woyao']), tone('cha'),
+    teach('woyao'), tilesZh('Ich möchte Tee.',['woyao','cha'],['cha','shui','woyao','zhege']),
+    listen('woyao',['woyao','zhege','cha']), teach('zhege'),
+    tilesZh('Ich möchte das hier.',['woyao','zhege'],['zhege','woyao','shui','cha']),
+    match(['shui','cha','woyao','zhege']),
+    teach('bula'), teach('maidan'), listen('maidan',['bula','maidan','xiexie']), tone('la'),
+    tilesDe(['bula','xiexie'],['nicht','scharf,','danke'],['danke','scharf,','Tee','nicht','bitte']),
+    match(['bula','maidan','xiexie','shui']),
+  ]},
+  B:{name:'Erst die Szene, dann üben', steps:()=>[
+    {t:'dialogue'},
+    listen('zhege',['zhege','shui','maidan']), tilesZh('Ich möchte das hier.',['woyao','zhege'],['zhege','woyao','cha','shui']),
+    tone('cha'), listen('bula',['bula','xiexie','cha']),
+    tilesDe(['bula','xiexie'],['nicht','scharf,','danke'],['danke','scharf,','Tee','nicht','bitte']),
+    match(['shui','cha','woyao','maidan']), tone('mai'),
+    {t:'roleTitle'},
+    {t:'role', npc:0, sit:'Du willst das Gericht auf der Karte bestellen.', opts:['你好！我要这个。','你好！买单。','谢谢，不辣。'], ans:0, ids:['woyao','zhege']},
+    {t:'role', npc:2, sit:'Du verträgst nichts Scharfes und willst Tee.', opts:['要，谢谢！','不辣，谢谢。我要茶。','我要水。买单！'], ans:1, ids:['bula','cha']},
+    {t:'role', npc:null, sit:'Du bist fertig und willst zahlen.', opts:['我要这个。','你好！','买单！'], ans:2, ids:['maidan']},
+  ]},
+  C:{name:'Kurze Runden, lernen im Tun', steps:()=>[
+    listen('shui',['shui','cha'],true), listen('xiexie',['xiexie','nihao','shui']), listen('cha',['cha','shui'],true), tone('shui'),
+    {t:'round', n:1},
+    listen('woyao',['woyao','cha','xiexie'],true), tilesZh('Ich möchte Tee.',['woyao','cha'],['cha','shui','woyao','nihao']),
+    listen('zhege',['zhege','woyao'],true), match(['shui','cha','woyao','zhege','nihao']),
+    {t:'round', n:2, canStop:true},
+    listen('bula',['bula','maidan'],true), listen('maidan',['maidan','bula','zhege'],true), tone('la'),
+    tilesDe(['bula','xiexie'],['nicht','scharf,','danke'],['danke','scharf,','Tee','nicht','bitte']),
+    tilesZh('Ich möchte Wasser, danke.',['woyao','shui','xiexie'],['xiexie','shui','cha','woyao','nihao']),
+  ]},
+};
+const KEYS = Object.keys(VARIANTS);
+
+// ---------- state ----------
+let S;
+function reset(){
+  const v = new URLSearchParams(location.search).get('variant');
+  const variant = KEYS.includes(v) ? v : 'A';
+  S = {variant, steps:VARIANTS[variant].steps(), i:0, sel:null, picked:[], fb:null, started:Date.now(),
+       m:{a:null, done:[], wrong:null}, item:{}, xp:0, stoppedEarly:false, dlg:new Set()};
+  for (const id in ITEMS) S.item[id] = {seen:false, attempts:0, wrong:0, hints:0, slow:0, faded:!!ITEMS[id].review};
+  render();
+}
+function rec(ids, ok){
+  const slow = (Date.now()-S.started) > 15000;
+  for (const id of ids){ const s=S.item[id]; s.seen=true; s.attempts++; if(!ok) s.wrong++; if(ok&&slow) s.slow++; }
+  if (ok) S.xp += 2;
+}
+function grade(id){ const s=S.item[id]; if(!s.seen) return '–'; return s.wrong? 'Again' : (s.hints||s.slow)? 'Hard' : 'Good'; }
+function due(id){ const g=grade(id), r=ITEMS[id].review;
+  return {Again: r?'morgen':'heute noch einmal', Hard: r?'in 4 Tagen':'morgen', Good: r?'in 9 Tagen':'in 3 Tagen', '–':'–'}[g]; }
+
+// ---------- audio (stand-in for pre-generated TTS files) ----------
+function speak(t){ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='zh-CN'; u.rate=.8;
+  const v=speechSynthesis.getVoices().find(v=>/zh[-_]CN/i.test(v.lang)); if(v) u.voice=v; speechSynthesis.speak(u);}catch(e){} }
+
+// ---------- rendering helpers ----------
+function hz(id, cls=''){ const it=ITEMS[id], s=S.item[id];
+  return `<ruby class="${s.faded?'reveal':''} ${cls}" ${s.faded?`onclick="hint(event,'${id}')"`:''}>${it.hz}<rt class="${s.faded?'faded':''}">${it.py}</rt></ruby>`; }
+function hint(e,id){ e.stopPropagation(); const rt=e.currentTarget.querySelector('rt'); if(rt.classList.contains('faded')){ rt.classList.remove('faded'); S.item[id].hints++; renderState(); } }
+function badge(id){ return ITEMS[id].review? '<span class="badge rev">Wiederholung</span>' : (!S.item[id].seen? '<span class="badge">NEU</span>':''); }
+const esc = s => s.replace(/'/g,"\\'");
+
+function render(){
+  const st = S.steps[S.i], app = document.getElementById('app');
+  const pct = Math.round(100*S.i/S.steps.length);
+  let body='', canCheck=false, ctaLabel='Prüfen';
+  if (!st){ app.innerHTML = top(100) + doneView(); foot(''); renderState(); return; }
+  switch(st.t){
+    case 'teach': { const it=ITEMS[st.id];
+      body=`<div class="tag">Neues ${it.kind==='Phrase'?'Phrase':'Word'}</div><div class="card"><div class="big">${hz(st.id)}</div>
+        <div class="de">${it.de}</div><button class="spk" onclick="speak('${it.hz}')">🔊</button>
+        <label class="note"><input type="checkbox" ${S.item[st.id].faded?'checked':''} onchange="S.item['${st.id}'].faded=this.checked;render()"> Pinyin für dieses ${it.kind} ausblenden</label></div>`;
+      canCheck=true; ctaLabel='Weiter'; break; }
+    case 'listen': { const it=ITEMS[st.id];
+      body=`<h2>Was hörst du? ${badge(st.id)}</h2><button class="spk" onclick="speak('${it.hz}')">🔊</button>
+        ${st.intro?`<div class="card" style="text-align:center"><div class="big" style="font-size:40px">${hz(st.id)}</div><div class="de">= ${it.de}</div><div class="note">Neu: einmal ansehen, dann wählen</div></div>`:''}
+        ${st.opts.map(o=>`<button class="opt ${S.sel===o?'sel':''}" onclick="S.sel='${o}';render()">${ITEMS[o].de}</button>`).join('')}`;
+      canCheck=S.sel!=null; break; }
+    case 'tone': { const T=TONE[st.k];
+      body=`<h2>Welcher Ton?</h2><button class="spk" onclick="speak('${T.say}')">🔊</button>
+        <div class="tones">${T.opts.map((o,i)=>`<button class="opt ${S.sel===i?'sel':''}" onclick="S.sel=${i};render()">${o}</button>`).join('')}</div>`;
+      canCheck=S.sel!=null; break; }
+    case 'tilesZh': {
+      body=`<h2>Übersetze ins Chinesische</h2><div class="card" style="font-size:19px">${st.de}</div>
+        <div class="tiles">${S.picked.map((id,k)=>`<button class="tile" onclick="unpick(${k})">${hz(id)}</button>`).join('')}</div>
+        <div class="bank">${st.bank.map(id=>`<button class="tile ${S.picked.includes(id)?'used':''}" onclick="pick('${id}')">${hz(id)}</button>`).join('')}</div>`;
+      canCheck=S.picked.length>0; break; }
+    case 'tilesDe': {
+      body=`<h2>Was bedeutet das?</h2><div class="card" style="font-size:28px"><button class="spk sm" onclick="speak('${st.ids.map(i=>ITEMS[i].hz).join('，')}')">🔊</button>${st.ids.map(id=>hz(id)).join(' ')}</div>
+        <div class="tiles">${S.picked.map((w,k)=>`<button class="tile de" onclick="unpick(${k})">${w}</button>`).join('')}</div>
+        <div class="bank">${st.bank.map(w=>`<button class="tile de ${S.picked.includes(w)?'used':''}" onclick="pick('${esc(w)}')">${w}</button>`).join('')}</div>`;
+      canCheck=S.picked.length>0; break; }
+    case 'match': {
+      const L=st.ids, R=[...st.ids].sort((a,b)=>ITEMS[a].de.localeCompare(ITEMS[b].de));
+      body=`<h2>Finde die Paare</h2><div class="match">${L.map((id,k)=>`
+        <button class="opt ${S.m.done.includes(id)?'done':''} ${S.m.a===id?'sel':''}" style="font-size:24px" onclick="mA('${id}')">${hz(id)}</button>
+        <button class="opt ${S.m.done.includes(R[k])?'done':''} ${S.m.wrong===R[k]?'wrong':''}" onclick="mB('${R[k]}')">${ITEMS[R[k]].de}</button>`).join('')}</div>`;
+      canCheck=S.m.done.length===L.length; ctaLabel='Weiter'; break; }
+    case 'dialogue': {
+      body=`<h2>Im Restaurant</h2><div class="note">Tippe auf eine Zeile zum Anhören. Neue Wörter sind markiert. Lies erst, dann üben wir sie.</div>
+        ${DIALOGUE.map((l,k)=> !l.hz? `<div class="note" style="text-align:center;margin:14px 0">${l.who}</div>` : `<div class="line ${l.me?'me':''}"><div class="who">${l.who}</div>
+          <div class="bubble" onclick="S.dlg.add(${k});speak('${l.hz}');render()"><ruby>${l.hz}<rt>${l.py}</rt></ruby>
+          ${S.dlg.has(k)?`<small>${l.de}</small>`:'<small>▶ antippen</small>'}
+          ${(l.ids||[]).filter(i=>!ITEMS[i].review).map(i=>` <span class="badge">${ITEMS[i].hz}</span>`).join('')}</div></div>`).join('')}`;
+      canCheck=true; ctaLabel='Jetzt üben'; break; }
+    case 'roleTitle':
+      body=`<h2>Rollenspiel</h2><div class="card">Jetzt bist du dran: Die Kellnerin spricht, du antwortest. Ohne Pinyin, wenn du dich traust.</div>`;
+      canCheck=true; ctaLabel='Los'; break;
+    case 'role': { const npc = st.npc!=null? DIALOGUE[st.npc] : null;
+      body=`<h2>Was sagst du?</h2>${npc?`<div class="line"><div class="who">Kellnerin</div><div class="bubble" onclick="speak('${npc.hz}')">🔊 ${npc.hz}</div></div>`:''}
+        <div class="card note">${st.sit}</div>
+        ${st.opts.map((o,k)=>`<button class="opt ${S.sel===k?'sel':''}" style="font-size:22px" onclick="S.sel=${k};speak('${o}');render()">${o}</button>`).join('')}`;
+      canCheck=S.sel!=null; break; }
+    case 'round': {
+      body=`<h2>Runde ${st.n} geschafft 🎉</h2><div class="card">+${S.xp} XP bisher. Fehler aus dieser Runde kommen in der nächsten Runde wieder.</div>`;
+      canCheck=true; ctaLabel='Nächste Runde';
+      if (st.canStop) body+=`<button class="cta ghost" onclick="S.stoppedEarly=true;S.i=S.steps.length;render()">Hier aufhören (zählt als Lektion)</button>`;
+      break; }
+  }
+  app.innerHTML = top(pct) + body;
+  foot(S.fb ? '' : `<button class="cta" ${canCheck?'':'disabled'} onclick="check()">${ctaLabel}</button>`);
+  renderState();
+}
+function top(p){ return `<div class="top"><button style="border:none;background:none;font-size:20px" onclick="reset()">✕</button><div class="bar"><i style="width:${p}%"></i></div></div>`; }
+function foot(cta){
+  const f = document.querySelector('.foot') || Object.assign(document.body.appendChild(document.createElement('div')),{className:'foot'});
+  f.className = 'foot' + (S.fb? (S.fb.ok?' ok':' bad') : '');
+  f.innerHTML = `<div class="in">${S.fb?`<div class="fb">${S.fb.ok?'Richtig!':'Nicht ganz.'}</div>${S.fb.sol?`<div style="margin-bottom:8px">Lösung: ${S.fb.sol}</div>`:''}<button class="cta" onclick="next()">Weiter</button>`:cta}</div>`;
+  f.style.display = (S.steps[S.i] || S.fb) ? '' : 'none';
+}
+
+// ---------- interactions ----------
+function pick(x){ if(!S.picked.includes(x)){ S.picked.push(x); const st=S.steps[S.i]; if(st.t==='tilesZh') speak(ITEMS[x].hz); render(); } }
+function unpick(k){ S.picked.splice(k,1); render(); }
+function mA(id){ S.m.a=id; S.m.wrong=null; speak(ITEMS[id].hz); render(); }
+function mB(id){ if(!S.m.a) return; if(S.m.a===id){ S.m.done.push(id); rec([id],true); S.m.a=null; } else { S.m.wrong=id; rec([S.m.a],false); } render(); }
+function check(){
+  const st=S.steps[S.i]; let ok=true, sol='', ids=[];
+  switch(st.t){
+    case 'teach': S.item[st.id].seen=true; return next();
+    case 'dialogue': case 'roleTitle': case 'round': return next();
+    case 'match': return next();
+    case 'listen': ok=S.sel===st.id; ids=[st.id]; sol=`${ITEMS[st.id].hz} = ${ITEMS[st.id].de}`; break;
+    case 'tone': { const T=TONE[st.k]; ok=S.sel===T.ans; ids=[T.item||st.k]; sol=T.opts[T.ans]; break; }
+    case 'tilesZh': ok=S.picked.join()===st.ans.join(); ids=st.ans; sol=st.ans.map(i=>ITEMS[i].hz).join(''); break;
+    case 'tilesDe': ok=S.picked.join(' ')===st.ans.join(' '); ids=st.ids; sol=st.ans.join(' '); break;
+    case 'role': ok=S.sel===st.ans; ids=st.ids; sol=st.opts[st.ans]; break;
+  }
+  rec(ids, ok);
+  // A and C re-queue mistakes (A: at the end of the Lesson, C: into the next round). B does not; the role-play is the repetition.
+  if(!ok && S.variant!=='B'){ const copy={...st}; if(S.variant==='C'){ const nr=S.steps.findIndex((s,k)=>k>S.i&&s.t==='round'); S.steps.splice(nr<0?S.steps.length:nr,0,copy);} else S.steps.push(copy); }
+  S.fb={ok, sol: ok?'':sol}; render();
+}
+function next(){ S.i++; S.sel=null; S.picked=[]; S.fb=null; S.m={a:null,done:[],wrong:null}; S.started=Date.now(); render(); window.scrollTo(0,0); }
+
+function doneView(){
+  const ids=Object.keys(ITEMS).filter(id=>S.item[id].seen);
+  return `<h2>Lektion geschafft${S.stoppedEarly?' (früher beendet)':''}</h2>
+  <div class="card">+${S.xp} XP <span class="note">(Platzhalter, Regeln offen)</span></div>
+  <div class="card"><b>Ins Wiederholen übernommen</b><table><tr><th></th><th>Bewertung</th><th>Nächste Wiederholung</th></tr>
+  ${ids.map(id=>`<tr><td style="font-size:20px">${ITEMS[id].hz}</td><td class="g-${grade(id)}">${grade(id)}</td><td>${due(id)}</td></tr>`).join('')}</table>
+  <div class="note" style="margin-top:8px">Again = Fehler · Hard = Pinyin-Hilfe genutzt oder langsam (&gt;15 s) · Good = sauber. Die Abstände sind Platzhalter, echte Werte kommen von FSRS.</div></div>
+  <button class="cta" onclick="reset()">Nochmal</button>`;
+}
+
+// ---------- state panel & switcher ----------
+function toggleState(){ const e=document.getElementById('state'); e.style.display = e.style.display==='block'?'none':'block'; }
+function renderState(){
+  const st=S.steps[S.i];
+  document.getElementById('state').innerHTML = `<b>Variante ${S.variant}</b> · Schritt ${Math.min(S.i+1,S.steps.length)}/${S.steps.length} · ${st?st.t:'done'} · XP ${S.xp}
+  <table><tr><th></th><th>Typ</th><th>Vers.</th><th>Fehl.</th><th>Hilfe</th><th>Pinyin</th><th>Note</th></tr>
+  ${Object.keys(ITEMS).map(id=>{const s=S.item[id];return `<tr><td>${ITEMS[id].hz}</td><td>${ITEMS[id].kind}${ITEMS[id].review?' (R)':''}</td><td>${s.attempts}</td><td>${s.wrong}</td><td>${s.hints}</td><td>${s.faded?'aus':'an'}</td><td class="g-${grade(id)}">${grade(id)}</td></tr>`}).join('')}</table>
+  <div class="note">Schritte: ${S.steps.map((s,k)=>`<span style="${k===S.i?'font-weight:700;color:var(--accent)':''}">${s.t}</span>`).join(' → ')}</div>`;
+}
+function setVariant(v){ const u=new URL(location); u.searchParams.set('variant',v); history.replaceState(null,'',u); reset(); label(); }
+function cycle(d){ const k=(KEYS.indexOf(S.variant)+d+KEYS.length)%KEYS.length; setVariant(KEYS[k]); }
+function label(){ document.getElementById('vlabel').textContent = `${S.variant} (${VARIANTS[S.variant].name})`; }
+document.addEventListener('keydown',e=>{ if(e.target.closest('input,textarea,[contenteditable]')) return; if(e.key==='ArrowLeft') cycle(-1); if(e.key==='ArrowRight') cycle(1); });
+speechSynthesis.onvoiceschanged = ()=>{};
+reset(); label();
+</script>
+</body>
+</html>
