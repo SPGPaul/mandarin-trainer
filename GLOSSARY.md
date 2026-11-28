@@ -38,6 +38,14 @@ _Avoid_: Chapter, module, section
 A short, completable sequence of Exercises inside a Unit.
 _Avoid_: Session, level
 
+**Scene**:
+The short dialogue in a trip situation that opens a Lesson and introduces its new Words and Phrases in context.
+_Avoid_: Story, conversation, dialogue
+
+**Role-play**:
+The closing part of a Lesson, in which the Learner answers the other speaker's lines from the Scene.
+_Avoid_: Chat, simulation
+
 **Exercise**:
 A single task the Learner answers, such as building a sentence from tiles, matching pairs, or naming a tone.
 _Avoid_: Question, challenge, card

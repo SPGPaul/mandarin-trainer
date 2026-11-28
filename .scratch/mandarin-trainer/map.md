@@ -35,10 +35,11 @@ A build-ready spec for v1 of a free, Duolingo-style PWA in which three German-sp
 - [Open German–Mandarin content sources](issues/01-open-content-sources.md): AI drafts built on HSK 3.0 levels 1–3 (vocabulary budget), HanDeDict (German), CC-CEDICT (Pinyin cross-check), Tatoeba (example sentences) and Wikivoyage phrasebooks (coverage checklists); no Anki import; content licensed CC BY-SA 4.0.
 - [Free Mandarin TTS for pre-generated audio](issues/02-free-mandarin-tts.md): Google Cloud TTS free tier (Chirp 3 HD for words and sentences, WaveNet with pinyin markup for tone syllables), Amazon Polly as fallback; a listening test still has to confirm it.
 - [Unit list and vocabulary budget](issues/06-unit-list-and-vocab-budget.md): tourism; about 800 Words and 250 Phrases over two Stages (Survival by month 6, Conversation by month 13, then review only); 10 scenario Units starting with Pinyin & tones, plus Small talk and Signs & menus in Stage 2; reading, listening and speaking only.
+- [What one Lesson looks like](issues/07-lesson-anatomy.md): scene first (a Scene with tap-to-open teaching cards, then 10–15 Exercises drawn from it, missed ones back once, ending in a Role-play); about 5–8 minutes; Pinyin fades automatically.
 
 ## Not yet specified
 
-- **Character progression**: how and when a Learner moves from Pinyin-led to character recognition (signs, menus).
+- **Character progression**: Pinyin fades automatically per item ([What one Lesson looks like](issues/07-lesson-anatomy.md)), and Stage 2 adds Signs & menus. Still open: whether character-only Exercises (no Pinyin, no audio) exist outside that Unit.
 - **Content quality**: whether AI-drafted Mandarin gets a native-speaker spot check, and how errors get reported from inside the app.
 - **Tone sandhi** in tone drills and audio (e.g. 你好, 不 / 一 changes).
 - **Mainland-China reachability vs. offline**: research found no proof that Supabase is reachable from mainland China, says Cloudflare `pages.dev` is not available there, and expects Android push (through FCM) to fail. This may reopen the "offline-first not required" decision: precache audio and queue progress for later sync, use a custom domain, or rely on a VPN. A pre-trip reachability test is needed.
