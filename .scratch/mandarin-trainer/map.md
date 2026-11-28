@@ -37,6 +37,7 @@ A build-ready spec for v1 of a free, Duolingo-style PWA in which three German-sp
 - [Unit list and vocabulary budget](issues/06-unit-list-and-vocab-budget.md): tourism; about 800 Words and 250 Phrases over two Stages (Survival by month 6, Conversation by month 13, then review only); 10 scenario Units starting with Pinyin & tones, plus Small talk and Signs & menus in Stage 2; reading, listening and speaking only.
 - [What one Lesson looks like](issues/07-lesson-anatomy.md): scene first (a Scene with tap-to-open teaching cards, then 10–15 Exercises drawn from it, missed ones back once, ending in a Role-play); about 5–8 minutes; Pinyin fades automatically.
 - [Tech stack and architecture](issues/08-tech-stack-and-architecture.md): React + TypeScript + Vite PWA; username login over hidden Supabase Auth; Supabase Free holds per-Learner state; static content and audio on Cloudflare Pages; online-only (no China or offline needs); no payment card anywhere.
+- [XP, Streak and Leaderboard rules](issues/10-xp-streak-leaderboard-rules.md): Lesson 10 XP (+5 if no mistakes, 5 for a redo), 1 XP per reviewed item; a Studied day needs at least 10 XP; Berlin time with a 04:00 cutoff; one automatic Streak freeze per week; the weekly Leaderboard crowns last week's winner.
 
 ## Not yet specified
 

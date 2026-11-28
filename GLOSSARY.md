@@ -64,6 +64,14 @@ _Avoid_: Score, gems
 The number of consecutive days a Learner has studied.
 _Avoid_: Chain, run
 
+**Studied day**:
+A day (Europe/Berlin time, ending at 04:00) on which a Learner earned at least 10 XP. Studied days are what the Streak counts.
+_Avoid_: Active day, login day
+
+**Streak freeze**:
+The one missed day per week that is automatically forgiven so the Streak doesn't break.
+_Avoid_: Joker, skip, pause
+
 **Leaderboard**:
-The weekly ranking of the three Learners by XP, reset each week.
+The weekly ranking of the three Learners by XP. A week runs from Monday 04:00 to Monday 04:00, Europe/Berlin time.
 _Avoid_: League, ranking
