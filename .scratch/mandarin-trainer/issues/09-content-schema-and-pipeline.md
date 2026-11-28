@@ -1,7 +1,7 @@
 # Content schema and generation pipeline
 
 Type: grilling
-Status: open
+Status: claimed
 Blocked by: 01, 02, 07, 14
 
 ## Question

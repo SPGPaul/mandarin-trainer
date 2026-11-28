@@ -40,6 +40,7 @@ A build-ready spec for v1 of a free, Duolingo-style PWA in which three German-sp
 - [XP, Streak and Leaderboard rules](issues/10-xp-streak-leaderboard-rules.md): Lesson 10 XP (+5 if no mistakes, 5 for a redo), 1 XP per reviewed item; a Studied day needs at least 10 XP; Berlin time with a 04:00 cutoff; one automatic Streak freeze per week; the weekly Leaderboard crowns last week's winner.
 - [Test microphone and speech recognition in an iPhone Home Screen app](issues/11-iphone-mic-test.md): in the iPhone Home Screen app the microphone and an in-browser recogniser work, but built-in Web Speech fails; Whisper-tiny is too inaccurate for Mandarin.
 - [TTS listening test](issues/14-tts-listening-test.md): a blind vote chose Kokoro v1.0 voice `zm_yunxi` (Apache-2.0, runs on CPU, tones forceable through phoneme input); edge-tts rejected for its terms.
+- [Accurate free in-browser Mandarin speech recognition](issues/15-accurate-in-browser-mandarin-asr.md): sherpa-onnx WASM, with a 13 MB keyword spotter for pass/fail and a 60 MiB Zipformer-CTC for "we heard …" feedback; Whisper is out; needs an iPhone test before deciding.
 
 ## Not yet specified
 
