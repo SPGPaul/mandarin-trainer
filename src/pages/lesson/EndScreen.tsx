@@ -15,7 +15,7 @@ export function EndScreen({ course, result }: { course: Course; result: LessonRe
     <div>
       <h1 className="text-2xl font-bold">Lektion geschafft!</h1>
       <p className="mt-3 rounded-2xl border border-line bg-card p-4 text-xl font-bold">
-        +{result.xp} XP
+        <span>+{result.xp} XP</span>
         <span className="ml-2 text-sm font-normal text-mute">
           {result.mistakes === 0 ? 'ohne Fehler' : `${result.mistakes} Fehler`}
         </span>
