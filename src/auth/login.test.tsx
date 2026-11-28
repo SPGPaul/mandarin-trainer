@@ -62,6 +62,12 @@ describe('username login', () => {
     expect(await backend.currentLearner()).toBeNull()
   })
 
+  it('explains that only the username is needed when an email address is typed', async () => {
+    renderApp(createFakeBackend(USERS))
+    await logIn('paul@learners.invalid', 'geheim-123')
+    expect(await screen.findByRole('alert')).toHaveTextContent('nur den Benutzernamen')
+  })
+
   it('tells the Learner when the server cannot be reached', async () => {
     const backend = createFakeBackend(USERS, { offline: true })
     renderApp(backend)

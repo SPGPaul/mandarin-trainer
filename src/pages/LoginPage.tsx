@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useAuth } from '../auth/AuthContext.tsx'
 
 const MESSAGES = {
+  email: 'Bitte nur den Benutzernamen eingeben, ohne @ und ohne E-Mail-Adresse.',
   invalid: 'Benutzername oder Passwort stimmt nicht.',
   network: 'Keine Verbindung zum Server. Bitte später noch einmal versuchen.',
 }
@@ -15,8 +16,9 @@ export function LoginPage() {
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
-    setBusy(true)
     setError(null)
+    if (username.includes('@')) return setError(MESSAGES.email)
+    setBusy(true)
     const result = await signIn(username, password)
     if (!result.ok) setError(MESSAGES[result.reason])
     setBusy(false)
