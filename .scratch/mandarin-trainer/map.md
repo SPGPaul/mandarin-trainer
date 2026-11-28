@@ -31,6 +31,7 @@ A build-ready spec for v1 of a free, Duolingo-style PWA in which three German-sp
 
 - [Free backend and hosting fit](issues/05-free-backend-hosting.md): Supabase Free (auth, sync, Leaderboard, daily cron) + Cloudflare Pages for the PWA and audio; reachability from mainland China is unverified.
 - [PWA capabilities on iPhone and Android](issues/03-pwa-capabilities.md): daily push is feasible at €0 (iPhone needs the Home Screen install and a server cron sender); speaking works via Web Speech on Android but not in iPhone Home Screen apps, so it needs a WASM or Azure fallback.
+- [Spaced-repetition algorithm and library](issues/04-spaced-repetition-algorithm.md): FSRS via `ts-fsrs` (pinned to FSRS-6), graded automatically from Exercise results (Again/Hard/Good), with the review log kept.
 
 ## Not yet specified
 
