@@ -38,6 +38,10 @@ _Avoid_: Chapter, module, section
 A short, completable sequence of Exercises inside a Unit.
 _Avoid_: Session, level
 
+**Item**:
+A Word or a Phrase: the unit the Review queue schedules. Each Item exists once in the Course, however many Lessons use it.
+_Avoid_: Card, entry, vocab
+
 **Scene**:
 The short dialogue in a trip situation that opens a Lesson and introduces its new Words and Phrases in context.
 _Avoid_: Story, conversation, dialogue
