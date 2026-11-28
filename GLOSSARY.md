@@ -18,6 +18,18 @@ _Avoid_: Fluent, HSK-level
 
 ### Structure
 
+**Stage**:
+One full pass over the trip scenarios at a given depth. Stage 1 (Survival) covers every scenario at a basic level. Stage 2 (Conversation) revisits them in more depth and leans more on characters.
+_Avoid_: Level, tier, season
+
+**Word**:
+A single vocabulary item that is learned and reviewed on its own (e.g. 出租车, 银行).
+_Avoid_: Vocab, term, card
+
+**Phrase**:
+A fixed chunk of several words that is learned and reviewed as a whole without being taken apart (e.g. 多少钱？, 我要这个).
+_Avoid_: Sentence, expression, chunk
+
 **Unit**:
 A themed chunk of the Course built around one trip scenario (e.g. Restaurant, Taxi & directions). Units are the top level of the lesson path.
 _Avoid_: Chapter, module, section

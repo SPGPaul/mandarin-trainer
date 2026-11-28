@@ -34,6 +34,7 @@ A build-ready spec for v1 of a free, Duolingo-style PWA in which three German-sp
 - [Spaced-repetition algorithm and library](issues/04-spaced-repetition-algorithm.md): FSRS via `ts-fsrs` (pinned to FSRS-6), graded automatically from Exercise results (Again/Hard/Good), with the review log kept.
 - [Open German–Mandarin content sources](issues/01-open-content-sources.md): AI drafts built on HSK 3.0 levels 1–3 (vocabulary budget), HanDeDict (German), CC-CEDICT (Pinyin cross-check), Tatoeba (example sentences) and Wikivoyage phrasebooks (coverage checklists); no Anki import; content licensed CC BY-SA 4.0.
 - [Free Mandarin TTS for pre-generated audio](issues/02-free-mandarin-tts.md): Google Cloud TTS free tier (Chirp 3 HD for words and sentences, WaveNet with pinyin markup for tone syllables), Amazon Polly as fallback; a listening test still has to confirm it.
+- [Unit list and vocabulary budget](issues/06-unit-list-and-vocab-budget.md): tourism; about 800 Words and 250 Phrases over two Stages (Survival by month 6, Conversation by month 13, then review only); 10 scenario Units starting with Pinyin & tones, plus Small talk and Signs & menus in Stage 2; reading, listening and speaking only.
 
 ## Not yet specified
 
@@ -47,6 +48,7 @@ A build-ready spec for v1 of a free, Duolingo-style PWA in which three German-sp
 
 - Public sign-up, more than the three Learners, monetisation.
 - Languages other than German → Mandarin.
-- Handwriting and stroke-order practice.
+- Handwriting and stroke-order practice, and typing characters: only reading, listening and speaking are trained (see [Unit list and vocabulary budget](issues/06-unit-list-and-vocab-budget.md)).
+- Explicit grammar teaching (grammar Units, rule explanations): grammar is picked up implicitly through Phrases.
 - Hearts/lives or other friction mechanics.
 - Duolingo's name, owl, art or look. We borrow mechanics only.
