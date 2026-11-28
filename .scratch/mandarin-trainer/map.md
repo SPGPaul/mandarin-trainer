@@ -1,0 +1,47 @@
+# Mandarin trip trainer
+
+Label: wayfinder:map
+
+## Destination
+
+A build-ready spec for v1 of a free, Duolingo-style PWA in which three German-speaking colleagues learn mainland Mandarin to a Trip-ready level, ready to implement in follow-up sessions. When every decision below is made, the map is done.
+
+## Notes
+
+- **Domain**: language learning, German → Standard Mandarin (mainland), Simplified characters with Pinyin. Vocabulary lives in [GLOSSARY.md](../../GLOSSARY.md); use its terms.
+- **Skills**: every grilling session calls `grilling` + `domain-modeling`; prototype tickets call `prototype`; research tickets call `research`.
+- **Standing decisions** (from charting, 2026-11-28):
+  - Learners: exactly 3 fixed people, no public sign-up. Mobile-first PWA.
+  - Running cost: €0 if at all possible.
+  - Course is organised as trip-scenario **Units**; HSK lists only check vocabulary coverage.
+  - Target level: between survival phrases and HSK 3. Listening and speaking first, characters second.
+  - v1 Exercises: listen and pick the meaning, sentence tiles (both directions), match pairs, tone drills. Speaking is pending research.
+  - Characters are shown with Pinyin above them; a Learner can fade Pinyin out per word. No handwriting.
+  - A daily spaced-repetition **Review queue** is core. The Learner wants a push reminder so they don't miss a day.
+  - Motivation: XP, Streak and a weekly Leaderboard only.
+  - Progress syncs through a small backend. Offline-first is **not** required; mainland reachability is assumed fine (e.g. Supabase).
+  - Audio is pre-generated once by a TTS and shipped as files, not produced by the phone's built-in voice.
+  - Content lives as files in the repo: AI-drafted from open sources, reviewed by a human through git.
+  - Development is AI-first, so prefer mainstream, well-documented tech. The developer has no stack preference.
+- **Tracker**: local markdown. Tickets are in `issues/`, research findings go on `research/<name>` branches.
+
+## Decisions so far
+
+<!-- one line per resolved ticket: [title](issues/NN-slug.md): gist -->
+
+## Not yet specified
+
+- **Speaking Exercises**: in or out of v1, and in what form. Depends on [PWA capabilities on iPhone and Android](issues/03-pwa-capabilities.md).
+- **Daily reminder**: when it fires, what it says, and how it relates to the Streak and the Review queue.
+- **Character progression**: how and when a Learner moves from Pinyin-led to character recognition (signs, menus).
+- **Content quality**: whether AI-drafted Mandarin gets a native-speaker spot check, and how errors get reported from inside the app.
+- **Tone sandhi** in tone drills and audio (e.g. 你好, 不 / 一 changes).
+- **Deployment and backups**: how v1 gets shipped and progress data protected.
+
+## Out of scope
+
+- Public sign-up, more than the three Learners, monetisation.
+- Languages other than German → Mandarin.
+- Handwriting and stroke-order practice.
+- Hearts/lives or other friction mechanics.
+- Duolingo's name, owl, art or look. We borrow mechanics only.
