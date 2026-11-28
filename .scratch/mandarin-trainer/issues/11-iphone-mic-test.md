@@ -1,7 +1,7 @@
 # Test microphone and speech recognition in an iPhone Home Screen app
 
 Type: task
-Status: claimed
+Status: resolved
 Blocked by: —
 
 ## Question
@@ -24,3 +24,21 @@ Does an iPhone Home Screen web app get microphone access, and what can it do wit
   - Web Speech zh-CN: **works in a Safari tab**. The transcript was noisy ("你好我想找你好你好这个那个那个"); the developer said 你好，我要茶 (possibly with repeats).
   - Whisper-tiny: loaded in 29.2 s (first time, mobile), recognised in 1.5 s, transcript "你好", so only partly right.
 - 2026-11-28, result 3 (**iPhone, Home Screen app**), reported verbally by the developer: test 2 (Web Speech) **always fails** in the Home Screen app. This confirms WebKit bug 225298. JSON not yet pasted; whether mic and Whisper work there is to be confirmed.
+- 2026-11-28, result 3 (**iPhone, iOS 18.7, Home Screen app**, JSON):
+  - Microphone: OK (peak 1.0).
+  - Web Speech: **error `aborted`**.
+  - Whisper-tiny: loaded in 0.9 s (model already cached), recognised in 1.6 s, transcript "我", so mostly wrong.
+
+## Answer
+
+Tested on 2026-11-28 with the page at https://mic-test-a0q.pages.dev (source on branch `task/iphone-mic-test`).
+
+| | iPhone Safari tab | **iPhone Home Screen app** | Windows Chrome tab |
+|---|---|---|---|
+| Microphone (`getUserMedia`) | ✅ | ✅ | ✅ |
+| Built-in Web Speech, zh-CN | ✅ works, noisy transcript | ❌ always fails (`aborted`) | ❌ `network` (likely the network/firewall) |
+| In-browser WASM recogniser (Whisper-tiny via transformers.js) | ✅ runs: 29 s first load, 1.5 s to recognise | ✅ runs: model stays cached, 1.6 s | ✅ runs |
+| Whisper-tiny accuracy on 你好，我要茶 | "你好" only | "我" only | wrong sentence |
+
+- **Conclusion**: in the iPhone Home Screen app (which daily push needs), the microphone works and an in-browser recogniser runs. The built-in Web Speech does **not** work there (this confirms WebKit bug 225298). So speaking Exercises on iPhone would have to use an in-app recogniser, and **Whisper-tiny is not accurate enough** to check Mandarin answers.
+- **Not tested**: Android Chrome on a normal network.

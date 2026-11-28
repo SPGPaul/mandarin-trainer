@@ -38,6 +38,7 @@ A build-ready spec for v1 of a free, Duolingo-style PWA in which three German-sp
 - [What one Lesson looks like](issues/07-lesson-anatomy.md): scene first (a Scene with tap-to-open teaching cards, then 10–15 Exercises drawn from it, missed ones back once, ending in a Role-play); about 5–8 minutes; Pinyin fades automatically.
 - [Tech stack and architecture](issues/08-tech-stack-and-architecture.md): React + TypeScript + Vite PWA; username login over hidden Supabase Auth; Supabase Free holds per-Learner state; static content and audio on Cloudflare Pages; online-only (no China or offline needs); no payment card anywhere.
 - [XP, Streak and Leaderboard rules](issues/10-xp-streak-leaderboard-rules.md): Lesson 10 XP (+5 if no mistakes, 5 for a redo), 1 XP per reviewed item; a Studied day needs at least 10 XP; Berlin time with a 04:00 cutoff; one automatic Streak freeze per week; the weekly Leaderboard crowns last week's winner.
+- [Test microphone and speech recognition in an iPhone Home Screen app](issues/11-iphone-mic-test.md): in the iPhone Home Screen app the microphone and an in-browser recogniser work, but built-in Web Speech fails; Whisper-tiny is too inaccurate for Mandarin.
 
 ## Not yet specified
 
