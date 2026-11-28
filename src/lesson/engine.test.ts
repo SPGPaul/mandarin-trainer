@@ -1,0 +1,331 @@
+import { describe, expect, it } from 'vitest'
+import type { Course, Item, Lesson } from '../content/types.ts'
+import { answer, current, next, progress, result, startLesson, type Answer, type Exercise, type LessonRun, type Step } from './engine.ts'
+
+// A copy of the Unit 4 sample Lesson, so content edits don't move these tests.
+const ITEMS: Item[] = [
+  { id: 'nihao', hanzi: '你好', pinyin: 'nǐ hǎo', german: 'Hallo', kind: 'phrase', level: 'travel', source: 'handedict' },
+  { id: 'xiexie', hanzi: '谢谢', pinyin: 'xièxie', german: 'Danke', kind: 'phrase', level: 1, source: 'handedict' },
+  { id: 'shui', hanzi: '水', pinyin: 'shuǐ', german: 'Wasser', kind: 'word', level: 1, source: 'handedict' },
+  { id: 'cha', hanzi: '茶', pinyin: 'chá', german: 'Tee', kind: 'word', level: 1, source: 'handedict' },
+  { id: 'woyao', hanzi: '我要', pinyin: 'wǒ yào', german: 'Ich möchte …', kind: 'phrase', level: 'travel', source: 'ai' },
+  { id: 'zhege', hanzi: '这个', pinyin: 'zhège', german: 'dieses hier', kind: 'word', level: 'travel', source: 'handedict' },
+  { id: 'bula', hanzi: '不辣', pinyin: 'bú là', german: 'nicht scharf', kind: 'phrase', level: 'travel', source: 'ai', phonemes: 'pu↗la↘' },
+  { id: 'maidan', hanzi: '买单', pinyin: 'mǎidān', german: 'Die Rechnung, bitte!', kind: 'phrase', level: 'travel', source: 'handedict' },
+]
+
+const line = (speaker: string, hanzi: string, pinyin: string, german: string, items: string[] = []) => ({
+  speaker,
+  learner: speaker === 'Du',
+  hanzi,
+  pinyin,
+  german,
+  items,
+})
+
+const LESSON: Lesson = {
+  id: 'food-drink-1',
+  unit: 'food-drink',
+  stage: 1,
+  order: 1,
+  title: 'Im Restaurant bestellen',
+  scene: [
+    line('Kellnerin', '你好！', 'nǐ hǎo!', 'Hallo!'),
+    line('Du', '你好！我要这个。', 'nǐ hǎo! wǒ yào zhège.', 'Hallo! Ich möchte das hier.', ['woyao', 'zhege']),
+    line('Kellnerin', '辣吗？', 'là ma?', 'Scharf?'),
+    line('Du', '不辣，谢谢。我要茶。', 'bú là, xièxie. wǒ yào chá.', 'Nicht scharf, danke. Ich möchte Tee.', ['bula', 'cha']),
+    line('Kellnerin', '水呢？', 'shuǐ ne?', 'Und Wasser?', ['shui']),
+    line('Du', '要，谢谢！', 'yào, xièxie!', 'Ja, danke!'),
+    line('Du', '买单！', 'mǎidān!', 'Die Rechnung, bitte!', ['maidan']),
+  ],
+  newItems: ['shui', 'cha', 'woyao', 'zhege', 'bula', 'maidan'],
+  sentences: [
+    { id: 'want-this', items: ['woyao', 'zhege'], german: 'Ich möchte das hier.' },
+    { id: 'want-tea', items: ['woyao', 'cha'], german: 'Ich möchte Tee.' },
+    { id: 'not-spicy-thanks', items: ['bula', 'xiexie'], german: 'Nicht scharf, danke.' },
+  ],
+  pinned: [],
+}
+
+function course(lesson: Lesson = LESSON): Course {
+  return {
+    items: Object.fromEntries(ITEMS.map((item) => [item.id, item])),
+    stages: [{ stage: 1, title: 'Survival', units: [{ id: 'food-drink', stage: 1, order: 4, title: 'Essen', lessons: [lesson] }] }],
+  }
+}
+
+/** A fixed pseudo-random sequence, so generation is repeatable. */
+function seeded(seed = 1): () => number {
+  let s = seed
+  return () => {
+    s = (s * 16807) % 2147483647
+    return (s - 1) / 2147483646
+  }
+}
+
+const start = (options: Parameters<typeof startLesson>[2] = {}, lesson = LESSON) =>
+  startLesson(course(lesson), lesson.id, { random: seeded(), ...options })
+
+/** Every step from here to the end, without answering. */
+function steps(run: LessonRun): Step[] {
+  const all: Step[] = []
+  for (let r = run; current(r).type !== 'done'; r = next(r)) all.push(current(r))
+  return all
+}
+
+/** The right answer to a step, from the step's own data. */
+function rightAnswer(step: Step): Answer {
+  if (step.type === 'role-play') return { line: step.turn.line }
+  if (step.type !== 'exercise') throw new Error(`${step.type} takes no answer`)
+  const e = step.exercise
+  switch (e.kind) {
+    case 'listen':
+      return { choice: e.item }
+    case 'tone':
+      return { choice: e.syllable.pinyin }
+    case 'tiles-zh':
+    case 'tiles-de':
+      return { tiles: e.answer }
+    case 'match':
+      return { mismatched: [] }
+  }
+}
+
+function wrongAnswer(step: Step): Answer {
+  if (step.type === 'role-play') return { line: step.turn.options.find((o) => o !== step.turn.line)! }
+  if (step.type !== 'exercise') throw new Error(`${step.type} takes no answer`)
+  const e = step.exercise
+  switch (e.kind) {
+    case 'listen':
+      return { choice: e.options.find((o) => o !== e.item)! }
+    case 'tone':
+      return { choice: e.options.find((o) => o !== e.syllable.pinyin)! }
+    case 'tiles-zh':
+    case 'tiles-de':
+      return { tiles: [...e.answer].reverse() }
+    case 'match':
+      return { mismatched: [e.items[0]] }
+  }
+}
+
+interface PlayOptions {
+  /** Answer wrong while this returns true for the step. */
+  miss?: (step: Step) => boolean
+  /** Milliseconds taken per answer. */
+  ms?: (step: Step) => number
+  hint?: (step: Step) => boolean
+}
+
+/** Plays a Lesson to the end; returns the finished run and the steps in the order they came. */
+function play(run: LessonRun, { miss = () => false, ms = () => 3000, hint = () => false }: PlayOptions = {}) {
+  const seen: Step[] = []
+  while (current(run).type !== 'done') {
+    const step = current(run)
+    seen.push(step)
+    if (step.type !== 'scene') {
+      run = answer(run, miss(step) ? wrongAnswer(step) : rightAnswer(step), { ms: ms(step), hint: hint(step) }).run
+    }
+    run = next(run)
+  }
+  return { run, seen }
+}
+
+const isKind = (kind: Exercise['kind']) => (step: Step) => step.type === 'exercise' && step.exercise.kind === kind
+
+describe('a Lesson', () => {
+  it('opens with its Scene, then 10–15 Exercises of every kind, then the Role-play, then the end', () => {
+    const all = steps(start())
+
+    expect(all[0].type).toBe('scene')
+    const exercises = all.filter((s) => s.type === 'exercise')
+    expect(exercises.length).toBeGreaterThanOrEqual(10)
+    expect(exercises.length).toBeLessThanOrEqual(15)
+    expect(new Set(exercises.map((s) => s.exercise.kind))).toEqual(new Set(['listen', 'tone', 'tiles-zh', 'tiles-de', 'match']))
+    const firstRole = all.findIndex((s) => s.type === 'role-play')
+    expect(firstRole).toBeGreaterThan(all.findLastIndex((s) => s.type === 'exercise'))
+  })
+
+  it('asks to listen and pick the meaning of every new Item, against two other Items with a different German', () => {
+    const listens = exercisesOf(start(), 'listen')
+
+    expect(listens.map((e) => e.item).sort()).toEqual([...LESSON.newItems].sort())
+    for (const e of listens) {
+      expect(e.options).toHaveLength(3)
+      expect(e.options).toContain(e.item)
+      expect(new Set(e.options.map((id) => ITEMS.find((i) => i.id === id)!.german)).size).toBe(3)
+    }
+  })
+
+  it('drills the base tone of a syllable heard alone: 辣 or 不 in 不辣 (bú là) is asked as là or bù', () => {
+    const tones = exercisesOf(start(), 'tone')
+
+    expect(tones.length).toBeGreaterThanOrEqual(2)
+    for (const e of tones) {
+      expect(e.options).toHaveLength(4)
+      expect(e.options).toContain(e.syllable.pinyin)
+    }
+    const bula = [1, 2, 3, 4, 5, 6, 7, 8]
+      .flatMap((seed) => exercisesOf(start({ random: seeded(seed) }), 'tone'))
+      .find((e) => e.item === 'bula')!
+    expect(bula.syllable).toMatchObject({ hanzi: '不', pinyin: 'bù', tone: 4 })
+    expect(bula.options).toEqual(['bū', 'bú', 'bǔ', 'bù'])
+  })
+})
+
+function exercisesOf<K extends Exercise['kind']>(run: LessonRun, kind: K): Extract<Exercise, { kind: K }>[] {
+  return steps(run).flatMap((s) => (s.type === 'exercise' && s.exercise.kind === kind ? [s.exercise as Extract<Exercise, { kind: K }>] : []))
+}
+
+describe('answering', () => {
+  it('says whether an answer is right', () => {
+    const run = next(start())
+    const step = current(run)
+
+    expect(answer(run, wrongAnswer(step), { ms: 1000 }).correct).toBe(false)
+    expect(answer(run, rightAnswer(step), { ms: 1000 }).correct).toBe(true)
+  })
+
+  it('brings every missed Exercise back once, after the other Exercises and before the Role-play', () => {
+    const missedOnce = new Set<Exercise>()
+    const { seen } = play(start(), {
+      miss: (step) => {
+        if (!isKind('listen')(step) || step.type !== 'exercise') return false
+        if (missedOnce.has(step.exercise)) return true // wrong again on the retry
+        missedOnce.add(step.exercise)
+        return true
+      },
+    })
+
+    const listens = seen.filter(isKind('listen'))
+    expect(listens).toHaveLength(LESSON.newItems.length * 2)
+    const retries = seen.flatMap((s, i) => (s.type === 'exercise' && s.retry ? [i] : []))
+    expect(retries).toHaveLength(LESSON.newItems.length)
+    const lastFirstTry = seen.findLastIndex((s) => s.type === 'exercise' && !s.retry)
+    const firstRole = seen.findIndex((s) => s.type === 'role-play')
+    expect(Math.min(...retries)).toBeGreaterThan(lastFirstTry)
+    expect(Math.max(...retries)).toBeLessThan(firstRole)
+  })
+})
+
+describe('the session result', () => {
+  it('grades every practised Item Good when it was always answered cleanly', () => {
+    const { run } = play(start())
+
+    const { grades } = result(run)
+    expect(Object.keys(grades).sort()).toEqual(['bula', 'cha', 'maidan', 'shui', 'woyao', 'xiexie', 'zhege'])
+    expect(Object.values(grades).every((g) => g === 'good')).toBe(true)
+  })
+
+  it('grades an Item Again after any mistake, even when the retry was right', () => {
+    let missed = false
+    const { run } = play(start(), {
+      miss: (step) => {
+        if (missed || !(step.type === 'exercise' && step.exercise.kind === 'listen' && step.exercise.item === 'cha')) return false
+        missed = true
+        return true
+      },
+    })
+
+    expect(result(run).grades).toMatchObject({ cha: 'again', shui: 'good' })
+  })
+
+  it('grades an Item Hard when a hint was used or an answer took longer than 15 seconds', () => {
+    const about = (id: string) => (step: Step) => step.type === 'exercise' && step.exercise.kind === 'listen' && step.exercise.item === id
+    const { run } = play(start(), {
+      hint: about('shui'),
+      ms: (step) => (about('maidan')(step) ? 15_001 : about('cha')(step) ? 15_000 : 3000),
+    })
+
+    expect(result(run).grades).toMatchObject({ shui: 'hard', maidan: 'hard', cha: 'good' })
+  })
+
+  it('grades a mistake in the Role-play as Again for the Items of that line', () => {
+    const { run } = play(start(), {
+      miss: (step) => step.type === 'role-play' && LESSON.scene[step.turn.line].items.includes('maidan'),
+    })
+
+    expect(result(run).grades).toMatchObject({ maidan: 'again', cha: 'good' })
+  })
+})
+
+describe('XP', () => {
+  it('is 15 for a first finish without mistakes (10 + 5)', () => {
+    expect(result(play(start()).run)).toMatchObject({ mistakes: 0, xp: 15 })
+  })
+
+  it('is 10 for a first finish with mistakes', () => {
+    const { run } = play(start(), { miss: isKind('match') })
+    expect(result(run)).toMatchObject({ mistakes: 2, xp: 10 })
+  })
+
+  it('is 5 for redoing a finished Lesson, with or without mistakes', () => {
+    expect(result(play(start({ redo: true })).run).xp).toBe(5)
+    expect(result(play(start({ redo: true }), { miss: isKind('match') }).run).xp).toBe(5)
+  })
+})
+
+describe('generated Exercises', () => {
+  it('uses every authored sentence for tiles, both ways, with extra tiles in the bank', () => {
+    const run = start()
+    const zh = exercisesOf(run, 'tiles-zh')
+    const de = exercisesOf(run, 'tiles-de')
+
+    expect([...zh, ...de].map((e) => e.sentence).sort()).toEqual(['not-spicy-thanks', 'want-tea', 'want-this'])
+    expect(zh.length).toBeGreaterThan(0)
+    expect(de.length).toBeGreaterThan(0)
+    const tea = [...zh, ...de].find((e) => e.sentence === 'want-tea')!
+    expect(tea.answer).toEqual(tea.kind === 'tiles-zh' ? ['woyao', 'cha'] : ['Ich', 'möchte', 'Tee.'])
+    for (const e of [...zh, ...de]) {
+      expect(e.bank.length).toBeGreaterThan(e.answer.length)
+      expect(e.bank).toEqual(expect.arrayContaining(e.answer))
+    }
+  })
+
+  it('matches pairs of new Items', () => {
+    const [match] = exercisesOf(start(), 'match')
+    expect(match.items.length).toBeGreaterThanOrEqual(4)
+    expect(LESSON.newItems).toEqual(expect.arrayContaining(match.items))
+  })
+
+  it("plays the Role-play from the Scene: the other speaker's line, then the Learner picks their answer", () => {
+    const turns = steps(start()).flatMap((s) => (s.type === 'role-play' ? [s.turn] : []))
+
+    expect(turns.map((t) => t.line)).toEqual([1, 3, 5, 6])
+    expect(turns.map((t) => t.prompt)).toEqual([0, 2, 4, undefined])
+    for (const turn of turns) {
+      expect(turn.options).toContain(turn.line)
+      expect(turn.options.length).toBe(3)
+      expect(turn.options.every((i) => LESSON.scene[i].learner)).toBe(true)
+    }
+  })
+
+  it('uses a pinned Exercise in place of the generated one', () => {
+    const lesson: Lesson = { ...LESSON, pinned: [{ type: 'tone', items: ['maidan'] }, { type: 'listen', items: ['xiexie'] }] }
+    const run = start({}, lesson)
+
+    const tones = exercisesOf(run, 'tone').filter((e) => e.item === 'maidan')
+    expect(tones).toHaveLength(1)
+    expect(tones[0].syllable.pinyin).toBe('mǎi')
+    expect(exercisesOf(run, 'listen').map((e) => e.item)).toContain('xiexie')
+    expect(steps(run).filter((s) => s.type === 'exercise').length).toBeLessThanOrEqual(15)
+  })
+
+  it('skips the Scene in a Lesson without one (Unit 0 tone Lessons)', () => {
+    const lesson: Lesson = { ...LESSON, scene: [] }
+    const all = steps(start({}, lesson))
+    expect(all[0].type).toBe('exercise')
+    expect(all.some((s) => s.type === 'role-play')).toBe(false)
+  })
+})
+
+describe('progress', () => {
+  it('runs from 0 to 1 over the steps, and grows with a re-queued Exercise', () => {
+    let run = start()
+    expect(progress(run)).toBe(0)
+    run = next(run)
+    const before = run.steps.length
+    run = answer(run, wrongAnswer(current(run)), { ms: 1000 }).run
+    expect(run.steps.length).toBe(before + 1)
+    expect(progress(play(run).run)).toBe(1)
+  })
+})
