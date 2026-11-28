@@ -99,7 +99,7 @@ Every Item practised feeds a daily spaced-repetition Review queue. XP, a Streak 
 - **Stack** ([Tech stack and architecture](../mandarin-trainer/issues/08-tech-stack-and-architecture.md)):
   - React + TypeScript + Vite static single-page app, React Router, Tailwind, `vite-plugin-pwa`.
   - Pages: Home, Lesson, Review, Leaderboard, Settings.
-  - Hosted on Cloudflare Pages from a private GitHub repo.
+  - Hosted as **Cloudflare Workers static assets** (free plan, no Worker code, SPA fallback via `not_found_handling`), built and deployed by Workers Builds from the private GitHub repo. Cloudflare steers new projects from Pages to Workers.
   - Online-only; no offline mode is required.
 - **€0 rule**: no payment card on any account. Free-tier limits stopping things is accepted.
 - **Auth**:

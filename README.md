@@ -29,4 +29,4 @@ npm run build      # production build into dist/
 ## Rules
 
 - **€0**: no payment card on any account (Cloudflare, Supabase, …). Hitting a free limit is acceptable.
-- Every push to `main` deploys to Cloudflare Pages.
+- Every push to `main` deploys to Cloudflare (Workers static assets, configured in `wrangler.jsonc`).

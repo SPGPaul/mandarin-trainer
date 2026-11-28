@@ -1,6 +1,6 @@
 # 01: Scaffold and deploy
 
-**What to build:** An empty but real app: the React + TypeScript + Vite PWA with Tailwind, React Router and the five page routes as placeholders (Home, Lesson, Review, Leaderboard, Settings). It installs to the phone home screen, has Vitest and Playwright wired up, is pushed to the private GitHub repo, and deploys to Cloudflare Pages on every push to `main`.
+**What to build:** An empty but real app: the React + TypeScript + Vite PWA with Tailwind, React Router and the five page routes as placeholders (Home, Lesson, Review, Leaderboard, Settings). It installs to the phone home screen, has Vitest and Playwright wired up, is pushed to the private GitHub repo, and deploys to Cloudflare (Workers static assets) on every push to `main`.
 
 **Blocked by:** None (can start immediately)
 
