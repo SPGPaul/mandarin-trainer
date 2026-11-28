@@ -5,7 +5,8 @@ Called by `npm run audio` (scripts/audio/generate.ts), which decides what to ren
     python scripts/audio/render.py <jobs.json> <out dir>
 
 jobs.json is a list of {"file", "text", "segments"}. A segment is {"text"} for Kokoro to read,
-or {"text", "phonemes"} to speak as given (a pronunciation override such as 不辣 → pu↗la↘).
+{"text", "phonemes"} to speak as given (a pronunciation override such as 不辣 → pu↗la↘), or
+{"text", "pinyin"}: one syllable with a tone digit (la4), spoken in exactly that tone (tone drills).
 """
 
 import json
@@ -15,6 +16,7 @@ from pathlib import Path
 import lameenc
 import numpy as np
 from kokoro import KPipeline
+from misaki.zh import ZHG2P
 
 VOICE = "zm_yunxi"
 SPEED = 0.9
@@ -27,9 +29,18 @@ PAD_SECONDS = 0.05
 PUNCTUATION = ",.!?;:"
 
 
+def segment_phonemes(pipe: KPipeline, segment: dict) -> str:
+    if "phonemes" in segment:
+        return segment["phonemes"]
+    if "pinyin" in segment:
+        # misaki's own Pinyin → phoneme table, as its G2P for Kokoro v1.0 uses it (without U+032F).
+        return ZHG2P.py2ipa(segment["pinyin"]).replace(chr(815), "")
+    return pipe.g2p(segment["text"])[0]
+
+
 def phonemes_for(pipe: KPipeline, segments: list[dict]) -> str:
-    """Kokoro's own reading of the text segments, with override phonemes spliced in."""
-    parts = [s["phonemes"] if "phonemes" in s else pipe.g2p(s["text"])[0] for s in segments]
+    """Kokoro's own reading of the text segments, with override and Pinyin phonemes spliced in."""
+    parts = [segment_phonemes(pipe, s) for s in segments]
     joined = ""
     for part in (p.strip() for p in parts):
         if not part:
@@ -40,7 +51,7 @@ def phonemes_for(pipe: KPipeline, segments: list[dict]) -> str:
 
 def synthesize(pipe: KPipeline, clip: dict) -> np.ndarray:
     segments = clip["segments"]
-    if all("phonemes" not in s for s in segments):
+    if all(set(s) == {"text"} for s in segments):
         results = pipe(clip["text"], voice=VOICE, speed=SPEED)
     else:
         results = pipe.generate_from_tokens(tokens=phonemes_for(pipe, segments), voice=VOICE, speed=SPEED)

@@ -86,6 +86,34 @@ describe('planAudio', () => {
     })
   })
 
+  it('gives every toned syllable of an Item a clip of that syllable alone, forced to its tone through Pinyin', () => {
+    const { clips, manifest } = planAudio(course())
+
+    const syllable = (key: string) => clips.find((c) => c.file === manifest.syllables[key])
+    expect(syllable('cha2')).toMatchObject({ text: 'chá', segments: [{ text: 'chá', pinyin: 'cha2' }] })
+    expect(syllable('wo3')).toMatchObject({ text: 'wǒ', segments: [{ text: 'wǒ', pinyin: 'wo3' }] })
+    expect(syllable('yao4')).toMatchObject({ text: 'yào', segments: [{ text: 'yào', pinyin: 'yao4' }] })
+  })
+
+  it('speaks a drill syllable in its base tone: 不 in 不辣 (bú là) as bù', () => {
+    const { manifest } = planAudio(course())
+
+    expect(Object.keys(manifest.syllables).sort()).toEqual(['bu4', 'cha2', 'la4', 'wo3', 'yao4'])
+  })
+
+  it('gives no drill clip to a neutral-tone syllable, and one clip to a syllable shared by Items', () => {
+    const items: Item[] = [
+      ...ITEMS,
+      { id: 'zhege', hanzi: '这个', pinyin: 'zhège', german: 'dieses hier', kind: 'word', level: 'travel', source: 'handedict' },
+      { id: 'hecha', hanzi: '喝茶', pinyin: 'hē chá', german: 'Tee trinken', kind: 'phrase', level: 'travel', source: 'ai' },
+    ]
+    const { clips, manifest } = planAudio(course([], items))
+
+    expect(Object.keys(manifest.syllables)).toContain('zhe4')
+    expect(Object.keys(manifest.syllables)).not.toContain('ge5')
+    expect(clips.filter((c) => c.text === 'chá')).toHaveLength(1)
+  })
+
   it('names clips by text + phonemes: the same audio is one file, a changed override is a new one', () => {
     const sentences = [{ id: 'just-tea', items: ['cha'], german: 'Tee.' }]
     const before = planAudio(course([lesson({ sentences })]))

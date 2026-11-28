@@ -1,0 +1,86 @@
+import type { Item } from '../content/types.ts'
+
+export type Tone = 1 | 2 | 3 | 4
+
+/** One syllable of an Item, as a tone drill asks for it. */
+export interface DrillSyllable {
+  /** The character, e.g. `辣`. */
+  hanzi: string
+  /** Tone-marked base tone, e.g. `là`; 不 is always `bù`, 一 always `yī`. */
+  pinyin: string
+  tone: Tone
+  /** Toneless letters + tone digit, e.g. `la4`: the syllable's audio id. */
+  key: string
+}
+
+const MARKS: Record<string, string> = { a: 'āáǎà', e: 'ēéěè', i: 'īíǐì', o: 'ōóǒò', u: 'ūúǔù', ü: 'ǖǘǚǜ' }
+const UNMARK = new Map<string, [string, Tone]>(
+  Object.entries(MARKS).flatMap(([vowel, marked]) => [...marked].map((m, i) => [m, [vowel, (i + 1) as Tone]] as const)),
+)
+
+const INITIAL = '(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?'
+const FINAL = '(?:iang|iong|uang|ang|eng|ing|ong|ian|iao|uai|uan|üan|ai|ei|ao|ou|an|en|er|ia|ie|iu|in|ua|uo|ui|un|üe|ün|ue|a|o|e|i|u|ü)'
+const SYLLABLE = new RegExp(`^${INITIAL}${FINAL}$`)
+
+/** Puts `tone`'s mark on toneless letters: on a or e, on the o of ou, otherwise on the last vowel. */
+export function markTone(letters: string, tone: Tone): string {
+  const at = /[ae]/.exec(letters)?.index ?? (letters.includes('ou') ? letters.indexOf('ou') : lastVowel(letters))
+  if (at < 0) return letters
+  return letters.slice(0, at) + MARKS[letters[at]][tone - 1] + letters.slice(at + 1)
+}
+
+function lastVowel(letters: string): number {
+  for (let i = letters.length - 1; i >= 0; i--) if (letters[i] in MARKS) return i
+  return -1
+}
+
+/** Splits tone-marked Pinyin into exactly `count` syllables, or undefined when it can't. */
+function splitSyllables(pinyin: string, count: number): string[] | undefined {
+  const words = pinyin.normalize('NFC').toLowerCase().split(/[^\p{L}]+/u).filter(Boolean)
+  const toneless = (s: string) => [...s].map((c) => UNMARK.get(c)?.[0] ?? c).join('')
+  const split = (word: string, n: number): string[][] => {
+    if (word === '') return n === 0 ? [[]] : []
+    if (n === 0) return []
+    const out: string[][] = []
+    for (let end = Math.min(word.length, 6); end >= 1; end--) {
+      const head = word.slice(0, end)
+      if (!SYLLABLE.test(toneless(head)) || [...head].filter((c) => UNMARK.has(c)).length > 1) continue
+      for (const rest of split(word.slice(end), n - 1)) out.push([head, ...rest])
+    }
+    return out
+  }
+  // Distribute `count` over the words, longest syllables first.
+  const walk = (i: number, left: number): string[] | undefined => {
+    if (i === words.length) return left === 0 ? [] : undefined
+    for (let n = 1; n <= left; n++) {
+      for (const syllables of split(words[i], n)) {
+        const rest = walk(i + 1, left - n)
+        if (rest) return [...syllables, ...rest]
+      }
+    }
+    return undefined
+  }
+  return walk(0, count)
+}
+
+const HAN = /\p{Script=Han}/u
+
+/**
+ * The syllables of an Item that a tone drill can test, in their base tone: 不 and 一 are
+ * written with their spoken tone (bú là) but drilled as bù and yī. Neutral-tone syllables are left out.
+ */
+export function drillSyllables(item: Pick<Item, 'hanzi' | 'pinyin'>): DrillSyllable[] {
+  const chars = [...item.hanzi].filter((c) => HAN.test(c))
+  const syllables = splitSyllables(item.pinyin, chars.length)
+  if (!syllables) return []
+  return syllables.flatMap((syllable, i) => {
+    const hanzi = chars[i]
+    const mark = [...syllable].map((c) => UNMARK.get(c)).find(Boolean)
+    if (!mark) return []
+    const letters = [...syllable].map((c) => UNMARK.get(c)?.[0] ?? c).join('')
+    let tone = mark[1]
+    if (hanzi === '不') tone = 4
+    if (hanzi === '一') tone = 1
+    return [{ hanzi, pinyin: markTone(letters, tone), tone, key: `${letters}${tone}` }]
+  })
+}

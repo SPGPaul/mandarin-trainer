@@ -42,8 +42,8 @@ describe('syncAudio', () => {
     const kokoro = fakeRenderer()
 
     const first = await syncAudio({ course: course(), dir, render: kokoro.render })
-    expect(kokoro.rendered.map((c) => c.text).sort()).toEqual(['不辣', '不辣，谢谢。', '茶'])
-    expect(first.generated).toHaveLength(3)
+    expect(kokoro.rendered.map((c) => c.text).sort()).toEqual(['bù', 'chá', 'là', '不辣', '不辣，谢谢。', '茶'])
+    expect(first.generated).toHaveLength(6)
 
     kokoro.rendered.length = 0
     const second = await syncAudio({ course: course(), dir, render: kokoro.render })
@@ -68,11 +68,14 @@ describe('syncAudio', () => {
     writeFileSync(join(dir, 'notes.txt'), 'not audio')
 
     kokoro.rendered.length = 0
-    const changed = ITEMS.map((item) => (item.id === 'cha' ? { ...item, hanzi: '绿茶' } : item))
+    const changed = ITEMS.map((item) => (item.id === 'cha' ? { ...item, hanzi: '绿茶', pinyin: 'lǜchá' } : item))
     const result = await syncAudio({ course: course(changed), dir, render: kokoro.render })
 
-    expect(kokoro.rendered.map((c) => c.text)).toEqual(['绿茶'])
+    expect(kokoro.rendered.map((c) => c.text)).toEqual(['绿茶', 'lǜ'])
     expect(result.removed).toEqual([oldTea])
-    expect(readdirSync(dir).sort()).toEqual([...Object.values(readManifest(dir).items), readManifest(dir).lines['food-drink-1'][0], 'manifest.json', 'notes.txt'].sort())
+    const manifest = readManifest(dir)
+    expect(readdirSync(dir).sort()).toEqual(
+      [...Object.values(manifest.items), ...Object.values(manifest.syllables), manifest.lines['food-drink-1'][0], 'manifest.json', 'notes.txt'].sort(),
+    )
   })
 })

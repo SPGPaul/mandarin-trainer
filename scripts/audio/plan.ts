@@ -1,8 +1,12 @@
 import { createHash } from 'node:crypto'
 import type { Course, Item } from '../../src/content/types.ts'
+import { drillSyllables } from '../../src/lesson/pinyin.ts'
 
-/** A piece of a clip: Hanzi for Kokoro to read, or phonemes it speaks as given. */
-export type Segment = { text: string } | { text: string; phonemes: string }
+/**
+ * A piece of a clip: Hanzi for Kokoro to read, phonemes it speaks as given, or one Pinyin
+ * syllable with a tone digit (`la4`) that render.py turns into phonemes, so its tone is forced.
+ */
+export type Segment = { text: string } | { text: string; phonemes: string } | { text: string; pinyin: string }
 
 /** One audio file to exist under audio/. */
 export interface Clip {
@@ -20,6 +24,8 @@ export interface AudioManifest {
   lines: Record<string, string[]>
   /** Lesson id → tile sentence id → clip */
   sentences: Record<string, Record<string, string>>
+  /** Tone-drill syllable in its base tone (`la4`) → clip of it spoken alone */
+  syllables: Record<string, string>
 }
 
 export interface AudioPlan {
@@ -74,7 +80,7 @@ function merge(segments: Segment[]): Segment[] {
 /** Lists every clip the Course needs and the manifest that points to them. */
 export function planAudio(course: Course): AudioPlan {
   const clips = new Map<string, Clip>()
-  const manifest: AudioManifest = { items: {}, lines: {}, sentences: {} }
+  const manifest: AudioManifest = { items: {}, lines: {}, sentences: {}, syllables: {} }
   const add = (text: string, segments: Segment[]) => {
     const c = clip(text, segments)
     clips.set(c.file, c)
@@ -85,6 +91,9 @@ export function planAudio(course: Course): AudioPlan {
   const overrides = items.filter((item) => item.phonemes)
   for (const item of items) {
     manifest.items[item.id] = add(item.hanzi, [itemSegment(item)])
+    for (const syllable of drillSyllables(item)) {
+      manifest.syllables[syllable.key] ??= add(syllable.pinyin, [{ text: syllable.pinyin, pinyin: syllable.key }])
+    }
   }
 
   const lessons = course.stages.flatMap((s) => s.units.flatMap((u) => u.lessons))

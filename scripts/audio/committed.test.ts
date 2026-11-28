@@ -25,4 +25,11 @@ describe('the committed audio/', () => {
     expect(line.segments[0]).toEqual({ text: '不辣', phonemes: 'pu↗la↘' })
     expect(plan.manifest.lines['food-drink-1']).toContain(line.file)
   })
+
+  it('has a base-tone drill clip for 不 (bù, not the spoken bú) and 辣, forced through Pinyin', () => {
+    const drill = (key: string) => plan.clips.find((c) => c.file === plan.manifest.syllables[key])?.segments
+    expect(drill('bu4')).toEqual([{ text: 'bù', pinyin: 'bu4' }])
+    expect(drill('la4')).toEqual([{ text: 'là', pinyin: 'la4' }])
+    expect(plan.manifest.syllables.bu2).toBeUndefined()
+  })
 })

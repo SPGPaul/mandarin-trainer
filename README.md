@@ -35,11 +35,12 @@ The dictionaries are checked against small committed extracts in `content/dictio
 
 ## Audio
 
-All audio is generated ahead of time with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) v1.0 (Apache-2.0), voice `zm_yunxi`, speed 0.9, and committed under `audio/`. `npm run audio` gives every Item, Scene line and tile sentence a clip:
+All audio is generated ahead of time with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) v1.0 (Apache-2.0), voice `zm_yunxi`, speed 0.9, and committed under `audio/`. `npm run audio` gives every Item, Scene line and tile sentence a clip, and every toned syllable of an Item a tone-drill clip:
 - A clip's file name is a hash of its text + phonemes, so a re-run without content changes generates nothing. Clips the content no longer uses are deleted.
 - An Item's `phonemes` in `content/items.yaml` override Kokoro's reading, also where its Hanzi occur in a Scene line or tile sentence (`不辣` → `pu↗la↘`, spoken bú là). Tones are arrows: → 1, ↗ 2, ↓ 3, ↘ 4.
+- Tone-drill clips say one syllable alone in its base tone (不 as bù, 一 as yī; neutral-tone syllables get none). The tone is forced: the syllable goes to Kokoro as misaki phonemes made from its Pinyin (`la4` → `la↘`).
 - Silence is trimmed from both ends; output is mono MP3 at 64 kbps.
-- `audio/manifest.json` leads from ids to files: `items.<item id>`, `lines.<lesson id>[<line index>]`, `sentences.<lesson id>.<sentence id>`.
+- `audio/manifest.json` leads from ids to files: `items.<item id>`, `lines.<lesson id>[<line index>]`, `sentences.<lesson id>.<sentence id>`, `syllables.<pinyin with tone digit>` (e.g. `syllables.la4`).
 
 A Vitest test fails when `audio/` is out of date with `content/`.
 
