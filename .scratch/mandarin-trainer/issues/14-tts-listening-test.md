@@ -1,7 +1,7 @@
 # TTS listening test
 
 Type: task
-Status: open
+Status: claimed
 Blocked by: —
 
 ## Question

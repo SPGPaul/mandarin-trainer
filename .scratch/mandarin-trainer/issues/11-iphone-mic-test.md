@@ -14,3 +14,8 @@ Does an iPhone Home Screen web app get microphone access, and what can it do wit
 - Deployment facts for [Tech stack and architecture](08-tech-stack-and-architecture.md):
   - A Cloudflare account now exists, with no card. Wrangler login was scoped to `account:read user:read pages:write`.
   - In wrangler 4.169, `wrangler pages project create` redirects to Workers static assets and needs Workers scopes. The Pages project was therefore created through the REST API (`POST /accounts/{id}/pages/projects`), and `wrangler pages deploy` works after that.
+- 2026-11-28, result 1 (colleague, **Windows desktop, Chrome 158, browser tab**, not the target device):
+  - Microphone: OK (peak 1.0, so the input was clipping; 48 kHz).
+  - Web Speech zh-CN: **error `network`**. Chrome's recognition runs on Google servers, and the network or firewall in use likely blocked it.
+  - Whisper-tiny in the browser: loaded in 4.1 s and recognised in 1.9 s, but the transcript was **wrong**: "我先把我放在这里" for 你好，我要茶. Tiny's Mandarin accuracy may be too low for checking answers. A bigger model or a different recogniser would need testing.
+  - Still missing: iPhone in Safari, iPhone as a Home Screen app, Android Chrome.
