@@ -67,6 +67,7 @@
   kind: phrase
   level: travel
   source: ai
+  phonemes: pu↗la↘   # Kokoro reads 不辣 as bù là; force the spoken bú là
 
 - id: maidan
   hanzi: 买单

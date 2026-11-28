@@ -15,6 +15,7 @@ npm run e2e        # browser tests (Playwright; first run `npx playwright instal
 npm run build      # production build into dist/ (fails on content errors)
 npm run content:check   # validate content/ on its own
 npm run content:dicts   # after changing Chinese text: download CC-CEDICT + HanDeDict, refresh the extracts
+npm run audio           # after changing content: generate the missing audio clips (needs the Python setup below)
 ```
 
 ## Content
@@ -29,13 +30,33 @@ npm run content:dicts   # after changing Chinese text: download CC-CEDICT + HanD
 
 The dictionaries are checked against small committed extracts in `content/dictionaries/`, so CI and Cloudflare builds need no download. Sources and licences are listed in [`content/ATTRIBUTION.md`](content/ATTRIBUTION.md).
 
+## Audio
+
+All audio is generated ahead of time with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) v1.0 (Apache-2.0), voice `zm_yunxi`, speed 0.9, and committed under `audio/`. `npm run audio` gives every Item, Scene line and tile sentence a clip:
+- A clip's file name is a hash of its text + phonemes, so a re-run without content changes generates nothing. Clips the content no longer uses are deleted.
+- An Item's `phonemes` in `content/items.yaml` override Kokoro's reading, also where its Hanzi occur in a Scene line or tile sentence (`不辣` → `pu↗la↘`, spoken bú là). Tones are arrows: → 1, ↗ 2, ↓ 3, ↘ 4.
+- Silence is trimmed from both ends; output is mono MP3 at 64 kbps.
+- `audio/manifest.json` leads from ids to files: `items.<item id>`, `lines.<lesson id>[<line index>]`, `sentences.<lesson id>.<sentence id>`.
+
+A Vitest test fails when `audio/` is out of date with `content/`.
+
+One-time setup: Python 3.10 or newer in a `.venv` at the repo root, with PyTorch for CPU (no GPU, account or card needed). The first run downloads the Kokoro model (~330 MB) from Hugging Face.
+
+```sh
+python -m venv .venv            # or: uv venv --python 3.11 .venv
+.venv/Scripts/pip install -r scripts/audio/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu   # Windows
+.venv/bin/pip install -r scripts/audio/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu       # macOS/Linux
+```
+
+Set `AUDIO_PYTHON` to use a Python somewhere else. `scripts/audio/plan.ts` decides what to render, and `scripts/audio/render.py` only talks to Kokoro.
+
 ## Layout
 
 | Folder | Contents |
 |---|---|
 | `src/` | The app (React + TypeScript + Vite, Tailwind, React Router) |
 | `content/` | Course content as YAML (licensed CC BY-SA 4.0) |
-| `audio/` | Generated audio clips |
+| `audio/` | Generated audio clips and their manifest |
 | `scripts/` | Content and audio tools |
 | `supabase/` | Database migrations |
 | `e2e/` | Playwright tests |

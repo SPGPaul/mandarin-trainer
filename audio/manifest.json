@@ -1,0 +1,30 @@
+{
+  "items": {
+    "nihao": "b33efe2a958214ae.mp3",
+    "xiexie": "21b212f5bb272073.mp3",
+    "shui": "b06f0be417cf0fb2.mp3",
+    "cha": "b356ddd4d56acb32.mp3",
+    "woyao": "766a68d6f50a00dd.mp3",
+    "zhege": "fc7d0fcc6f2057fb.mp3",
+    "bula": "dc617ccf26edc075.mp3",
+    "maidan": "eb39421eb2d1986f.mp3"
+  },
+  "lines": {
+    "food-drink-1": [
+      "33612bdb7296858e.mp3",
+      "279adb34d227ca2b.mp3",
+      "7de4da8360298522.mp3",
+      "26e1ea3252945aa2.mp3",
+      "01672d7bd3189a56.mp3",
+      "d9d8d7de43f17288.mp3",
+      "773e7baab2e5be07.mp3"
+    ]
+  },
+  "sentences": {
+    "food-drink-1": {
+      "want-this": "ad5d5b3c4e96777c.mp3",
+      "want-tea": "2b210a9194b38d04.mp3",
+      "not-spicy-thanks": "44438d42a82585b2.mp3"
+    }
+  }
+}

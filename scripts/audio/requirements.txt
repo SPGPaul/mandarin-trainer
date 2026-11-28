@@ -1,0 +1,7 @@
+# Kokoro TTS for scripts/audio/render.py. Install into a Python 3.10+ venv (see README):
+#   pip install -r scripts/audio/requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+torch
+kokoro>=0.9
+misaki[zh]
+numpy
+lameenc

@@ -1,0 +1,102 @@
+// @vitest-environment node
+import { describe, expect, it } from 'vitest'
+import type { Course, Item, Lesson } from '../../src/content/types.ts'
+import { planAudio } from './plan.ts'
+
+const ITEMS: Item[] = [
+  { id: 'cha', hanzi: '茶', pinyin: 'chá', german: 'Tee', kind: 'word', level: 1, source: 'handedict' },
+  { id: 'woyao', hanzi: '我要', pinyin: 'wǒ yào', german: 'Ich möchte …', kind: 'phrase', level: 'travel', source: 'ai' },
+  {
+    id: 'bula',
+    hanzi: '不辣',
+    pinyin: 'bú là',
+    german: 'nicht scharf',
+    kind: 'phrase',
+    level: 'travel',
+    source: 'ai',
+    phonemes: 'pu↗la↘',
+  },
+]
+
+function lesson(overrides: Partial<Lesson> = {}): Lesson {
+  return {
+    id: 'food-drink-1',
+    unit: 'food-drink',
+    stage: 1,
+    order: 1,
+    scene: [],
+    newItems: [],
+    sentences: [],
+    pinned: [],
+    ...overrides,
+  }
+}
+
+function course(lessons: Lesson[] = [], items: Item[] = ITEMS): Course {
+  return {
+    items: Object.fromEntries(items.map((item) => [item.id, item])),
+    stages: [{ stage: 1, title: 'Survival', units: [{ id: 'food-drink', stage: 1, order: 4, title: 'Essen', lessons }] }],
+  }
+}
+
+const MP3 = /^[0-9a-f]{16}\.mp3$/
+
+describe('planAudio', () => {
+  it('gives every Item a clip spoken from its Hanzi, found through the manifest', () => {
+    const { clips, manifest } = planAudio(course())
+
+    const file = manifest.items.cha
+    expect(file).toMatch(MP3)
+    expect(clips.find((c) => c.file === file)).toMatchObject({ text: '茶', segments: [{ text: '茶' }] })
+  })
+
+  it('speaks an Item with a phoneme override from its phonemes (不辣 as bú là)', () => {
+    const { clips, manifest } = planAudio(course())
+
+    expect(clips.find((c) => c.file === manifest.items.bula)!.segments).toEqual([{ text: '不辣', phonemes: 'pu↗la↘' }])
+  })
+
+  it('gives every Scene line a clip, with an override applied inside the line', () => {
+    const scene = [
+      { speaker: 'Kellnerin', learner: false, hanzi: '辣吗？', pinyin: 'là ma?', german: 'Scharf?', items: [] },
+      { speaker: 'Du', learner: true, hanzi: '不辣，我要茶。', pinyin: 'bú là, wǒ yào chá.', german: 'Nicht scharf, ich möchte Tee.', items: ['bula'] },
+    ]
+    const { clips, manifest } = planAudio(course([lesson({ scene })]))
+
+    const [first, second] = manifest.lines['food-drink-1'].map((file) => clips.find((c) => c.file === file))
+    expect(first).toMatchObject({ text: '辣吗？', segments: [{ text: '辣吗？' }] })
+    expect(second).toMatchObject({
+      text: '不辣，我要茶。',
+      segments: [{ text: '不辣', phonemes: 'pu↗la↘' }, { text: '，我要茶。' }],
+    })
+  })
+
+  it("gives every tile sentence a clip of its Items' Hanzi in order, overrides included", () => {
+    const sentences = [
+      { id: 'want-tea', items: ['woyao', 'cha'], german: 'Ich möchte Tee.' },
+      { id: 'tea-not-spicy', items: ['cha', 'bula'], german: 'Tee, nicht scharf.' },
+    ]
+    const { clips, manifest } = planAudio(course([lesson({ sentences })]))
+
+    const sentence = (id: string) => clips.find((c) => c.file === manifest.sentences['food-drink-1'][id])
+    expect(sentence('want-tea')).toMatchObject({ text: '我要茶', segments: [{ text: '我要茶' }] })
+    expect(sentence('tea-not-spicy')).toMatchObject({
+      text: '茶不辣',
+      segments: [{ text: '茶' }, { text: '不辣', phonemes: 'pu↗la↘' }],
+    })
+  })
+
+  it('names clips by text + phonemes: the same audio is one file, a changed override is a new one', () => {
+    const sentences = [{ id: 'just-tea', items: ['cha'], german: 'Tee.' }]
+    const before = planAudio(course([lesson({ sentences })]))
+
+    expect(before.manifest.sentences['food-drink-1']['just-tea']).toBe(before.manifest.items.cha)
+    expect(before.clips.filter((c) => c.text === '茶')).toHaveLength(1)
+    expect(planAudio(course([lesson({ sentences })])).manifest).toEqual(before.manifest)
+
+    const reread = ITEMS.map((item) => (item.id === 'bula' ? { ...item, phonemes: 'pu↘la↘' } : item))
+    const after = planAudio(course([lesson({ sentences })], reread))
+    expect(after.manifest.items.bula).not.toBe(before.manifest.items.bula)
+    expect(after.manifest.items.cha).toBe(before.manifest.items.cha)
+  })
+})
