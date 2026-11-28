@@ -8,6 +8,8 @@ A build-ready spec for v1 of a free, Duolingo-style PWA in which three German-sp
 
 ## Notes
 
+- **2026-11-28: building v1 has started.** The destination has been reached for v1. The spec is [Mandarin trip trainer v1](../v1/spec.md), with build tickets in `../v1/issues/`. The open tickets below (Daily reminder behaviour, Speaking Exercises in v1, and Test sherpa-onnx recognisers on an iPhone Home Screen app) and the remaining fog are **post-v1** work on this map.
+
 - **Domain**: language learning, German → Standard Mandarin (mainland), Simplified characters with Pinyin. Vocabulary lives in [GLOSSARY.md](../../GLOSSARY.md); use its terms.
 - **Skills**: every grilling session calls `grilling` + `domain-modeling`; prototype tickets call `prototype`; research tickets call `research`.
 - **Standing decisions** (from charting, 2026-11-28):
