@@ -29,6 +29,8 @@ A build-ready spec for v1 of a free, Duolingo-style PWA in which three German-sp
 
 <!-- one line per resolved ticket: [title](issues/NN-slug.md): gist -->
 
+- [Free backend and hosting fit](issues/05-free-backend-hosting.md): Supabase Free (auth, sync, Leaderboard, daily cron) + Cloudflare Pages for the PWA and audio; reachability from mainland China is unverified.
+
 ## Not yet specified
 
 - **Speaking Exercises**: in or out of v1, and in what form. Depends on [PWA capabilities on iPhone and Android](issues/03-pwa-capabilities.md).
@@ -36,6 +38,7 @@ A build-ready spec for v1 of a free, Duolingo-style PWA in which three German-sp
 - **Character progression**: how and when a Learner moves from Pinyin-led to character recognition (signs, menus).
 - **Content quality**: whether AI-drafted Mandarin gets a native-speaker spot check, and how errors get reported from inside the app.
 - **Tone sandhi** in tone drills and audio (e.g. 你好, 不 / 一 changes).
+- **Mainland-China reachability vs. offline**: research found no proof that Supabase is reachable from mainland China, says Cloudflare `pages.dev` is not available there, and expects Android push (through FCM) to fail. This may reopen the "offline-first not required" decision: precache audio and queue progress for later sync, use a custom domain, or rely on a VPN. A pre-trip reachability test is needed.
 - **Deployment and backups**: how v1 gets shipped and progress data protected.
 
 ## Out of scope
