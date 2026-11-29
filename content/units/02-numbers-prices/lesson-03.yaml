@@ -1,0 +1,61 @@
+id: numbers-3
+unit: numbers
+order: 3
+title: Was kostet das?
+
+# Am Souvenirstand in der Altstadt
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 你好！这个多少钱？
+    pinyin: nǐ hǎo! zhège duōshao qián?
+    german: Hallo! Was kostet das hier?
+    items: [duoshaoqian]
+  - speaker: Verkäufer
+    hanzi: 十块钱。
+    pinyin: shí kuài qián.
+    german: Zehn Kuai.
+    items: [shi-ten, kuai-yuan, qian-money]
+  - speaker: Du
+    learner: true
+    hanzi: 那个呢？
+    pinyin: nàge ne?
+    german: Und das da?
+    items: [nage]
+  - speaker: Verkäufer
+    hanzi: 那个四十五块。
+    pinyin: nàge sìshíwǔ kuài.
+    german: Das da kostet fünfundvierzig Kuai.
+  - speaker: Du
+    learner: true
+    hanzi: 四十五块？太贵了！
+    pinyin: sìshíwǔ kuài? tài guì le!
+    german: Fünfundvierzig Kuai? Zu teuer!
+    items: [taiguile]
+  - speaker: Verkäufer
+    hanzi: 不贵！很好！
+    pinyin: bú guì! hěn hǎo!
+    german: Nicht teuer! Das ist sehr gut!
+    items: [bugui]
+  - speaker: Du
+    learner: true
+    hanzi: 我买这个，谢谢。
+    pinyin: wǒ mǎi zhège, xièxie.
+    german: Ich kaufe das hier, danke.
+    items: [mai-buy]
+
+newItems: [duoshaoqian, shi-ten, kuai-yuan, qian-money, nage, taiguile, bugui, mai-buy]
+
+sentences:
+  - id: how-much-this
+    items: [zhege, duoshaoqian]
+    german: Was kostet das hier?
+  - id: how-much-that
+    items: [nage, duoshaoqian]
+    german: Was kostet das da?
+  - id: ten-kuai
+    items: [shi-ten, kuai-yuan, qian-money]
+    german: Zehn Kuai.
+  - id: buy-that
+    items: [wo, mai-buy, nage]
+    german: Ich kaufe das da.

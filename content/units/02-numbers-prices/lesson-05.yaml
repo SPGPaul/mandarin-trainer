@@ -1,0 +1,65 @@
+id: numbers-5
+unit: numbers
+order: 5
+title: Zusammen, bitte
+
+# An der Kasse im kleinen Laden
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 你好！一共多少钱？
+    pinyin: nǐ hǎo! yígòng duōshao qián?
+    german: Hallo! Was macht das zusammen?
+    items: [yigongduoshaoqian]
+  - speaker: Kassiererin
+    hanzi: 一共一百二十块。
+    pinyin: yígòng yìbǎi èrshí kuài.
+    german: Zusammen hundertzwanzig Kuai.
+    items: [yigong, bai-hundred]
+  - speaker: Kassiererin
+    hanzi: 你有零钱吗？
+    pinyin: nǐ yǒu língqián ma?
+    german: Hast du Kleingeld?
+    items: [you-have, lingqian]
+  - speaker: Du
+    learner: true
+    hanzi: 没有。我有两百块。
+    pinyin: méiyǒu. wǒ yǒu liǎng bǎi kuài.
+    german: Nein. Ich habe zweihundert Kuai.
+    items: [meiyou]
+  - speaker: Kassiererin
+    hanzi: 好，找你八十块。
+    pinyin: hǎo, zhǎo nǐ bāshí kuài.
+    german: Gut, du bekommst achtzig Kuai zurück.
+    items: [zhao]
+  - speaker: Du
+    learner: true
+    hanzi: 谢谢！那个多少钱？
+    pinyin: xièxie! nàge duōshao qián?
+    german: Danke! Was kostet das da?
+  - speaker: Kassiererin
+    hanzi: 那个两千块。
+    pinyin: nàge liǎng qiān kuài.
+    german: Das da kostet zweitausend Kuai.
+    items: [qian-thousand]
+  - speaker: Du
+    learner: true
+    hanzi: 两千？太贵了！算了。
+    pinyin: liǎng qiān? tài guì le! suàn le.
+    german: Zweitausend? Zu teuer! Lass gut sein.
+
+newItems: [yigongduoshaoqian, yigong, bai-hundred, you-have, lingqian, meiyou, zhao, qian-thousand]
+
+sentences:
+  - id: total-two-hundred
+    items: [yigong, liang-two, bai-hundred, kuai-yuan]
+    german: Zusammen zweihundert Kuai.
+  - id: have-change-question
+    items: [ni, you-have, lingqian, ma]
+    german: Hast du Kleingeld?
+  - id: no-change
+    items: [wo, meiyou, lingqian]
+    german: Ich habe kein Kleingeld.
+  - id: change-eighty
+    items: [zhao, ni, ba-eight, shi-ten, kuai-yuan]
+    german: Du bekommst achtzig Kuai zurück.

@@ -21,6 +21,11 @@ units:
     order: 1
     title: Hallo & über mich
 
+  - id: numbers
+    stage: 1
+    order: 2
+    title: Zahlen & Preise
+
   - id: food-drink
     stage: 1
     order: 4

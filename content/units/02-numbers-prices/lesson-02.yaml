@@ -1,0 +1,50 @@
+id: numbers-2
+unit: numbers
+order: 2
+title: Sechs bis null
+
+# An der Rezeption im Hostel
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 你好！请问，密码是多少？
+    pinyin: nǐ hǎo! qǐngwèn, mìmǎ shì duōshao?
+    german: Hallo! Wie lautet bitte das WLAN-Passwort?
+    items: [mima, duoshao]
+  - speaker: Rezeptionist
+    hanzi: 请等一下。
+    pinyin: qǐng děng yíxià.
+    german: Einen Moment, bitte.
+    items: [qingdengyixia]
+  - speaker: Rezeptionist
+    hanzi: 密码是八六七九零零六七。
+    pinyin: mìmǎ shì bā liù qī jiǔ líng líng liù qī.
+    german: Das Passwort ist 8679 0067.
+    items: [ba-eight, liu-six, qi-seven, jiu-nine, ling-zero]
+  - speaker: Du
+    learner: true
+    hanzi: 对不起，我听不懂。请再说一遍。
+    pinyin: duìbuqǐ, wǒ tīng bu dǒng. qǐng zài shuō yí biàn.
+    german: Entschuldigung, ich verstehe nicht. Bitte noch einmal.
+  - speaker: Rezeptionist
+    hanzi: 八、六、七、九、零、零、六、七。
+    pinyin: bā, liù, qī, jiǔ, líng, líng, liù, qī.
+    german: Acht, sechs, sieben, neun, null, null, sechs, sieben.
+  - speaker: Du
+    learner: true
+    hanzi: 八六七九零零六七？谢谢！
+    pinyin: bā liù qī jiǔ líng líng liù qī? xièxie!
+    german: 8679 0067? Danke!
+
+newItems: [mima, duoshao, qingdengyixia, ba-eight, liu-six, qi-seven, jiu-nine, ling-zero]
+
+sentences:
+  - id: password-question
+    items: [mima, shi, duoshao]
+    german: Wie lautet das Passwort?
+  - id: password-is
+    items: [mima, shi, ling-zero, jiu-nine, ba-eight, qi-seven, liu-six]
+    german: Das Passwort ist 09876.
+  - id: sorry-one-moment
+    items: [duibuqi, qingdengyixia]
+    german: Entschuldigung, einen Moment, bitte.

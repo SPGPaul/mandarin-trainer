@@ -1,0 +1,58 @@
+id: numbers-1
+unit: numbers
+order: 1
+title: Eins bis fünf
+
+# Am Baozi-Stand zum Frühstück
+scene:
+  - speaker: Verkäuferin
+    hanzi: 你好！要几个？
+    pinyin: nǐ hǎo! yào jǐ gè?
+    german: Hallo! Wie viele möchtest du?
+    items: [ji-how-many, ge]
+  - speaker: Du
+    learner: true
+    hanzi: 我要三个。
+    pinyin: wǒ yào sān gè.
+    german: Ich möchte drei.
+    items: [san-three]
+  - speaker: Verkäuferin
+    hanzi: 三个。你朋友呢？
+    pinyin: sān gè. nǐ péngyou ne?
+    german: Drei. Und deine Freundin?
+  - speaker: Du
+    learner: true
+    hanzi: 她要两个。
+    pinyin: tā yào liǎng gè.
+    german: Sie möchte zwei.
+    items: [liang-two]
+  - speaker: Verkäuferin
+    hanzi: 好，一、二、三、四、五，五个！
+    pinyin: hǎo, yī, èr, sān, sì, wǔ, wǔ gè!
+    german: Gut, eins, zwei, drei, vier, fünf – fünf Stück!
+    items: [yi-one, er-two, si-four, wu-five]
+  - speaker: Du
+    learner: true
+    hanzi: 谢谢！
+    pinyin: xièxie!
+    german: Danke!
+  - speaker: Verkäuferin
+    hanzi: 不客气！
+    pinyin: bú kèqi!
+    german: Gern geschehen!
+
+newItems: [ji-how-many, ge, san-three, liang-two, yi-one, er-two, si-four, wu-five]
+
+sentences:
+  - id: how-many
+    items: [ji-how-many, ge]
+    german: Wie viele?
+  - id: want-three
+    items: [woyao, san-three, ge]
+    german: Ich möchte drei.
+  - id: want-two
+    items: [woyao, liang-two, ge]
+    german: Ich möchte zwei.
+  - id: want-one
+    items: [woyao, yi-one, ge]
+    german: Ich möchte eins.

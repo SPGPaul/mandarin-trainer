@@ -1,0 +1,68 @@
+id: numbers-4
+unit: numbers
+order: 4
+title: Auf dem Markt handeln
+
+# Am Obststand auf dem Bauernmarkt
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 你好！这个多少钱一斤？
+    pinyin: nǐ hǎo! zhège duōshao qián yì jīn?
+    german: Hallo! Was kostet ein Pfund davon?
+    items: [duoshaoqianyijin]
+  - speaker: Verkäuferin
+    hanzi: 十二块。
+    pinyin: shí'èr kuài.
+    german: Zwölf Kuai.
+  - speaker: Du
+    learner: true
+    hanzi: 太贵了！便宜一点，可以吗？
+    pinyin: tài guì le! piányi yìdiǎn, kěyǐ ma?
+    german: Zu teuer! Geht es etwas billiger?
+    items: [pianyiyidian]
+  - speaker: Verkäuferin
+    hanzi: 不贵，很便宜！十块。
+    pinyin: bú guì, hěn piányi! shí kuài.
+    german: Nicht teuer, sehr billig! Zehn Kuai.
+    items: [pianyi]
+  - speaker: Du
+    learner: true
+    hanzi: 十块？不要，算了。
+    pinyin: shí kuài? bú yào, suàn le.
+    german: Zehn Kuai? Nein danke, lass gut sein.
+    items: [buyao, suanle]
+  - speaker: Verkäuferin
+    hanzi: 好吧，好吧！八块。
+    pinyin: hǎo ba, hǎo ba! bā kuài.
+    german: Na gut, na gut! Acht Kuai.
+    items: [haoba]
+  - speaker: Du
+    learner: true
+    hanzi: 好！我要半斤。
+    pinyin: hǎo! wǒ yào bàn jīn.
+    german: Gut! Ich möchte ein halbes Pfund.
+    items: [ban, jin-pound]
+  - speaker: Verkäuferin
+    hanzi: 半斤，四块。
+    pinyin: bàn jīn, sì kuài.
+    german: Ein halbes Pfund, vier Kuai.
+
+newItems: [duoshaoqianyijin, pianyiyidian, pianyi, buyao, suanle, haoba, ban, jin-pound]
+
+sentences:
+  - id: price-per-pound
+    items: [zhege, duoshaoqianyijin]
+    german: Was kostet ein Pfund davon?
+  - id: cheaper-please
+    items: [pianyiyidian, keyi, ma]
+    german: Geht es etwas billiger?
+  - id: half-pound
+    items: [woyao, ban, jin-pound]
+    german: Ich möchte ein halbes Pfund.
+  - id: no-forget-it
+    items: [buyao, suanle]
+    german: Nein danke, lass gut sein.
+  - id: very-cheap
+    items: [hen, pianyi]
+    german: Sehr billig.

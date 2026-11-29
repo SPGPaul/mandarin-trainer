@@ -405,3 +405,335 @@
   kind: phrase
   level: travel
   source: handedict
+
+# Unit 2 Numbers & prices
+# Lesson 1 Eins bis fünf
+- id: yi-one
+  hanzi: 一
+  pinyin: yī
+  german: eins
+  kind: word
+  level: 1
+  source: handedict
+
+- id: er-two
+  hanzi: 二
+  pinyin: èr
+  german: zwei
+  kind: word
+  level: 1
+  source: handedict
+
+- id: san-three
+  hanzi: 三
+  pinyin: sān
+  german: drei
+  kind: word
+  level: 1
+  source: handedict
+
+- id: si-four
+  hanzi: 四
+  pinyin: sì
+  german: vier
+  kind: word
+  level: 1
+  source: handedict
+
+- id: wu-five
+  hanzi: 五
+  pinyin: wǔ
+  german: fünf
+  kind: word
+  level: 1
+  source: handedict
+
+- id: liang-two
+  hanzi: 两
+  pinyin: liǎng
+  german: zwei (beim Zählen von Dingen)
+  kind: word
+  level: 1
+  source: handedict
+
+- id: ji-how-many
+  hanzi: 几
+  pinyin: jǐ
+  german: wie viele
+  kind: word
+  level: 1
+  source: handedict
+
+- id: ge
+  hanzi: 个
+  pinyin: gè
+  german: Stück (Zählwort)
+  kind: word
+  level: 1
+  source: handedict
+
+# Lesson 2 Sechs bis null
+- id: liu-six
+  hanzi: 六
+  pinyin: liù
+  german: sechs
+  kind: word
+  level: 1
+  source: handedict
+
+- id: qi-seven
+  hanzi: 七
+  pinyin: qī
+  german: sieben
+  kind: word
+  level: 1
+  source: handedict
+
+- id: ba-eight
+  hanzi: 八
+  pinyin: bā
+  german: acht
+  kind: word
+  level: 1
+  source: handedict
+
+- id: jiu-nine
+  hanzi: 九
+  pinyin: jiǔ
+  german: neun
+  kind: word
+  level: 1
+  source: handedict
+
+- id: ling-zero
+  hanzi: 零
+  pinyin: líng
+  german: "null"   # quoted, or YAML reads it as no value
+  kind: word
+  level: 1
+  source: handedict
+
+- id: duoshao
+  hanzi: 多少
+  pinyin: duōshao
+  german: wie viel, wie viele
+  kind: word
+  level: 1
+  source: handedict
+  phonemes: two→ʂau   # Kokoro reads duōshǎo; 少 is neutral in the question
+
+- id: mima
+  hanzi: 密码
+  pinyin: mìmǎ
+  german: Passwort
+  kind: word
+  level: 4
+  source: handedict
+
+- id: qingdengyixia
+  hanzi: 请等一下
+  pinyin: qǐng děng yíxià
+  german: Einen Moment, bitte
+  kind: phrase
+  level: travel
+  source: ai
+
+# Lesson 3 Was kostet das?
+- id: shi-ten
+  hanzi: 十
+  pinyin: shí
+  german: zehn
+  kind: word
+  level: 1
+  source: handedict
+
+- id: kuai-yuan
+  hanzi: 块
+  pinyin: kuài
+  german: Kuai (Yuan, umgangssprachlich)
+  kind: word
+  level: 1
+  source: handedict
+
+- id: qian-money
+  hanzi: 钱
+  pinyin: qián
+  german: Geld
+  kind: word
+  level: 1
+  source: handedict
+
+- id: duoshaoqian
+  hanzi: 多少钱
+  pinyin: duōshao qián
+  german: Wie viel kostet das?
+  kind: phrase
+  level: travel
+  source: wikivoyage
+  phonemes: two→ʂau ʨʰjɛ↗n   # Kokoro reads duōshǎo; 少 is neutral in the question
+
+- id: nage
+  hanzi: 那个
+  pinyin: nàge
+  german: das da
+  kind: word
+  level: travel
+  source: handedict
+
+- id: taiguile
+  hanzi: 太贵了
+  pinyin: tài guì le
+  german: Zu teuer!
+  kind: phrase
+  level: travel
+  source: wikivoyage
+
+- id: bugui
+  hanzi: 不贵
+  pinyin: bú guì
+  german: nicht teuer
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: pu↗ kwei↘   # Kokoro reads bù guì; force the spoken bú guì
+
+- id: mai-buy
+  hanzi: 买
+  pinyin: mǎi
+  german: kaufen
+  kind: word
+  level: 1
+  source: handedict
+
+# Lesson 4 Auf dem Markt handeln
+- id: duoshaoqianyijin
+  hanzi: 多少钱一斤
+  pinyin: duōshao qián yì jīn
+  german: Was kostet ein Pfund?
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: two→ʂau ʨʰjɛ↗n i↘ʨi→n   # Kokoro reads duōshǎo and yī jīn; force duōshao and the spoken yì jīn
+
+- id: jin-pound
+  hanzi: 斤
+  pinyin: jīn
+  german: Pfund (500 g)
+  kind: word
+  level: 2
+  source: handedict
+
+- id: pianyiyidian
+  hanzi: 便宜一点
+  pinyin: piányi yìdiǎn
+  german: etwas billiger
+  kind: phrase
+  level: travel
+  source: wikivoyage
+
+- id: pianyi
+  hanzi: 便宜
+  pinyin: piányi
+  german: billig
+  kind: word
+  level: 2
+  source: handedict
+
+- id: buyao
+  hanzi: 不要
+  pinyin: bú yào
+  german: nicht wollen, nein danke
+  kind: phrase
+  level: 2
+  source: wikivoyage
+
+- id: suanle
+  hanzi: 算了
+  pinyin: suàn le
+  german: Lass gut sein!
+  kind: phrase
+  level: 6
+  source: handedict
+
+- id: haoba
+  hanzi: 好吧
+  pinyin: hǎo ba
+  german: Na gut
+  kind: phrase
+  level: travel
+  source: handedict
+
+- id: ban
+  hanzi: 半
+  pinyin: bàn
+  german: halb
+  kind: word
+  level: 1
+  source: handedict
+
+# Lesson 5 Zusammen, bitte
+- id: yigongduoshaoqian
+  hanzi: 一共多少钱
+  pinyin: yígòng duōshao qián
+  german: Was macht das zusammen?
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: i↗kʊ↘ŋ two→ʂau ʨʰjɛ↗n   # Kokoro reads yī gòng duōshǎo; force the spoken yí gòng and duōshao
+
+- id: yigong
+  hanzi: 一共
+  pinyin: yígòng
+  german: insgesamt, zusammen
+  kind: word
+  level: 2
+  source: handedict
+  phonemes: i↗kʊ↘ŋ   # Kokoro reads yī gòng; force the spoken yí gòng
+
+- id: bai-hundred
+  hanzi: 百
+  pinyin: bǎi
+  german: hundert
+  kind: word
+  level: 1
+  source: handedict
+
+- id: you-have
+  hanzi: 有
+  pinyin: yǒu
+  german: haben, es gibt
+  kind: word
+  level: 1
+  source: handedict
+
+- id: lingqian
+  hanzi: 零钱
+  pinyin: língqián
+  german: Kleingeld
+  kind: word
+  level: 7-9
+  source: handedict
+
+- id: meiyou
+  hanzi: 没有
+  pinyin: méiyǒu
+  german: nicht haben, es gibt nicht
+  kind: word
+  level: 1
+  source: handedict
+
+- id: zhao
+  hanzi: 找
+  pinyin: zhǎo
+  german: suchen; Wechselgeld herausgeben
+  kind: word
+  level: 1
+  source: handedict
+
+- id: qian-thousand
+  hanzi: 千
+  pinyin: qiān
+  german: tausend
+  kind: word
+  level: 2
+  source: handedict
