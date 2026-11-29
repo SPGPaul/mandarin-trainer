@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 import { course } from '../content/index.ts'
 import type { Course, Lesson } from '../content/types.ts'
 import { answer, current, next, progress, result, startLesson, type Answer, type LessonRun, type Step } from '../lesson/engine.ts'
+import { useProgress, type SaveStatus } from '../progress/ProgressContext.tsx'
 import { EndScreen } from './lesson/EndScreen.tsx'
 import { ExerciseView, RolePlayView } from './lesson/ExerciseView.tsx'
 import { Scene } from './lesson/Scene.tsx'
@@ -55,6 +56,18 @@ function PlayLesson({ lesson }: { lesson: Lesson }) {
     shownAt.current = Date.now()
   }, [run.index])
   const step = current(run)
+  const { progress: saved, finishLesson } = useProgress()
+  // The finished Lesson is booked once, when the end screen first shows.
+  const [finished, setFinished] = useState<{ result: ReturnType<typeof result>; save: SaveStatus }>()
+  const booked = useRef(false)
+  useEffect(() => {
+    if (step.type !== 'done' || booked.current) return
+    booked.current = true
+    const redo = saved.completedLessons.includes(lesson.id)
+    const final = result({ ...run, redo })
+    setFinished({ result: final, save: 'saving' })
+    finishLesson(lesson.id, final, redo).saved.then(() => setFinished((f) => f && { ...f, save: 'saved' }))
+  }, [step.type, run, lesson.id, saved.completedLessons, finishLesson])
 
   const advance = () => {
     setRun(next(run))
@@ -69,7 +82,7 @@ function PlayLesson({ lesson }: { lesson: Lesson }) {
     setFeedback({ correct: checked.correct, solution: checked.correct ? '' : solution(step, lesson) })
   }
 
-  if (step.type === 'done') return <EndScreen course={course} result={result(run)} />
+  if (step.type === 'done') return finished ? <EndScreen course={course} result={finished.result} save={finished.save} /> : null
 
   const view = { course, lesson, onChange: setGiven, locked: feedback !== undefined }
   return (

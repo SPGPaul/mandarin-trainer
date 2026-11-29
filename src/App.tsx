@@ -9,6 +9,7 @@ import { ReviewPage } from './pages/ReviewPage.tsx'
 import { LeaderboardPage } from './pages/LeaderboardPage.tsx'
 import { LoginPage } from './pages/LoginPage.tsx'
 import { SettingsPage } from './pages/SettingsPage.tsx'
+import { ProgressProvider } from './progress/ProgressContext.tsx'
 
 const NAV = [
   { to: '/', label: 'Lernen', icon: '🏠' },
@@ -23,18 +24,22 @@ export function App({ backend, audio = browserPlayer }: { backend: Backend; audi
   return (
     <AuthProvider backend={backend}>
       <AudioProvider player={audio}>
-        <Gate />
+        <Gate backend={backend} />
       </AudioProvider>
     </AuthProvider>
   )
 }
 
 /** Every page needs a logged-in Learner; otherwise the login screen shows, whatever the URL. */
-function Gate() {
+function Gate({ backend }: { backend: Backend }) {
   const { status, learner } = useAuth()
   if (status === 'loading') return <div className="min-h-dvh bg-bg" aria-busy="true" />
   if (!learner) return <LoginPage />
-  return <Shell />
+  return (
+    <ProgressProvider key={learner.id} backend={backend}>
+      <Shell />
+    </ProgressProvider>
+  )
 }
 
 function Shell() {

@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import type { Course } from '../../content/types.ts'
 import type { Grade, LessonResult } from '../../lesson/engine.ts'
+import type { SaveStatus } from '../../progress/ProgressContext.tsx'
 import { ItemRuby } from './Ruby.tsx'
 
 const GRADE: Record<Grade, { label: string; className: string; note: string }> = {
@@ -9,8 +10,8 @@ const GRADE: Record<Grade, { label: string; className: string; note: string }> =
   good: { label: 'Gut', className: 'text-ok', note: 'sauber' },
 }
 
-/** The end of a Lesson: XP and how each Item went. Nothing is saved yet. */
-export function EndScreen({ course, result }: { course: Course; result: LessonResult }) {
+/** The end of a Lesson: XP, how each Item went, and whether it is saved yet. */
+export function EndScreen({ course, result, save }: { course: Course; result: LessonResult; save: SaveStatus }) {
   return (
     <div>
       <h1 className="text-2xl font-bold">Lektion geschafft!</h1>
@@ -19,6 +20,9 @@ export function EndScreen({ course, result }: { course: Course; result: LessonRe
         <span className="ml-2 text-sm font-normal text-mute">
           {result.mistakes === 0 ? 'ohne Fehler' : `${result.mistakes} Fehler`}
         </span>
+      </p>
+      <p role="status" aria-live="polite" className="mt-2 text-sm text-mute">
+        {save === 'saved' ? 'Gespeichert ✓' : 'Wird gespeichert …'}
       </p>
       <section className="mt-3 rounded-2xl border border-line bg-card p-4">
         <h2 className="font-bold">So lief es</h2>

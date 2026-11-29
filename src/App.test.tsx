@@ -20,9 +20,13 @@ describe('App shell', () => {
     expect(await screen.findByRole('heading', { name: 'Lernen' })).toBeInTheDocument()
   })
 
-  it('links Home to the sample Lesson', async () => {
+  it('opens only the first Lesson of the path for a new Learner; later ones are locked', async () => {
     await renderAt('/')
-    expect(await screen.findByRole('link', { name: /Im Restaurant bestellen/ })).toHaveAttribute('href', '/lesson/food-drink-1')
+    const first = await screen.findByRole('link', { name: /Hallo und danke/ })
+    expect(first).toHaveAttribute('href', '/lesson/hello-1')
+    expect(first).toHaveAttribute('aria-current', 'step')
+    expect(screen.queryByRole('link', { name: /Im Restaurant bestellen/ })).not.toBeInTheDocument()
+    expect(screen.getByText('Im Restaurant bestellen').closest('li')).toHaveAttribute('aria-disabled', 'true')
   })
 
   it.each([
