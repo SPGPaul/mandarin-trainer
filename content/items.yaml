@@ -3053,3 +3053,286 @@
   kind: phrase
   level: travel
   source: ai
+
+# Unit 8 Sightseeing
+# Lesson 1 Tickets für den Kaiserpalast
+- id: gugong
+  hanzi: 故宫
+  pinyin: Gùgōng
+  german: Kaiserpalast (Verbotene Stadt)
+  kind: word
+  level: travel
+  source: handedict
+
+- id: shoupiaochu
+  hanzi: 售票处
+  pinyin: shòupiàochù
+  german: Ticketkasse
+  kind: word
+  level: travel
+  source: handedict
+
+- id: menpiao
+  hanzi: 门票
+  pinyin: ménpiào
+  german: Eintrittskarte
+  kind: word
+  level: 1
+  source: handedict
+
+- id: yaoyuyuema
+  hanzi: 要预约吗
+  pinyin: yào yùyuē ma
+  german: Muss man reservieren?
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: xuesheng
+  hanzi: 学生
+  pinyin: xuésheng
+  german: Student, Studentin; Schüler, Schülerin
+  kind: word
+  level: 1
+  source: handedict
+  phonemes: ɕɥe↗ʂəŋ   # Kokoro gives 生 a first tone; it is neutral
+
+- id: paidui
+  hanzi: 排队
+  pinyin: páiduì
+  german: Schlange stehen, sich anstellen
+  kind: word
+  level: 2
+  source: handedict
+
+- id: rukou
+  hanzi: 入口
+  pinyin: rùkǒu
+  german: Eingang
+  kind: word
+  level: 2
+  source: handedict
+
+# Lesson 2 Wann hat das Museum offen?
+- id: bowuguan
+  hanzi: 博物馆
+  pinyin: bówùguǎn
+  german: Museum
+  kind: word
+  level: 5
+  source: handedict
+
+- id: kaifang
+  hanzi: 开放
+  pinyin: kāifàng
+  german: geöffnet sein (für Besucher)
+  kind: word
+  level: 3
+  source: handedict
+
+- id: canguan
+  hanzi: 参观
+  pinyin: cānguān
+  german: besichtigen
+  kind: word
+  level: 2
+  source: handedict
+
+- id: youyingwenjieshaoma
+  hanzi: 有英文介绍吗
+  pinyin: yǒu Yīngwén jièshào ma
+  german: Gibt es Erklärungen auf Englisch?
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: yingwen
+  hanzi: 英文
+  pinyin: Yīngwén
+  german: Englisch
+  kind: word
+  level: 2
+  source: handedict
+
+- id: jieshao
+  hanzi: 介绍
+  pinyin: jièshào
+  german: vorstellen; Erklärung
+  kind: word
+  level: 1
+  source: handedict
+
+- id: daoyou
+  hanzi: 导游
+  pinyin: dǎoyóu
+  german: Reiseleiter, Reiseleiterin; Führung
+  kind: word
+  level: 4
+  source: handedict
+
+# Lesson 3 Ein Foto, bitte!
+- id: gongyuan
+  hanzi: 公园
+  pinyin: gōngyuán
+  german: Park
+  kind: word
+  level: 2
+  source: handedict
+
+- id: haokan
+  hanzi: 好看
+  pinyin: hǎokàn
+  german: schön, hübsch
+  kind: word
+  level: 1
+  source: handedict
+
+- id: fengjing
+  hanzi: 风景
+  pinyin: fēngjǐng
+  german: Landschaft, Aussicht
+  kind: word
+  level: 4
+  source: handedict
+
+- id: keyipaizhaoma
+  hanzi: 可以拍照吗
+  pinyin: kěyǐ pāizhào ma
+  german: Darf man fotografieren?
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: kʰɤ↗i↓ pʰai→ꭧau↘ ma   # Kokoro reads kʰɤ↓i↓; force the natural kéyǐ (third-tone sandhi)
+
+- id: paizhao
+  hanzi: 拍照
+  pinyin: pāizhào
+  german: fotografieren
+  kind: word
+  level: 4
+  source: handedict
+
+- id: jinzhipaizhao
+  hanzi: 禁止拍照
+  pinyin: jìnzhǐ pāizhào
+  german: Fotografieren verboten
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: zhaopian
+  hanzi: 照片
+  pinyin: zhàopiàn
+  german: Foto
+  kind: word
+  level: 2
+  source: handedict
+
+# Lesson 4 Was lohnt sich?
+- id: lvyou
+  hanzi: 旅游
+  pinyin: lǚyóu
+  german: reisen; Tourismus
+  kind: word
+  level: 2
+  source: handedict
+
+- id: youshenmehaowande
+  hanzi: 有什么好玩的
+  pinyin: yǒu shénme hǎowán de
+  german: Was kann man hier Schönes machen?
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: jingdian
+  hanzi: 景点
+  pinyin: jǐngdiǎn
+  german: Sehenswürdigkeit
+  kind: word
+  level: 6
+  source: cc-cedict
+  phonemes: ʨi↗ŋtjɛ↓n   # Kokoro reads two third tones; force the natural jíng diǎn (third-tone sandhi)
+
+- id: changcheng
+  hanzi: 长城
+  pinyin: Chángchéng
+  german: Chinesische Mauer
+  kind: word
+  level: 3
+  source: handedict
+
+- id: zhide
+  hanzi: 值得
+  pinyin: zhíde
+  german: sich lohnen
+  kind: word
+  level: 3
+  source: handedict
+
+- id: pa-climb
+  hanzi: 爬
+  pinyin: pá
+  german: klettern, hochsteigen
+  kind: word
+  level: 2
+  source: handedict
+
+- id: lei-tired
+  hanzi: 累
+  pinyin: lèi
+  german: müde, anstrengend
+  kind: word
+  level: 1
+  source: handedict
+
+# Lesson 5 Eine Tagestour
+- id: yiriyou
+  hanzi: 一日游
+  pinyin: yí rì yóu
+  german: Tagesausflug
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: i↗ɻɨ↘jou↗   # Kokoro reads yī rì; force the spoken yí before a fourth tone
+
+- id: baokuomenpiaoma
+  hanzi: 包括门票吗
+  pinyin: bāokuò ménpiào ma
+  german: Ist der Eintritt dabei?
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: jidianjihe
+  hanzi: 几点集合
+  pinyin: jǐ diǎn jíhé
+  german: Wann treffen wir uns?
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: ʨi↗tjɛ↓n ʨi↗xɤ↗   # Kokoro reads ʨi↓tjɛ↓n; force the natural jí diǎn (third-tone sandhi)
+
+- id: jihe
+  hanzi: 集合
+  pinyin: jíhé
+  german: sich treffen, sich versammeln
+  kind: word
+  level: 4
+  source: handedict
+
+- id: biechidao
+  hanzi: 别迟到
+  pinyin: bié chídào
+  german: Komm nicht zu spät!
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: rentaiduole
+  hanzi: 人太多了
+  pinyin: rén tài duō le
+  german: Hier ist es viel zu voll!
+  kind: phrase
+  level: travel
+  source: ai

@@ -50,3 +50,8 @@ units:
     stage: 1
     order: 7
     title: Im Hotel
+
+  - id: sightseeing
+    stage: 1
+    order: 8
+    title: Sehenswürdigkeiten

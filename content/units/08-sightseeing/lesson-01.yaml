@@ -1,0 +1,64 @@
+id: sightseeing-1
+unit: sightseeing
+order: 1
+title: Tickets für den Kaiserpalast
+
+# Vor dem Kaiserpalast in Peking
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 请问，故宫的售票处在哪儿？
+    pinyin: qǐngwèn, Gùgōng de shòupiàochù zài nǎr?
+    german: Entschuldigung, wo ist die Ticketkasse für den Kaiserpalast?
+    items: [gugong, shoupiaochu]
+  - speaker: Mitarbeiterin
+    hanzi: 门票要在手机上买。
+    pinyin: ménpiào yào zài shǒujī shàng mǎi.
+    german: Die Eintrittskarten kauft man auf dem Handy.
+    items: [menpiao]
+  - speaker: Du
+    learner: true
+    hanzi: 要预约吗？
+    pinyin: yào yùyuē ma?
+    german: Muss man reservieren?
+    items: [yaoyuyuema]
+  - speaker: Mitarbeiterin
+    hanzi: 要。你是学生吗？学生半价。
+    pinyin: yào. nǐ shì xuésheng ma? xuésheng bànjià.
+    german: Ja. Studierst du? Für Studierende kostet es die Hälfte.
+    items: [xuesheng]
+  - speaker: Du
+    learner: true
+    hanzi: 是。在哪儿排队？
+    pinyin: shì. zài nǎr páiduì?
+    german: Ja. Wo stellt man sich an?
+    items: [paidui]
+  - speaker: Mitarbeiterin
+    hanzi: 入口在那儿。
+    pinyin: rùkǒu zài nàr.
+    german: Der Eingang ist dort.
+    items: [rukou]
+  - speaker: Du
+    learner: true
+    hanzi: 谢谢！
+    pinyin: xièxie!
+    german: Danke!
+
+newItems: [gugong, shoupiaochu, menpiao, yaoyuyuema, xuesheng, paidui, rukou]
+
+sentences:
+  - id: palace-ticket-price
+    items: [gugong, menpiao, duoshaoqian]
+    german: Was kostet der Eintritt in den Kaiserpalast?
+  - id: entrance-where
+    items: [rukou, zai-at, nar-where]
+    german: Wo ist der Eingang?
+  - id: i-am-student
+    items: [wo, shi, xuesheng]
+    german: Ich studiere.
+  - id: please-queue
+    items: [qing, paidui]
+    german: Bitte anstellen.
+  - id: ticket-office-opposite
+    items: [shoupiaochu, zai-at, duimian]
+    german: Die Ticketkasse ist gegenüber.
