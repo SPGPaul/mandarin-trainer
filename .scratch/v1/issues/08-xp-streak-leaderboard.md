@@ -31,3 +31,4 @@ Spec: [Mandarin trip trainer v1](../spec.md)
   - **UI**: Home shows "🔥 n Tage Streak" once progress is loaded. The Leaderboard lists all Learners ("(du)" for oneself, 👑 for last week's winner, weekly XP, Streak, total XP), with a load error + retry. The logged-in Learner's own row uses local progress, so a Lesson just finished counts at once.
   - **Tests**: the rules (15) and the Leaderboard with 1, 2 and 3 Learners plus the Streak on Home, against the fake (4).
 
+- 2026-11-29: The migration was applied to the live Supabase project by hand (SQL editor), together with the other v1 migration still missing. Checked afterwards: the live API now finds `review_sessions` and `leaderboard()` and refuses them to anonymous callers.
