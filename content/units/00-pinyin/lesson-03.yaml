@@ -1,0 +1,20 @@
+id: pinyin-3
+unit: pinyin
+order: 3
+title: j, q, x und ü
+
+newItems: []
+
+drills:
+  # Hear the syllable, pick its tone.
+  tones: [ji1, qi2, xi3, ju4, qu4, xue2, nü3, lü4]
+  # Hear one syllable of a set, pick which: j/q/x against zh/ch/sh, and ü against u.
+  # After j, q, x and y the ü is written u (ju, qu, xu): only nü and lü show the dots.
+  sounds:
+    - [ji1, qi1, xi1]
+    - [ji1, zhi1]
+    - [qi1, chi1]
+    - [xi1, shi1]
+    - [nü3, nu3]
+    - [lü4, lu4]
+    - [xu1, xi1]

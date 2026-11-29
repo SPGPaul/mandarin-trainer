@@ -1,0 +1,12 @@
+id: pinyin-1
+unit: pinyin
+order: 1
+title: Die vier Töne
+
+# A tone Lesson: no Scene. Each syllable is heard alone, spoken in exactly its tone.
+# A syllable is toneless Pinyin + tone digit 1–4 (ma3).
+newItems: []
+
+drills:
+  # Hear the syllable, pick its tone.
+  tones: [ma1, ma2, ma3, ma4, yi1, yi2, yi3, yi4, wu1, wu2, wu3, wu4, ba1, ba3]

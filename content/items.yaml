@@ -10,6 +10,26 @@
 # source    handedict | cc-cedict | wikivoyage | tatoeba:#<id> | ai
 # phonemes  optional Kokoro phonemes, when the audio would otherwise read it wrong
 
+# Unit 0 Pinyin & tones
+# Lesson 4 Zwei dritte Töne
+- id: keyi
+  hanzi: 可以
+  pinyin: kěyǐ
+  german: dürfen, können
+  kind: word
+  level: 2
+  source: handedict
+  phonemes: kʰɤ↗i↓   # Kokoro reads kʰɤ↓i↓; force the natural ké yǐ (third-tone sandhi)
+
+- id: xishoujian
+  hanzi: 洗手间
+  pinyin: xǐshǒujiān
+  german: Toilette
+  kind: word
+  level: 1
+  source: handedict
+  phonemes: ɕi↗ʂou↓ʨjɛ→n   # Kokoro reads ɕi↓ʂou↓; force the natural xí shǒu (third-tone sandhi)
+
 # Unit 1 Hello & about me
 # Lesson 1 Hallo und danke
 - id: ninhao

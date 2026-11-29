@@ -38,7 +38,7 @@ Stage 1 has 300 Words and 150 Phrases (`course.yaml`); the validator fails the b
 | 8 Sightseeing | 25 | 12 | 5 |
 | 9 Help & health | 20 | 15 | 4–5 |
 
-Unit 0 (Pinyin & tones) uses what is left over. A Lesson introduces **6–8 new Items**, which is enough for 10–15 Exercises and fits 5–8 minutes.
+Unit 0 (Pinyin & tones, `units/00-pinyin/`, done) uses what is left over: its tone Lessons are built from `drills` on syllables heard alone (`tones: [ma3]` and `sounds: [[zhi1, zi1]]`) and need no Scene; only Lesson 4 introduces two Words (可以, 洗手间). A Lesson introduces **6–8 new Items**, which is enough for 10–15 Exercises and fits 5–8 minutes.
 
 ## Words, Phrases and the travel-extra rule
 

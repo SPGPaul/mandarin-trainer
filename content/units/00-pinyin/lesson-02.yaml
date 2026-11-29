@@ -1,0 +1,19 @@
+id: pinyin-2
+unit: pinyin
+order: 2
+title: zh, ch, sh und r
+
+newItems: []
+
+drills:
+  # Hear the syllable, pick its tone.
+  tones: [zhi1, chi2, shi4, ri4, zhang1, chang2, shang4]
+  # Hear one syllable of a set, pick which: the curled zh/ch/sh/r against flat z/c/s.
+  sounds:
+    - [zhi1, zi1]
+    - [chi1, ci1]
+    - [shi4, si4]
+    - [zhi1, chi1, shi1]
+    - [ri4, shi4]
+    - [zhu1, chu1, shu1]
+    - [zhang1, zang1]

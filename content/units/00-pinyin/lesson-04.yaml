@@ -1,0 +1,16 @@
+id: pinyin-4
+unit: pinyin
+order: 4
+title: Zwei dritte Töne
+
+# When two third tones meet, the first is spoken nearly as a second tone (kěyǐ sounds like
+# kéyǐ). The Pinyin keeps the third tone, the audio is natural, and the drills ask for the
+# base tone of each syllable heard alone. The app shows a one-time hint about it.
+newItems: [keyi, xishoujian]
+
+drills:
+  # Hear the syllable, pick its tone.
+  tones: [ni3, hao3, hen3, wo3, shui3, guo3]
+  sounds:
+    - [shou3, sou3]
+    - [xi3, shi3]
