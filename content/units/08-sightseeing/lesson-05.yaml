@@ -1,0 +1,64 @@
+id: sightseeing-5
+unit: sightseeing
+order: 5
+title: Eine Tagestour
+
+# Am Bus der Tagestour zur Chinesischen Mauer
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 你好，我们订了长城一日游。
+    pinyin: nǐ hǎo, wǒmen dìngle Chángchéng yí rì yóu.
+    german: Hallo, wir haben die Tagestour zur Chinesischen Mauer gebucht.
+    items: [yiriyou]
+  - speaker: Reiseleiterin
+    hanzi: 欢迎！请上车。
+    pinyin: huānyíng! qǐng shàngchē.
+    german: Willkommen! Bitte einsteigen.
+  - speaker: Du
+    learner: true
+    hanzi: 包括门票吗？
+    pinyin: bāokuò ménpiào ma?
+    german: Ist der Eintritt dabei?
+    items: [baokuomenpiaoma]
+  - speaker: Reiseleiterin
+    hanzi: 包括。我们十点到长城。
+    pinyin: bāokuò. wǒmen shí diǎn dào Chángchéng.
+    german: Ja. Um zehn sind wir an der Mauer.
+  - speaker: Du
+    learner: true
+    hanzi: 几点集合？
+    pinyin: jǐ diǎn jíhé?
+    german: Wann treffen wir uns wieder?
+    items: [jidianjihe, jihe]
+  - speaker: Reiseleiterin
+    hanzi: 下午三点在门口集合。别迟到！
+    pinyin: xiàwǔ sān diǎn zài ménkǒu jíhé. bié chídào!
+    german: Um drei Uhr nachmittags am Eingang. Kommt nicht zu spät!
+    items: [biechidao]
+  - speaker: Du
+    learner: true
+    hanzi: ……人太多了！
+    pinyin: …… rén tài duō le!
+    german: … Hier ist es viel zu voll!
+    items: [rentaiduole]
+  - speaker: Reiseleiterin
+    hanzi: 周末人很多。
+    pinyin: zhōumò rén hěn duō.
+    german: Am Wochenende ist immer viel los.
+
+newItems: [yiriyou, baokuomenpiaoma, jidianjihe, jihe, biechidao, rentaiduole]
+
+sentences:
+  - id: meet-tomorrow-when
+    items: [mingtian, jidianjihe]
+    german: Wann treffen wir uns morgen?
+  - id: meet-at-entrance
+    items: [zai-at, menkou, jihe]
+    german: Treffpunkt am Eingang.
+  - id: tomorrow-dont-be-late
+    items: [mingtian, biechidao]
+    german: Komm morgen nicht zu spät.
+  - id: weekend-too-full
+    items: [zhoumo, rentaiduole]
+    german: Am Wochenende ist es viel zu voll.

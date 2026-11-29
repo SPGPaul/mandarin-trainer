@@ -1,0 +1,63 @@
+id: sightseeing-4
+unit: sightseeing
+order: 4
+title: Was lohnt sich?
+
+# An der Rezeption im Hostel
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 你好，我们在北京旅游。有什么好玩的？
+    pinyin: nǐ hǎo, wǒmen zài Běijīng lǚyóu. yǒu shénme hǎowán de?
+    german: Hallo, wir sind als Touristen in Peking. Was kann man hier Schönes machen?
+    items: [lvyou, youshenmehaowande]
+  - speaker: Rezeptionistin
+    hanzi: 景点很多。长城很有名。
+    pinyin: jǐngdiǎn hěn duō. Chángchéng hěn yǒumíng.
+    german: Es gibt viele Sehenswürdigkeiten. Die Chinesische Mauer ist berühmt.
+    items: [jingdian, changcheng]
+  - speaker: Du
+    learner: true
+    hanzi: 长城远吗？
+    pinyin: Chángchéng yuǎn ma?
+    german: Ist die Mauer weit weg?
+  - speaker: Rezeptionistin
+    hanzi: 很远，坐车两个小时。可是很值得！
+    pinyin: hěn yuǎn, zuò chē liǎng gè xiǎoshí. kěshì hěn zhíde!
+    german: Ziemlich weit, zwei Stunden mit dem Auto. Aber es lohnt sich sehr!
+    items: [zhide]
+  - speaker: Du
+    learner: true
+    hanzi: 要爬吗？
+    pinyin: yào pá ma?
+    german: Muss man viel steigen?
+    items: [pa-climb]
+  - speaker: Rezeptionistin
+    hanzi: 要爬很多，很累！
+    pinyin: yào pá hěn duō, hěn lèi!
+    german: Ja, man steigt viel, das ist anstrengend!
+    items: [lei-tired]
+  - speaker: Du
+    learner: true
+    hanzi: 没关系，我们明天去！
+    pinyin: méi guānxi, wǒmen míngtiān qù!
+    german: Macht nichts, wir fahren morgen hin!
+
+newItems: [lvyou, youshenmehaowande, jingdian, changcheng, zhide, pa-climb, lei-tired]
+
+sentences:
+  - id: wall-famous
+    items: [changcheng, hen, youming]
+    german: Die Chinesische Mauer ist berühmt.
+  - id: beijing-sights
+    items: [beijing, you-have, shenme, jingdian]
+    german: Welche Sehenswürdigkeiten gibt es in Peking?
+  - id: climbing-wall-tiring
+    items: [pa-climb, changcheng, hen, lei-tired]
+    german: Die Mauer hochzusteigen ist anstrengend.
+  - id: like-travelling
+    items: [wo, xihuan, lvyou]
+    german: Ich reise gern.
+  - id: very-worth-it
+    items: [hen, zhide]
+    german: Es lohnt sich sehr.

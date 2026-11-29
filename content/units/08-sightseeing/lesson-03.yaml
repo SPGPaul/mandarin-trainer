@@ -1,0 +1,63 @@
+id: sightseeing-3
+unit: sightseeing
+order: 3
+title: Ein Foto, bitte!
+
+# Mit Wang Li im Beihai-Park
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 这个公园很好看！
+    pinyin: zhège gōngyuán hěn hǎokàn!
+    german: Dieser Park ist wirklich schön!
+    items: [gongyuan, haokan]
+  - speaker: Wang Li
+    hanzi: 对。风景很漂亮。
+    pinyin: duì. fēngjǐng hěn piàoliang.
+    german: Stimmt. Die Aussicht ist sehr schön.
+    items: [fengjing]
+  - speaker: Du
+    learner: true
+    hanzi: 可以拍照吗？
+    pinyin: kěyǐ pāizhào ma?
+    german: Darf man hier fotografieren?
+    items: [keyipaizhaoma, paizhao]
+  - speaker: Wang Li
+    hanzi: 这里可以，那儿禁止拍照。
+    pinyin: zhèlǐ kěyǐ, nàr jìnzhǐ pāizhào.
+    german: Hier schon, dort ist Fotografieren verboten.
+    items: [jinzhipaizhao]
+  - speaker: Du
+    learner: true
+    hanzi: 你可以帮我拍照吗？
+    pinyin: nǐ kěyǐ bāng wǒ pāizhào ma?
+    german: Kannst du ein Foto von mir machen?
+  - speaker: Wang Li
+    hanzi: 好。……给你看看照片。
+    pinyin: hǎo. …… gěi nǐ kànkan zhàopiàn.
+    german: Gut. … Schau mal, das Foto.
+    items: [zhaopian]
+  - speaker: Du
+    learner: true
+    hanzi: 很好看！谢谢！
+    pinyin: hěn hǎokàn! xièxie!
+    german: Sieht super aus! Danke!
+
+newItems: [gongyuan, haokan, fengjing, keyipaizhaoma, paizhao, jinzhipaizhao, zhaopian]
+
+sentences:
+  - id: photo-here
+    items: [zheli, keyipaizhaoma]
+    german: Darf man hier fotografieren?
+  - id: no-photos-here
+    items: [zheli, jinzhipaizhao]
+    german: Hier ist Fotografieren verboten.
+  - id: photo-nice
+    items: [zhaopian, hen, haokan]
+    german: Das Foto ist schön.
+  - id: photo-of-us
+    items: [qing, bang-help, women, paizhao]
+    german: Bitte mach ein Foto von uns.
+  - id: view-pretty
+    items: [fengjing, hen, piaoliang]
+    german: Die Aussicht ist sehr schön.

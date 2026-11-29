@@ -1,0 +1,60 @@
+id: sightseeing-2
+unit: sightseeing
+order: 2
+title: Wann hat das Museum offen?
+
+# Am Infoschalter im Museum
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 你好，博物馆几点关门？
+    pinyin: nǐ hǎo, bówùguǎn jǐ diǎn guānmén?
+    german: Hallo, wann schließt das Museum?
+    items: [bowuguan]
+  - speaker: Mitarbeiter
+    hanzi: 下午五点。星期一不开放。
+    pinyin: xiàwǔ wǔ diǎn. xīngqīyī bù kāifàng.
+    german: Um fünf Uhr nachmittags. Montags ist geschlossen.
+    items: [kaifang]
+  - speaker: Du
+    learner: true
+    hanzi: 参观要多长时间？
+    pinyin: cānguān yào duō cháng shíjiān?
+    german: Wie lange dauert die Besichtigung?
+    items: [canguan]
+  - speaker: Mitarbeiter
+    hanzi: 两个小时。
+    pinyin: liǎng gè xiǎoshí.
+    german: Zwei Stunden.
+  - speaker: Du
+    learner: true
+    hanzi: 有英文介绍吗？
+    pinyin: yǒu Yīngwén jièshào ma?
+    german: Gibt es Erklärungen auf Englisch?
+    items: [youyingwenjieshaoma, yingwen, jieshao]
+  - speaker: Mitarbeiter
+    hanzi: 有。十点有英文导游。
+    pinyin: yǒu. shí diǎn yǒu Yīngwén dǎoyóu.
+    german: Ja. Um zehn gibt es eine Führung auf Englisch.
+    items: [daoyou]
+  - speaker: Du
+    learner: true
+    hanzi: 好，谢谢！
+    pinyin: hǎo, xièxie!
+    german: Gut, danke!
+
+newItems: [bowuguan, kaifang, canguan, youyingwenjieshaoma, yingwen, jieshao, daoyou]
+
+sentences:
+  - id: museum-opens
+    items: [bowuguan, jidiankaimen]
+    german: Wann öffnet das Museum?
+  - id: open-today
+    items: [jintian, kaifang, ma]
+    german: Ist heute geöffnet?
+  - id: like-visiting-museums
+    items: [wo, xihuan, canguan, bowuguan]
+    german: Ich besichtige gern Museen.
+  - id: english-guide
+    items: [you-have, yingwen, daoyou, ma]
+    german: Gibt es eine Führung auf Englisch?
