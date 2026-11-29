@@ -1,0 +1,64 @@
+id: shopping-4
+unit: shopping
+order: 4
+title: Zu klein, zu groß
+
+# Im Schuhgeschäft
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 你好！我可以试这双鞋吗？
+    pinyin: nǐ hǎo! wǒ kěyǐ shì zhè shuāng xié ma?
+    german: Hallo! Kann ich diese Schuhe anprobieren?
+    items: [shuang, xie]
+  - speaker: Verkäuferin
+    hanzi: 可以。你穿几号？
+    pinyin: kěyǐ. nǐ chuān jǐ hào?
+    german: Klar. Welche Größe trägst du?
+    items: [chuan]
+  - speaker: Du
+    learner: true
+    hanzi: 四十二号。
+    pinyin: sìshí'èr hào.
+    german: Zweiundvierzig.
+  - speaker: Verkäuferin
+    hanzi: 好……怎么样？合适吗？
+    pinyin: hǎo… zěnmeyàng? héshì ma?
+    german: So … wie ist es? Passen sie?
+    items: [heshi]
+  - speaker: Du
+    learner: true
+    hanzi: 太小了。有大一点的吗？
+    pinyin: tài xiǎo le. yǒu dà yìdiǎn de ma?
+    german: Zu klein. Gibt es sie etwas größer?
+    items: [taixiaole, dayidiande]
+  - speaker: Verkäuferin
+    hanzi: 这双四十四号。
+    pinyin: zhè shuāng sìshísì hào.
+    german: Die hier sind Größe 44.
+  - speaker: Du
+    learner: true
+    hanzi: 太大了！有没有四十三号？
+    pinyin: tài dà le! yǒu méiyǒu sìshísān hào?
+    german: Zu groß! Gibt es 43?
+    items: [taidale]
+  - speaker: Verkäuferin
+    hanzi: 有，给你。
+    pinyin: yǒu, gěi nǐ.
+    german: Ja, bitte schön.
+
+newItems: [shuang, xie, chuan, heshi, taixiaole, dayidiande, taidale]
+
+sentences:
+  - id: shoes-too-small
+    items: [xie, taixiaole]
+    german: Die Schuhe sind zu klein.
+  - id: clothes-too-big
+    items: [yifu, taidale]
+    german: Die Kleidung ist zu groß.
+  - id: want-bigger
+    items: [woyao, dayidiande]
+    german: Ich möchte etwas Größeres.
+  - id: this-fits
+    items: [zhege, hen, heshi]
+    german: Das passt sehr gut.

@@ -35,3 +35,8 @@ units:
     stage: 1
     order: 4
     title: Essen & Trinken
+
+  - id: shopping
+    stage: 1
+    order: 5
+    title: Einkaufen & Bezahlen

@@ -1,0 +1,66 @@
+id: shopping-1
+unit: shopping
+order: 1
+title: Gibt es hier Zahnpasta?
+
+# Im kleinen Laden neben dem Hostel
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 请问，这里卖牙膏吗？
+    pinyin: qǐngwèn, zhèlǐ mài yágāo ma?
+    german: Entschuldigung, gibt es hier Zahnpasta?
+    items: [mai-sell, yagao]
+  - speaker: Verkäuferin
+    hanzi: 卖，在这里。还要别的吗？
+    pinyin: mài, zài zhèlǐ. hái yào biéde ma?
+    german: Ja, hier. Sonst noch etwas?
+    items: [haiyaobiedema]
+  - speaker: Du
+    learner: true
+    hanzi: 我还要牙刷。
+    pinyin: wǒ hái yào yáshuā.
+    german: Ich brauche noch eine Zahnbürste.
+    items: [yashua]
+  - speaker: Verkäuferin
+    hanzi: 牙刷没有。超市有。
+    pinyin: yáshuā méiyǒu. chāoshì yǒu.
+    german: Zahnbürsten haben wir nicht. Im Supermarkt gibt es welche.
+    items: [chaoshi]
+  - speaker: Du
+    learner: true
+    hanzi: 好，就这些。
+    pinyin: hǎo, jiù zhèxiē.
+    german: Gut, das ist alles.
+    items: [jiuzhexie]
+  - speaker: Verkäuferin
+    hanzi: 十二块。要袋子吗？
+    pinyin: shí'èr kuài. yào dàizi ma?
+    german: Zwölf Kuai. Brauchst du eine Tüte?
+    items: [daizi]
+  - speaker: Du
+    learner: true
+    hanzi: 不用了，谢谢。
+    pinyin: bú yòng le, xièxie.
+    german: Nicht nötig, danke.
+    items: [buyongle]
+  - speaker: Verkäuferin
+    hanzi: 谢谢，慢走！
+    pinyin: xièxie, mànzǒu!
+    german: Danke, mach's gut!
+
+newItems: [mai-sell, yagao, haiyaobiedema, yashua, chaoshi, jiuzhexie, daizi, buyongle]
+
+sentences:
+  - id: supermarket-toothbrush
+    items: [chaoshi, mai-sell, yashua, ma]
+    german: Gibt es im Supermarkt Zahnbürsten?
+  - id: tea-here
+    items: [zheli, mai-sell, cha, ma]
+    german: Gibt es hier Tee?
+  - id: no-toothpaste
+    items: [wo, meiyou, yagao]
+    german: Ich habe keine Zahnpasta.
+  - id: want-bag
+    items: [woyao, daizi]
+    german: Ich möchte eine Tüte.

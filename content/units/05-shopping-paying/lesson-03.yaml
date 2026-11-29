@@ -1,0 +1,62 @@
+id: shopping-3
+unit: shopping
+order: 3
+title: Welche Farbe?
+
+# Am T-Shirt-Stand auf dem Nachtmarkt
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 这件有没有别的颜色？
+    pinyin: zhè jiàn yǒu méiyǒu biéde yánsè?
+    german: Gibt es das auch in einer anderen Farbe?
+    items: [youmeiyou, yanse]
+  - speaker: Verkäufer
+    hanzi: 有红色、黑色、白色。你要哪个？
+    pinyin: yǒu hóngsè, hēisè, báisè. nǐ yào nǎge?
+    german: Es gibt Rot, Schwarz und Weiß. Welche möchtest du?
+    items: [hongse, heise, baise, nage-which]
+  - speaker: Du
+    learner: true
+    hanzi: 有没有蓝色？
+    pinyin: yǒu méiyǒu lánsè?
+    german: Gibt es Blau?
+    items: [lanse]
+  - speaker: Verkäufer
+    hanzi: 蓝色没有了。绿色呢？
+    pinyin: lánsè méiyǒu le. lǜsè ne?
+    german: Blau ist ausverkauft. Und Grün?
+    items: [lvse]
+  - speaker: Du
+    learner: true
+    hanzi: 我不喜欢绿色。黑色吧。
+    pinyin: wǒ bù xǐhuan lǜsè. hēisè ba.
+    german: Grün mag ich nicht. Dann Schwarz.
+  - speaker: Verkäufer
+    hanzi: 好，黑色的，给你！
+    pinyin: hǎo, hēisè de, gěi nǐ!
+    german: Gut, das schwarze, bitte schön!
+  - speaker: Du
+    learner: true
+    hanzi: 谢谢！
+    pinyin: xièxie!
+    german: Danke!
+
+newItems: [youmeiyou, yanse, hongse, heise, baise, nage-which, lanse, lvse]
+
+sentences:
+  - id: like-red
+    items: [wo, xihuan, hongse]
+    german: Ich mag Rot.
+  - id: what-colour
+    items: [ni, xihuan, shenme, yanse]
+    german: Welche Farbe magst du?
+  - id: any-white
+    items: [youmeiyou, baise]
+    german: Gibt es Weiß?
+  - id: which-is-good
+    items: [nage-which, hao]
+    german: Welches ist gut?
+  - id: green-pretty
+    items: [lvse, hen, piaoliang]
+    german: Grün ist sehr schön.

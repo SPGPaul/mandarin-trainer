@@ -1,0 +1,63 @@
+id: shopping-2
+unit: shopping
+order: 2
+title: Ich schaue nur
+
+# Im Kleiderladen auf dem Markt
+scene:
+  - speaker: Verkäuferin
+    hanzi: 欢迎光临！你要买什么？
+    pinyin: huānyíng guānglín! nǐ yào mǎi shénme?
+    german: Willkommen! Was möchtest du kaufen?
+  - speaker: Du
+    learner: true
+    hanzi: 我随便看看。
+    pinyin: wǒ suíbiàn kànkan.
+    german: Ich schaue nur.
+    items: [suibiankankan]
+  - speaker: Verkäuferin
+    hanzi: 这件衣服很漂亮！
+    pinyin: zhè jiàn yīfu hěn piàoliang!
+    german: Das hier ist sehr schön!
+    items: [jian-piece, yifu, piaoliang]
+  - speaker: Du
+    learner: true
+    hanzi: 给我看看！我可以试吗？
+    pinyin: gěi wǒ kànkan! wǒ kěyǐ shì ma?
+    german: Zeig mal! Kann ich es anprobieren?
+    items: [geiwokankan, shi-try]
+  - speaker: Verkäuferin
+    hanzi: 可以！……怎么样？
+    pinyin: kěyǐ! … zěnmeyàng?
+    german: Klar! … Und, wie ist es?
+    items: [zenmeyang]
+  - speaker: Du
+    learner: true
+    hanzi: 很好！多少钱？
+    pinyin: hěn hǎo! duōshao qián?
+    german: Sehr gut! Was kostet es?
+  - speaker: Verkäuferin
+    hanzi: 三百块。
+    pinyin: sānbǎi kuài.
+    german: Dreihundert Kuai.
+  - speaker: Du
+    learner: true
+    hanzi: 太贵了！不要了。
+    pinyin: tài guì le! bú yào le.
+    german: Zu teuer! Dann lieber nicht.
+
+newItems: [suibiankankan, jian-piece, yifu, piaoliang, geiwokankan, shi-try, zenmeyang]
+
+sentences:
+  - id: clothes-pretty
+    items: [yifu, hen, piaoliang]
+    german: Die Kleidung ist sehr schön.
+  - id: can-i-try
+    items: [wo, keyi, shi-try, ma]
+    german: Kann ich es anprobieren?
+  - id: how-is-this
+    items: [zhege, zenmeyang]
+    german: Wie findest du das hier?
+  - id: show-me-that
+    items: [geiwokankan, nage]
+    german: Zeig mir mal das da.
