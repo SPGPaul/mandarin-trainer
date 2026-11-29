@@ -89,6 +89,7 @@
   kind: phrase
   level: 1
   source: handedict
+  phonemes: mei↗ kwa→nɕi   # Kokoro gives 系 a fourth tone; it is neutral
 
 - id: zaijian
   hanzi: 再见
@@ -357,6 +358,7 @@
   phonemes: ʦai↘ʂwo→ i↗pjɛ↘n   # Kokoro reads 一遍 as yī biàn; force the spoken yí biàn
 
 # Unit 4 Food & drink
+# Lesson 1 Im Restaurant bestellen
 - id: shui
   hanzi: 水
   pinyin: shuǐ
@@ -402,6 +404,594 @@
   hanzi: 买单
   pinyin: mǎidān
   german: Die Rechnung, bitte!
+  kind: phrase
+  level: travel
+  source: handedict
+
+# Lesson 2 Einen Tisch, bitte
+- id: huanyingguanglin
+  hanzi: 欢迎光临
+  pinyin: huānyíng guānglín
+  german: Willkommen! (Gruß beim Eintreten)
+  kind: phrase
+  level: travel
+  source: handedict
+
+- id: jiwei
+  hanzi: 几位
+  pinyin: jǐ wèi
+  german: Wie viele Personen?
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: qingzuo
+  hanzi: 请坐
+  pinyin: qǐng zuò
+  german: Bitte, nimm Platz!
+  kind: phrase
+  level: 1
+  source: handedict
+
+- id: caidan
+  hanzi: 菜单
+  pinyin: càidān
+  german: Speisekarte
+  kind: word
+  level: 2
+  source: handedict
+
+- id: he-drink
+  hanzi: 喝
+  pinyin: hē
+  german: trinken
+  kind: word
+  level: 1
+  source: handedict
+
+- id: fuwuyuan
+  hanzi: 服务员
+  pinyin: fúwùyuán
+  german: Kellner, Kellnerin
+  kind: word
+  level: travel
+  source: handedict
+
+- id: chi
+  hanzi: 吃
+  pinyin: chī
+  german: essen
+  kind: word
+  level: 1
+  source: handedict
+
+- id: kan
+  hanzi: 看
+  pinyin: kàn
+  german: schauen, ansehen
+  kind: word
+  level: 1
+  source: handedict
+
+# Lesson 3 Am Nudelstand
+- id: laoban
+  hanzi: 老板
+  pinyin: lǎobǎn
+  german: Chef, Chefin (Inhaber)
+  kind: word
+  level: 3
+  source: handedict
+  phonemes: lau↗pa↓n   # Kokoro reads lau↓pa↓n; force the natural láo bǎn (third-tone sandhi)
+
+- id: miantiao
+  hanzi: 面条
+  pinyin: miàntiáo
+  german: Nudeln
+  kind: word
+  level: travel
+  source: handedict
+
+- id: da-big
+  hanzi: 大
+  pinyin: dà
+  german: groß
+  kind: word
+  level: 1
+  source: handedict
+
+- id: wan-bowl
+  hanzi: 碗
+  pinyin: wǎn
+  german: Schale (auch Zählwort)
+  kind: word
+  level: 2
+  source: handedict
+
+- id: xiao-small
+  hanzi: 小
+  pinyin: xiǎo
+  german: klein
+  kind: word
+  level: 1
+  source: handedict
+
+- id: jiaozi
+  hanzi: 饺子
+  pinyin: jiǎozi
+  german: Jiaozi (gefüllte Teigtaschen)
+  kind: word
+  level: 2
+  source: handedict
+
+- id: zaizhelichi
+  hanzi: 在这里吃
+  pinyin: zài zhèlǐ chī
+  german: hier essen
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: dabao
+  hanzi: 打包
+  pinyin: dǎbāo
+  german: einpacken (zum Mitnehmen)
+  kind: word
+  level: 5
+  source: handedict
+
+# Lesson 4 Kein Fleisch, bitte
+- id: rou
+  hanzi: 肉
+  pinyin: ròu
+  german: Fleisch
+  kind: word
+  level: 1
+  source: handedict
+
+- id: zhurou
+  hanzi: 猪肉
+  pinyin: zhūròu
+  german: Schweinefleisch
+  kind: word
+  level: travel
+  source: handedict
+
+- id: wobuchirou
+  hanzi: 我不吃肉
+  pinyin: wǒ bù chī ròu
+  german: Ich esse kein Fleisch.
+  kind: phrase
+  level: travel
+  source: wikivoyage
+
+- id: wochisu
+  hanzi: 我吃素
+  pinyin: wǒ chī sù
+  german: Ich esse vegetarisch.
+  kind: phrase
+  level: travel
+  source: wikivoyage
+
+- id: yu-fish
+  hanzi: 鱼
+  pinyin: yú
+  german: Fisch
+  kind: word
+  level: 2
+  source: handedict
+
+- id: shucai
+  hanzi: 蔬菜
+  pinyin: shūcài
+  german: Gemüse
+  kind: word
+  level: 5
+  source: handedict
+
+- id: niurou
+  hanzi: 牛肉
+  pinyin: niúròu
+  german: Rindfleisch
+  kind: word
+  level: travel
+  source: handedict
+
+- id: jirou
+  hanzi: 鸡肉
+  pinyin: jīròu
+  german: Hühnerfleisch
+  kind: word
+  level: travel
+  source: handedict
+
+# Lesson 5 Nicht so scharf
+- id: la-spicy
+  hanzi: 辣
+  pinyin: là
+  german: scharf
+  kind: word
+  level: 4
+  source: handedict
+
+- id: weila
+  hanzi: 微辣
+  pinyin: wēi là
+  german: leicht scharf
+  kind: phrase
+  level: travel
+  source: cc-cedict
+
+- id: shao-few
+  hanzi: 少
+  pinyin: shǎo
+  german: wenig
+  kind: word
+  level: 1
+  source: handedict
+
+- id: fang-put
+  hanzi: 放
+  pinyin: fàng
+  german: hineintun
+  kind: word
+  level: 1
+  source: handedict
+
+- id: xiangcai
+  hanzi: 香菜
+  pinyin: xiāngcài
+  german: Koriander
+  kind: word
+  level: travel
+  source: handedict
+
+- id: weijing
+  hanzi: 味精
+  pinyin: wèijīng
+  german: Glutamat (Geschmacksverstärker)
+  kind: word
+  level: 7-9
+  source: handedict
+
+- id: woduihuashengguomin
+  hanzi: 我对花生过敏
+  pinyin: wǒ duì huāshēng guòmǐn
+  german: Ich bin allergisch gegen Erdnüsse.
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: tang-sugar
+  hanzi: 糖
+  pinyin: táng
+  german: Zucker
+  kind: word
+  level: 3
+  source: handedict
+
+# Lesson 6 Etwas zu trinken
+- id: bei-cup
+  hanzi: 杯
+  pinyin: bēi
+  german: Glas, Tasse (auch Zählwort)
+  kind: word
+  level: 1
+  source: handedict
+
+- id: kafei
+  hanzi: 咖啡
+  pinyin: kāfēi
+  german: Kaffee
+  kind: word
+  level: 3
+  source: handedict
+
+- id: rede
+  hanzi: 热的
+  pinyin: rè de
+  german: heiß (ein heißes Getränk)
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: bingde
+  hanzi: 冰的
+  pinyin: bīng de
+  german: kalt (mit Eis)
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: ping-bottle
+  hanzi: 瓶
+  pinyin: píng
+  german: Flasche (auch Zählwort)
+  kind: word
+  level: 2
+  source: handedict
+
+- id: pijiu
+  hanzi: 啤酒
+  pinyin: píjiǔ
+  german: Bier
+  kind: word
+  level: 3
+  source: handedict
+
+- id: guozhi
+  hanzi: 果汁
+  pinyin: guǒzhī
+  german: Saft
+  kind: word
+  level: 3
+  source: handedict
+
+- id: kuangquanshui
+  hanzi: 矿泉水
+  pinyin: kuàngquánshuǐ
+  german: Mineralwasser
+  kind: word
+  level: 4
+  source: handedict
+
+# Lesson 7 Frühstück am Straßenstand
+- id: e-hungry
+  hanzi: 饿
+  pinyin: è
+  german: hungrig
+  kind: word
+  level: 1
+  source: handedict
+
+- id: zaofan
+  hanzi: 早饭
+  pinyin: zǎofàn
+  german: Frühstück
+  kind: word
+  level: 1
+  source: handedict
+
+- id: baozi
+  hanzi: 包子
+  pinyin: bāozi
+  german: Baozi (gefüllte Dampfbrötchen)
+  kind: word
+  level: 1
+  source: handedict
+
+- id: doujiang
+  hanzi: 豆浆
+  pinyin: dòujiāng
+  german: Sojamilch
+  kind: word
+  level: 7-9
+  source: handedict
+
+- id: zhou
+  hanzi: 粥
+  pinyin: zhōu
+  german: Reisbrei
+  kind: word
+  level: 6
+  source: handedict
+
+- id: jidan
+  hanzi: 鸡蛋
+  pinyin: jīdàn
+  german: Ei
+  kind: word
+  level: 1
+  source: handedict
+
+- id: zailaiyige
+  hanzi: 再来一个
+  pinyin: zài lái yí gè
+  german: Noch eins, bitte!
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: chibaole
+  hanzi: 吃饱了
+  pinyin: chī bǎo le
+  german: Ich bin satt.
+  kind: phrase
+  level: travel
+  source: ai
+
+# Lesson 8 Guten Appetit!
+- id: cai-dish
+  hanzi: 菜
+  pinyin: cài
+  german: Gericht; Gemüse
+  kind: word
+  level: 1
+  source: handedict
+
+- id: manmanchi
+  hanzi: 慢慢吃
+  pinyin: mànmàn chī
+  german: Guten Appetit!
+  kind: phrase
+  level: travel
+  source: wikivoyage
+
+- id: shaozi
+  hanzi: 勺子
+  pinyin: sháozi
+  german: Löffel
+  kind: word
+  level: travel
+  source: handedict
+
+- id: kuaizi
+  hanzi: 筷子
+  pinyin: kuàizi
+  german: Essstäbchen
+  kind: word
+  level: 2
+  source: handedict
+
+- id: mifan
+  hanzi: 米饭
+  pinyin: mǐfàn
+  german: Reis (gekocht)
+  kind: word
+  level: 1
+  source: handedict
+
+- id: haochi
+  hanzi: 好吃
+  pinyin: hǎochī
+  german: lecker (beim Essen)
+  kind: word
+  level: 1
+  source: handedict
+
+- id: haohe
+  hanzi: 好喝
+  pinyin: hǎohē
+  german: lecker (beim Trinken)
+  kind: word
+  level: travel
+  source: handedict
+
+- id: ganbei
+  hanzi: 干杯
+  pinyin: gānbēi
+  german: Prost!
+  kind: phrase
+  level: 2
+  source: wikivoyage
+
+# Lesson 9 Was empfehlt ihr?
+- id: wanfan
+  hanzi: 晚饭
+  pinyin: wǎnfàn
+  german: Abendessen
+  kind: word
+  level: 1
+  source: handedict
+
+- id: diancai
+  hanzi: 点菜
+  pinyin: diǎncài
+  german: Essen bestellen
+  kind: word
+  level: travel
+  source: handedict
+
+- id: tesecai
+  hanzi: 特色菜
+  pinyin: tèsè cài
+  german: Spezialität (des Hauses)
+  kind: phrase
+  level: travel
+  source: wikivoyage
+
+- id: tuijian
+  hanzi: 推荐
+  pinyin: tuījiàn
+  german: empfehlen
+  kind: word
+  level: 7-9
+  source: handedict
+
+- id: kaoya
+  hanzi: 烤鸭
+  pinyin: kǎoyā
+  german: Peking-Ente
+  kind: word
+  level: 5
+  source: handedict
+
+- id: youming
+  hanzi: 有名
+  pinyin: yǒumíng
+  german: berühmt
+  kind: word
+  level: 1
+  source: handedict
+
+- id: tang-soup
+  hanzi: 汤
+  pinyin: tāng
+  german: Suppe
+  kind: word
+  level: 3
+  source: handedict
+
+- id: goule
+  hanzi: 够了
+  pinyin: gòu le
+  german: Das reicht.
+  kind: phrase
+  level: travel
+  source: ai
+
+# Lesson 10 Zahlen, bitte
+- id: jiezhang
+  hanzi: 结账
+  pinyin: jiézhàng
+  german: bezahlen (die Rechnung)
+  kind: word
+  level: travel
+  source: handedict
+
+- id: saoma
+  hanzi: 扫码
+  pinyin: sǎomǎ
+  german: QR-Code scannen
+  kind: phrase
+  level: travel
+  source: cc-cedict
+  phonemes: sau↗ma↓   # Kokoro reads sau↓ma↓; force the natural sáo mǎ (third-tone sandhi)
+
+- id: xianjin
+  hanzi: 现金
+  pinyin: xiànjīn
+  german: Bargeld
+  kind: word
+  level: 3
+  source: handedict
+
+- id: qingke
+  hanzi: 请客
+  pinyin: qǐngkè
+  german: einladen (und bezahlen)
+  kind: word
+  level: 2
+  source: handedict
+
+- id: buhaoyisi
+  hanzi: 不好意思
+  pinyin: bù hǎoyìsi
+  german: Entschuldigung, das ist mir unangenehm
+  kind: phrase
+  level: 2
+  source: handedict
+  phonemes: pu↘ xau↓i↘sɨ   # Kokoro gives 思 a first tone; it is neutral
+
+- id: fenkaifu
+  hanzi: 分开付
+  pinyin: fēnkāi fù
+  german: getrennt zahlen
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: weixin
+  hanzi: 微信
+  pinyin: Wēixìn
+  german: WeChat
+  kind: word
+  level: 4
+  source: handedict
+
+- id: manzou
+  hanzi: 慢走
+  pinyin: mànzǒu
+  german: Komm gut heim! (beim Abschied)
   kind: phrase
   level: travel
   source: handedict

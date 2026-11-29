@@ -1,0 +1,67 @@
+id: food-drink-7
+unit: food-drink
+order: 7
+title: Frühstück am Straßenstand
+
+# Morgens vor dem Hotel, mit Wang Li
+scene:
+  - speaker: Wang Li
+    hanzi: 你饿吗？吃早饭吗？
+    pinyin: nǐ è ma? chī zǎofàn ma?
+    german: Hast du Hunger? Wollen wir frühstücken?
+    items: [e-hungry, zaofan]
+  - speaker: Du
+    learner: true
+    hanzi: 很饿！吃什么？
+    pinyin: hěn è! chī shénme?
+    german: Großen Hunger! Was essen wir?
+  - speaker: Wang Li
+    hanzi: 吃包子，喝豆浆。
+    pinyin: chī bāozi, hē dòujiāng.
+    german: Baozi und dazu Sojamilch.
+    items: [baozi, doujiang]
+  - speaker: Verkäuferin
+    hanzi: 要几个包子？
+    pinyin: yào jǐ gè bāozi?
+    german: Wie viele Baozi möchtest du?
+  - speaker: Du
+    learner: true
+    hanzi: 两个包子，一个鸡蛋，还要粥。
+    pinyin: liǎng gè bāozi, yí gè jīdàn, hái yào zhōu.
+    german: Zwei Baozi, ein Ei und dazu Reisbrei.
+    items: [jidan, zhou]
+  - speaker: Du
+    learner: true
+    hanzi: 包子再来一个！
+    pinyin: bāozi zài lái yí gè!
+    german: Noch ein Baozi, bitte!
+    items: [zailaiyige]
+  - speaker: Verkäuferin
+    hanzi: 好！还要吗？
+    pinyin: hǎo! hái yào ma?
+    german: Gerne! Möchtest du noch mehr?
+  - speaker: Du
+    learner: true
+    hanzi: 不要了，我吃饱了。
+    pinyin: bú yào le, wǒ chī bǎo le.
+    german: Nein danke, ich bin satt.
+    items: [chibaole]
+
+newItems: [e-hungry, zaofan, baozi, doujiang, jidan, zhou, zailaiyige, chibaole]
+
+sentences:
+  - id: very-hungry
+    items: [wo, hen, e-hungry]
+    german: Ich habe großen Hunger.
+  - id: we-have-breakfast
+    items: [women, chi, zaofan]
+    german: Wir frühstücken.
+  - id: two-baozi
+    items: [woyao, liang-two, ge, baozi]
+    german: Ich möchte zwei Baozi.
+  - id: another-egg
+    items: [jidan, zailaiyige]
+    german: Noch ein Ei, bitte!
+  - id: i-am-full
+    items: [wo, chibaole]
+    german: Ich bin satt.

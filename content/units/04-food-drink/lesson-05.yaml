@@ -1,0 +1,69 @@
+id: food-drink-5
+unit: food-drink
+order: 5
+title: Nicht so scharf
+
+# In einem Sichuan-Restaurant
+scene:
+  - speaker: Kellner
+    hanzi: 这个很辣。
+    pinyin: zhège hěn là.
+    german: Das hier ist sehr scharf.
+    items: [la-spicy]
+  - speaker: Du
+    learner: true
+    hanzi: 很辣？微辣可以吗？
+    pinyin: hěn là? wēi là kěyǐ ma?
+    german: Sehr scharf? Geht es auch leicht scharf?
+    items: [weila]
+  - speaker: Kellner
+    hanzi: 可以，少放辣。
+    pinyin: kěyǐ, shǎo fàng là.
+    german: Klar, dann machen wir weniger Chili rein.
+    items: [shao-few, fang-put]
+  - speaker: Du
+    learner: true
+    hanzi: 请不要放香菜。
+    pinyin: qǐng bú yào fàng xiāngcài.
+    german: Bitte keinen Koriander.
+    items: [xiangcai]
+  - speaker: Kellner
+    hanzi: 好。味精呢？
+    pinyin: hǎo. wèijīng ne?
+    german: Gut. Und Glutamat?
+    items: [weijing]
+  - speaker: Du
+    learner: true
+    hanzi: 也不要。我对花生过敏。
+    pinyin: yě bú yào. wǒ duì huāshēng guòmǐn.
+    german: Auch nicht. Ich bin allergisch gegen Erdnüsse.
+    items: [woduihuashengguomin]
+  - speaker: Kellner
+    hanzi: 好，没有花生。茶要放糖吗？
+    pinyin: hǎo, méiyǒu huāshēng. chá yào fàng táng ma?
+    german: Gut, keine Erdnüsse. Soll Zucker in den Tee?
+    items: [tang-sugar]
+  - speaker: Du
+    learner: true
+    hanzi: 不要，谢谢。
+    pinyin: bú yào, xièxie.
+    german: Nein, danke.
+
+newItems: [la-spicy, weila, shao-few, fang-put, xiangcai, weijing, woduihuashengguomin, tang-sugar]
+
+sentences:
+  - id: no-coriander
+    items: [buyao, xiangcai]
+    german: Keinen Koriander.
+  - id: less-chili
+    items: [shao-few, fang-put, la-spicy]
+    german: Weniger Chili reintun.
+  - id: no-msg
+    items: [buyao, fang-put, weijing]
+    german: Kein Glutamat reintun.
+  - id: mild-ok
+    items: [weila, keyi, ma]
+    german: Geht es leicht scharf?
+  - id: tea-no-sugar
+    items: [cha, buyao, tang-sugar]
+    german: Den Tee ohne Zucker.

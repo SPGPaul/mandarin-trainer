@@ -1,0 +1,67 @@
+id: food-drink-3
+unit: food-drink
+order: 3
+title: Am Nudelstand
+
+# An einem Nudelstand auf der Straße
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 老板，有面条吗？
+    pinyin: lǎobǎn, yǒu miàntiáo ma?
+    german: Chef, habt ihr Nudeln?
+    items: [laoban, miantiao]
+  - speaker: Chef
+    hanzi: 有。大碗还是小碗？
+    pinyin: yǒu. dà wǎn háishi xiǎo wǎn?
+    german: Ja. Eine große oder eine kleine Schale?
+    items: [da-big, wan-bowl, xiao-small]
+  - speaker: Du
+    learner: true
+    hanzi: 小碗，不辣。
+    pinyin: xiǎo wǎn, bú là.
+    german: Eine kleine, nicht scharf.
+  - speaker: Chef
+    hanzi: 好。饺子要吗？
+    pinyin: hǎo. jiǎozi yào ma?
+    german: Gut. Möchtest du auch Jiaozi?
+    items: [jiaozi]
+  - speaker: Du
+    learner: true
+    hanzi: 要，十个饺子。
+    pinyin: yào, shí gè jiǎozi.
+    german: Ja, zehn Jiaozi.
+  - speaker: Chef
+    hanzi: 在这里吃吗？
+    pinyin: zài zhèlǐ chī ma?
+    german: Isst du hier?
+    items: [zaizhelichi]
+  - speaker: Du
+    learner: true
+    hanzi: 面条在这里吃，饺子打包。
+    pinyin: miàntiáo zài zhèlǐ chī, jiǎozi dǎbāo.
+    german: Die Nudeln esse ich hier, die Jiaozi nehme ich mit.
+    items: [dabao]
+  - speaker: Chef
+    hanzi: 好，一共二十五块。
+    pinyin: hǎo, yígòng èrshíwǔ kuài.
+    german: Gut, das macht zusammen 25 Kuai.
+
+newItems: [laoban, miantiao, da-big, wan-bowl, xiao-small, jiaozi, zaizhelichi, dabao]
+
+sentences:
+  - id: two-bowls-noodles
+    items: [liang-two, wan-bowl, miantiao]
+    german: Zwei Schalen Nudeln.
+  - id: want-big-bowl
+    items: [woyao, da-big, wan-bowl]
+    german: Ich möchte eine große Schale.
+  - id: dumplings-to-go
+    items: [jiaozi, dabao]
+    german: Die Jiaozi zum Mitnehmen.
+  - id: we-eat-here
+    items: [women, zaizhelichi]
+    german: Wir essen hier.
+  - id: boss-bill
+    items: [laoban, maidan]
+    german: Chef, die Rechnung, bitte!

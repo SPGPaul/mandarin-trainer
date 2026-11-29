@@ -1,0 +1,66 @@
+id: food-drink-9
+unit: food-drink
+order: 9
+title: Was empfehlt ihr?
+
+# Abendessen in Peking mit Wang Li
+scene:
+  - speaker: Wang Li
+    hanzi: 晚饭吃什么？
+    pinyin: wǎnfàn chī shénme?
+    german: Was essen wir zu Abend?
+    items: [wanfan]
+  - speaker: Du
+    learner: true
+    hanzi: 服务员，点菜！你们有什么特色菜？
+    pinyin: fúwùyuán, diǎncài! nǐmen yǒu shénme tèsè cài?
+    german: Bedienung, wir möchten bestellen! Was ist eure Spezialität?
+    items: [diancai, tesecai]
+  - speaker: Kellner
+    hanzi: 我推荐烤鸭。我们的烤鸭很有名。
+    pinyin: wǒ tuījiàn kǎoyā. wǒmen de kǎoyā hěn yǒumíng.
+    german: Ich empfehle die Peking-Ente. Unsere Ente ist sehr berühmt.
+    items: [tuijian, kaoya, youming]
+  - speaker: Du
+    learner: true
+    hanzi: 好，我们要烤鸭。
+    pinyin: hǎo, wǒmen yào kǎoyā.
+    german: Gut, wir nehmen die Ente.
+  - speaker: Kellner
+    hanzi: 要汤吗？
+    pinyin: yào tāng ma?
+    german: Möchtet ihr eine Suppe?
+    items: [tang-soup]
+  - speaker: Du
+    learner: true
+    hanzi: 要一个汤，两碗米饭。
+    pinyin: yào yí gè tāng, liǎng wǎn mǐfàn.
+    german: Ja, eine Suppe und zwei Schalen Reis.
+  - speaker: Kellner
+    hanzi: 还要什么？
+    pinyin: hái yào shénme?
+    german: Sonst noch etwas?
+  - speaker: Wang Li
+    hanzi: 够了，谢谢！
+    pinyin: gòu le, xièxie!
+    german: Das reicht, danke!
+    items: [goule]
+
+newItems: [wanfan, diancai, tesecai, tuijian, kaoya, youming, tang-soup, goule]
+
+sentences:
+  - id: what-do-you-recommend
+    items: [ni, tuijian, shenme]
+    german: Was empfiehlst du?
+  - id: duck-famous
+    items: [kaoya, hen, youming]
+    german: Die Peking-Ente ist sehr berühmt.
+  - id: we-order
+    items: [women, diancai]
+    german: Wir bestellen.
+  - id: dinner-what
+    items: [wanfan, chi, shenme]
+    german: Was essen wir zu Abend?
+  - id: soup-tasty
+    items: [zhege, tang-soup, hen, haohe]
+    german: Diese Suppe schmeckt sehr gut.

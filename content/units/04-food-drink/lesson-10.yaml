@@ -1,0 +1,68 @@
+id: food-drink-10
+unit: food-drink
+order: 10
+title: Zahlen, bitte
+
+# Nach dem Abendessen mit Wang Li
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 服务员，结账！
+    pinyin: fúwùyuán, jiézhàng!
+    german: Bedienung, wir möchten zahlen!
+    items: [jiezhang]
+  - speaker: Kellnerin
+    hanzi: 一共一百二十块。扫码还是现金？
+    pinyin: yígòng yìbǎi èrshí kuài. sǎomǎ háishi xiànjīn?
+    german: Zusammen 120 Kuai. Per QR-Code oder bar?
+    items: [saoma, xianjin]
+  - speaker: Wang Li
+    hanzi: 今天我请客！
+    pinyin: jīntiān wǒ qǐngkè!
+    german: Heute lade ich ein!
+    items: [qingke]
+  - speaker: Du
+    learner: true
+    hanzi: 不好意思。我们分开付吧？
+    pinyin: bù hǎoyìsi. wǒmen fēnkāi fù ba?
+    german: Das ist mir unangenehm. Zahlen wir getrennt?
+    items: [buhaoyisi, fenkaifu]
+  - speaker: Wang Li
+    hanzi: 没关系！我用微信。
+    pinyin: méi guānxi! wǒ yòng Wēixìn.
+    german: Passt schon! Ich zahle mit WeChat.
+    items: [weixin]
+  - speaker: Du
+    learner: true
+    hanzi: 谢谢你！下次我请客。
+    pinyin: xièxie nǐ! xiàcì wǒ qǐngkè.
+    german: Danke dir! Nächstes Mal lade ich ein.
+  - speaker: Kellnerin
+    hanzi: 谢谢，慢走！
+    pinyin: xièxie, mànzǒu!
+    german: Danke, kommt gut heim!
+    items: [manzou]
+  - speaker: Du
+    learner: true
+    hanzi: 再见！
+    pinyin: zàijiàn!
+    german: Auf Wiedersehen!
+
+newItems: [jiezhang, saoma, xianjin, qingke, buhaoyisi, fenkaifu, weixin, manzou]
+
+sentences:
+  - id: can-i-scan
+    items: [keyi, saoma, ma]
+    german: Kann ich per QR-Code zahlen?
+  - id: no-cash
+    items: [wo, meiyou, xianjin]
+    german: Ich habe kein Bargeld.
+  - id: we-pay-separately
+    items: [women, fenkaifu]
+    german: Wir zahlen getrennt.
+  - id: today-my-treat
+    items: [jintian, wo, qingke]
+    german: Heute lade ich ein.
+  - id: sorry-dont-understand
+    items: [buhaoyisi, wo, tingbudong]
+    german: Entschuldigung, ich verstehe nicht.
