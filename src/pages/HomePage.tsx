@@ -5,6 +5,7 @@ import { lessonStatus } from '../progress/path.ts'
 import { dailyXp, streak, studyDay } from '../progress/rules.ts'
 import { dueInCourse } from '../progress/due.ts'
 import { useProgress } from '../progress/ProgressContext.tsx'
+import { InstallGuide } from './InstallGuide.tsx'
 import { streakLabel } from './streakLabel.ts'
 
 /** The lesson path by Stage and Unit: finished Lessons marked, the next one highlighted, later ones locked. */
@@ -45,6 +46,7 @@ export function HomePage() {
             <span>Keine Items fällig</span>
           </p>
         ))}
+      <InstallGuide dismissible />
       {course.stages
         .filter((stage) => stage.units.some((u) => u.lessons.length > 0))
         .map((stage) => (
