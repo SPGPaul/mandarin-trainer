@@ -1,4 +1,5 @@
-import type { Backend, Learner, Progress, SessionBatch } from './types.ts'
+import { dailyXp } from '../progress/rules.ts'
+import type { Backend, Learner, Progress, SessionBatch, XpEvent } from './types.ts'
 import { normaliseUsername } from './username.ts'
 
 export interface FakeUser {
@@ -16,6 +17,8 @@ interface FakeOptions {
   failingSaves?: number
   /** Persist the session and progress in this storage (the e2e build uses localStorage so reloads keep them). */
   storage?: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
+  /** XP events each Learner (by username) already has, e.g. for the Leaderboard. */
+  xp?: Record<string, XpEvent[]>
 }
 
 const SESSION_KEY = 'fake-backend-session'
@@ -45,7 +48,7 @@ export function createFakeBackend(users: FakeUser[], options: FakeOptions = {}):
   function rowsOf(username: string): Rows {
     if (!rows.has(username)) {
       const stored = options.storage?.getItem(progressKey(username))
-      rows.set(username, stored ? (JSON.parse(stored) as Rows) : emptyRows())
+      rows.set(username, stored ? (JSON.parse(stored) as Rows) : { ...emptyRows(), xp: structuredClone(options.xp?.[username] ?? []) })
     }
     return rows.get(username)!
   }
@@ -103,6 +106,15 @@ export function createFakeBackend(users: FakeUser[], options: FakeOptions = {}):
       next.completions.push({ session: batch.id, lessonId: batch.lessonId, completedAt: batch.completedAt })
       rows.set(username, next)
       options.storage?.setItem(progressKey(username), JSON.stringify(next))
+    },
+    async loadLeaderboard() {
+      if (options.offline) throw new Error('network')
+      requireSession()
+      return [...learners].map(([username, { learner }]) => ({
+        learnerId: learner.id,
+        displayName: learner.displayName,
+        dailyXp: dailyXp(rowsOf(username).xp),
+      }))
     },
   }
 }

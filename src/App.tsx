@@ -37,12 +37,12 @@ function Gate({ backend }: { backend: Backend }) {
   if (!learner) return <LoginPage />
   return (
     <ProgressProvider key={learner.id} backend={backend}>
-      <Shell />
+      <Shell backend={backend} />
     </ProgressProvider>
   )
 }
 
-function Shell() {
+function Shell({ backend }: { backend: Backend }) {
   // A Lesson takes the whole screen; its ✕ leads back.
   const inLesson = useMatch('/lesson/:lessonId') !== null
   return (
@@ -52,7 +52,7 @@ function Shell() {
           <Route path="/" element={<HomePage />} />
           <Route path="/lesson/:lessonId" element={<LessonPage />} />
           <Route path="/review" element={<ReviewPage />} />
-          <Route path="/leaderboard" element={<LeaderboardPage />} />
+          <Route path="/leaderboard" element={<LeaderboardPage backend={backend} />} />
           <Route path="/settings" element={<SettingsPage />} />
         </Routes>
       </main>

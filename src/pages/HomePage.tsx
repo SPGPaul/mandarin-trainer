@@ -1,15 +1,27 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { course } from '../content/index.ts'
 import { lessonStatus } from '../progress/path.ts'
+import { dailyXp, streak, studyDay } from '../progress/rules.ts'
 import { useProgress } from '../progress/ProgressContext.tsx'
+import { streakLabel } from './streakLabel.ts'
 
 /** The lesson path by Stage and Unit: finished Lessons marked, the next one highlighted, later ones locked. */
 export function HomePage() {
   const { status: loading, progress } = useProgress()
   const status = lessonStatus(course, progress.completedLessons)
+  const [today] = useState(() => studyDay(new Date()))
   return (
     <section aria-busy={loading === 'loading'}>
-      <h1 className="text-2xl font-bold">Lernen</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold">Lernen</h1>
+        {loading === 'ready' && (
+          <p className="rounded-full border border-line bg-card px-3 py-1 text-sm font-bold">
+            <span aria-hidden>🔥 </span>
+            {streakLabel(streak(dailyXp(progress.xp), today))}
+          </p>
+        )}
+      </div>
       {loading === 'loading' && <p className="mt-2 text-sm text-mute">Fortschritt wird geladen …</p>}
       {loading === 'error' && (
         <p role="alert" className="mt-2 rounded-2xl border border-bad p-3 text-sm text-bad">

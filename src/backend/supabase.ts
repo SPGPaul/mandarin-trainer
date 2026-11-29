@@ -1,6 +1,6 @@
 import { createClient, type User } from '@supabase/supabase-js'
 import type { CardState } from '../progress/scheduler.ts'
-import type { Backend, Learner, XpEvent } from './types.ts'
+import type { Backend, Learner, LeaderboardEntry, XpEvent } from './types.ts'
 import { authEmailFor, normaliseUsername, usernameFromAuthEmail } from './username.ts'
 
 function toLearner(user: User): Learner {
@@ -50,6 +50,19 @@ export function createSupabaseBackend(url: string, publishableKey: string): Back
     async saveSession(batch) {
       const { error } = await client.rpc('save_session', { batch })
       if (error) throw error
+    },
+    // leaderboard() returns one row per Learner and study day (and one row with day null for a
+    // Learner without XP); see supabase/migrations/20261129181500_leaderboard.sql.
+    async loadLeaderboard() {
+      const { data, error } = await client.rpc('leaderboard')
+      if (error) throw error
+      const byLearner = new Map<string, LeaderboardEntry>()
+      for (const r of (data ?? []) as Row[]) {
+        const entry: LeaderboardEntry = byLearner.get(r.learner_id) ?? { learnerId: r.learner_id, displayName: r.display_name, dailyXp: {} }
+        if (r.day) entry.dailyXp[r.day] = r.xp
+        byLearner.set(r.learner_id, entry)
+      }
+      return [...byLearner.values()]
     },
   }
 }

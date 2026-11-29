@@ -1,3 +1,4 @@
+import type { DailyXp } from '../progress/rules.ts'
 import type { CardState, ReviewEntry } from '../progress/scheduler.ts'
 
 export interface Learner {
@@ -37,6 +38,16 @@ export interface Progress {
 }
 
 /**
+ * What one Learner may see about another: XP per study day, nothing else. The Leaderboard derives
+ * weekly XP, total XP and the Streak from it.
+ */
+export interface LeaderboardEntry {
+  learnerId: string
+  displayName: string
+  dailyXp: DailyXp
+}
+
+/**
  * Everything the app needs from the server. One Supabase implementation for real use,
  * one in-memory fake for tests and the e2e build. Later tickets extend this interface.
  */
@@ -48,4 +59,6 @@ export interface Backend {
   loadProgress(): Promise<Progress>
   /** Applies the whole batch or nothing; rejects on failure. A batch already saved is ignored. */
   saveSession(batch: SessionBatch): Promise<void>
+  /** Every Learner (the logged-in one included) with their XP per study day. Rejects on failure. */
+  loadLeaderboard(): Promise<LeaderboardEntry[]>
 }
