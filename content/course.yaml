@@ -40,3 +40,8 @@ units:
     stage: 1
     order: 5
     title: Einkaufen & Bezahlen
+
+  - id: getting-around
+    stage: 1
+    order: 6
+    title: Unterwegs

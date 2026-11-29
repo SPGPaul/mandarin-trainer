@@ -1,0 +1,64 @@
+id: getting-around-1
+unit: getting-around
+order: 1
+title: Wo ist die U-Bahn?
+
+# Auf der Straße in Peking
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 请问，地铁站在哪儿？
+    pinyin: qǐngwèn, dìtiězhàn zài nǎr?
+    german: Entschuldigung, wo ist die U-Bahn-Station?
+    items: [ditiezhan, nar-where]
+  - speaker: Passantin
+    hanzi: 你去哪儿？
+    pinyin: nǐ qù nǎr?
+    german: Wohin willst du?
+    items: [qu-go]
+  - speaker: Du
+    learner: true
+    hanzi: 我去天安门。远吗？
+    pinyin: wǒ qù Tiān'ānmén. yuǎn ma?
+    german: Zum Tian'anmen. Ist es weit?
+    items: [yuan-far]
+  - speaker: Passantin
+    hanzi: 不远。走路十分钟。
+    pinyin: bù yuǎn. zǒulù shí fēnzhōng.
+    german: Nicht weit. Zehn Minuten zu Fuß.
+    items: [zoulu, fenzhong]
+  - speaker: Du
+    learner: true
+    hanzi: 怎么走？
+    pinyin: zěnme zǒu?
+    german: Wie komme ich dahin?
+    items: [zenmezou]
+  - speaker: Passantin
+    hanzi: 你看，地铁站在那儿。
+    pinyin: nǐ kàn, dìtiězhàn zài nàr.
+    german: Schau, die U-Bahn-Station ist dort.
+    items: [nar-there]
+  - speaker: Du
+    learner: true
+    hanzi: 谢谢！
+    pinyin: xièxie!
+    german: Danke!
+
+newItems: [ditiezhan, nar-where, qu-go, yuan-far, zoulu, fenzhong, zenmezou, nar-there]
+
+sentences:
+  - id: go-beijing
+    items: [wo, qu-go, beijing]
+    german: Ich fahre nach Peking.
+  - id: toilet-where
+    items: [xishoujian, zai-at, nar-where]
+    german: Wo ist die Toilette?
+  - id: station-far
+    items: [ditiezhan, yuan-far, ma]
+    german: Ist die U-Bahn-Station weit?
+  - id: five-minutes-walk
+    items: [zoulu, wu-five, fenzhong]
+    german: Fünf Minuten zu Fuß.
+  - id: toilet-there
+    items: [xishoujian, zai-at, nar-there]
+    german: Die Toilette ist dort.
