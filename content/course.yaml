@@ -55,3 +55,8 @@ units:
     stage: 1
     order: 8
     title: Sehenswürdigkeiten
+
+  - id: help
+    stage: 1
+    order: 9
+    title: Hilfe & Gesundheit

@@ -1,0 +1,62 @@
+id: help-2
+unit: help
+order: 2
+title: In der Apotheke
+
+# Auf der Suche nach einer Apotheke
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 请问，附近有药店吗？
+    pinyin: qǐngwèn, fùjìn yǒu yàodiàn ma?
+    german: Entschuldigung, gibt es hier in der Nähe eine Apotheke?
+    items: [yaodian]
+  - speaker: Passant
+    hanzi: 在马路对面。
+    pinyin: zài mǎlù duìmiàn.
+    german: Auf der anderen Straßenseite.
+  - speaker: Du
+    learner: true
+    hanzi: 你好，我拉肚子。有药吗？
+    pinyin: nǐ hǎo, wǒ lā dùzi. yǒu yào ma?
+    german: Hallo, ich habe Durchfall. Habt ihr etwas dagegen?
+    items: [laduzi, yao-medicine]
+  - speaker: Apothekerin
+    hanzi: 有。这个药很好。
+    pinyin: yǒu. zhège yào hěn hǎo.
+    german: Ja. Dieses Medikament ist gut.
+  - speaker: Du
+    learner: true
+    hanzi: 一天几次？
+    pinyin: yì tiān jǐ cì?
+    german: Wie oft am Tag?
+    items: [yitianjici, ci-times]
+  - speaker: Apothekerin
+    hanzi: 三次。也要多喝水。
+    pinyin: sān cì. yě yào duō hē shuǐ.
+    german: Dreimal. Und trink viel Wasser.
+    items: [duoheshui]
+  - speaker: Du
+    learner: true
+    hanzi: 好，多少钱？
+    pinyin: hǎo, duōshao qián?
+    german: Gut, was macht das?
+
+newItems: [yaodian, laduzi, yao-medicine, yitianjici, ci-times, duoheshui]
+
+sentences:
+  - id: pharmacy-where
+    items: [yaodian, zai-at, nar-where]
+    german: Wo ist die Apotheke?
+  - id: diarrhoea
+    items: [wo, laduzi]
+    german: Ich habe Durchfall.
+  - id: how-often-this
+    items: [zhege, yao-medicine, yitianjici]
+    german: Wie oft am Tag nimmt man das?
+  - id: twice
+    items: [liang-two, ci-times]
+    german: zweimal
+  - id: drink-water-please
+    items: [qing, duoheshui]
+    german: Trink bitte viel Wasser.
