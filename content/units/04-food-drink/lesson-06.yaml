@@ -1,0 +1,67 @@
+id: food-drink-6
+unit: food-drink
+order: 6
+title: Etwas zu trinken
+
+# Mit Wang Li in einem Café
+scene:
+  - speaker: Kellnerin
+    hanzi: 你们喝什么？
+    pinyin: nǐmen hē shénme?
+    german: Was trinkt ihr?
+  - speaker: Du
+    learner: true
+    hanzi: 我要咖啡。
+    pinyin: wǒ yào kāfēi.
+    german: Ich möchte einen Kaffee.
+    items: [kafei]
+  - speaker: Kellnerin
+    hanzi: 热的还是冰的？
+    pinyin: rè de háishi bīng de?
+    german: Heiß oder kalt?
+    items: [rede, bingde]
+  - speaker: Du
+    learner: true
+    hanzi: 冰的，大杯。
+    pinyin: bīng de, dà bēi.
+    german: Kalt, einen großen Becher.
+    items: [bei-cup]
+  - speaker: Wang Li
+    hanzi: 我不喝咖啡。我要啤酒！
+    pinyin: wǒ bù hē kāfēi. wǒ yào píjiǔ!
+    german: Ich trinke keinen Kaffee. Ich nehme Bier!
+    items: [pijiu]
+  - speaker: Kellnerin
+    hanzi: 几瓶？
+    pinyin: jǐ píng?
+    german: Wie viele Flaschen?
+    items: [ping-bottle]
+  - speaker: Wang Li
+    hanzi: 两瓶！
+    pinyin: liǎng píng!
+    german: Zwei!
+  - speaker: Du
+    learner: true
+    hanzi: 还要两瓶矿泉水，两杯果汁。
+    pinyin: hái yào liǎng píng kuàngquánshuǐ, liǎng bēi guǒzhī.
+    german: Und dazu zwei Flaschen Mineralwasser und zwei Säfte.
+    items: [kuangquanshui, guozhi]
+
+newItems: [kafei, rede, bingde, bei-cup, pijiu, ping-bottle, kuangquanshui, guozhi]
+
+sentences:
+  - id: two-cups-of-tea
+    items: [woyao, liang-two, bei-cup, cha]
+    german: Ich möchte zwei Tassen Tee.
+  - id: two-beers
+    items: [liang-two, ping-bottle, pijiu]
+    german: Zwei Flaschen Bier.
+  - id: any-mineral-water
+    items: [you-have, kuangquanshui, ma]
+    german: Gibt es Mineralwasser?
+  - id: want-cold
+    items: [woyao, bingde]
+    german: Ich möchte es kalt.
+  - id: juice-price
+    items: [guozhi, duoshaoqian]
+    german: Was kostet der Saft?

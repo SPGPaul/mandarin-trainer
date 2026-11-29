@@ -1,0 +1,60 @@
+id: food-drink-8
+unit: food-drink
+order: 8
+title: Guten Appetit!
+
+# Abendessen mit Wang Li, das Essen kommt
+scene:
+  - speaker: Kellnerin
+    hanzi: 菜来了！慢慢吃！
+    pinyin: cài lái le! mànmàn chī!
+    german: Hier kommt das Essen! Guten Appetit!
+    items: [cai-dish, manmanchi]
+  - speaker: Du
+    learner: true
+    hanzi: 谢谢！有勺子吗？
+    pinyin: xièxie! yǒu sháozi ma?
+    german: Danke! Gibt es einen Löffel?
+    items: [shaozi]
+  - speaker: Kellnerin
+    hanzi: 有。筷子也在这里。
+    pinyin: yǒu. kuàizi yě zài zhèlǐ.
+    german: Ja. Und hier sind auch Stäbchen.
+    items: [kuaizi]
+  - speaker: Wang Li
+    hanzi: 米饭要吗？
+    pinyin: mǐfàn yào ma?
+    german: Möchtest du Reis?
+    items: [mifan]
+  - speaker: Du
+    learner: true
+    hanzi: 要一点儿。这个菜很好吃！
+    pinyin: yào yìdiǎnr. zhège cài hěn hǎochī!
+    german: Ein bisschen. Dieses Gericht ist sehr lecker!
+    items: [haochi]
+  - speaker: Wang Li
+    hanzi: 啤酒也很好喝。干杯！
+    pinyin: píjiǔ yě hěn hǎohē. gānbēi!
+    german: Das Bier schmeckt auch gut. Prost!
+    items: [haohe, ganbei]
+  - speaker: Du
+    learner: true
+    hanzi: 干杯！
+    pinyin: gānbēi!
+    german: Prost!
+
+newItems: [cai-dish, manmanchi, shaozi, kuaizi, mifan, haochi, haohe, ganbei]
+
+sentences:
+  - id: dish-delicious
+    items: [zhege, cai-dish, hen, haochi]
+    german: Dieses Gericht ist sehr lecker.
+  - id: tea-tasty-too
+    items: [cha, ye, hen, haohe]
+    german: Der Tee schmeckt auch gut.
+  - id: any-chopsticks
+    items: [you-have, kuaizi, ma]
+    german: Gibt es Stäbchen?
+  - id: bowl-of-rice
+    items: [woyao, da-big, wan-bowl, mifan]
+    german: Ich möchte eine große Schale Reis.

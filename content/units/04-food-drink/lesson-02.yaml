@@ -1,0 +1,64 @@
+id: food-drink-2
+unit: food-drink
+order: 2
+title: Einen Tisch, bitte
+
+# Ankommen in einem kleinen Restaurant
+scene:
+  - speaker: Kellnerin
+    hanzi: 欢迎光临！几位？
+    pinyin: huānyíng guānglín! jǐ wèi?
+    german: Willkommen! Wie viele Personen?
+    items: [huanyingguanglin, jiwei]
+  - speaker: Du
+    learner: true
+    hanzi: 两位。
+    pinyin: liǎng wèi.
+    german: Zwei.
+  - speaker: Kellnerin
+    hanzi: 请坐。这是菜单。喝什么？
+    pinyin: qǐng zuò. zhè shì càidān. hē shénme?
+    german: Setzt euch bitte. Hier ist die Speisekarte. Was möchtet ihr trinken?
+    items: [qingzuo, caidan, he-drink]
+  - speaker: Du
+    learner: true
+    hanzi: 我们喝茶，谢谢。
+    pinyin: wǒmen hē chá, xièxie.
+    german: Wir trinken Tee, danke.
+  - speaker: Du
+    learner: true
+    hanzi: 服务员！
+    pinyin: fúwùyuán!
+    german: Bedienung, bitte!
+    items: [fuwuyuan]
+  - speaker: Kellnerin
+    hanzi: 来了！吃什么？
+    pinyin: lái le! chī shénme?
+    german: Ich komme! Was möchtet ihr essen?
+    items: [chi]
+  - speaker: Du
+    learner: true
+    hanzi: 我看菜单……我要这个。
+    pinyin: wǒ kàn càidān… wǒ yào zhège.
+    german: Ich schau in die Karte … Ich möchte das hier.
+    items: [kan]
+  - speaker: Kellnerin
+    hanzi: 好！
+    pinyin: hǎo!
+    german: Gut!
+
+newItems: [huanyingguanglin, jiwei, qingzuo, caidan, he-drink, fuwuyuan, chi, kan]
+
+sentences:
+  - id: we-drink-tea
+    items: [women, he-drink, cha]
+    german: Wir trinken Tee.
+  - id: what-do-you-eat
+    items: [ni, chi, shenme]
+    german: Was isst du?
+  - id: please-look-menu
+    items: [qing, kan, caidan]
+    german: Schau bitte in die Speisekarte.
+  - id: waiter-water
+    items: [fuwuyuan, woyao, shui]
+    german: Bedienung, ich möchte Wasser.

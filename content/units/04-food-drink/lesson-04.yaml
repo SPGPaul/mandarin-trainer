@@ -1,0 +1,67 @@
+id: food-drink-4
+unit: food-drink
+order: 4
+title: Kein Fleisch, bitte
+
+# Im Restaurant mit Wang Li: Was ist da drin?
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 这个有肉吗？
+    pinyin: zhège yǒu ròu ma?
+    german: Ist da Fleisch drin?
+    items: [rou]
+  - speaker: Kellner
+    hanzi: 有，有猪肉。
+    pinyin: yǒu, yǒu zhūròu.
+    german: Ja, Schweinefleisch.
+    items: [zhurou]
+  - speaker: Du
+    learner: true
+    hanzi: 我不吃肉。我吃素。
+    pinyin: wǒ bù chī ròu. wǒ chī sù.
+    german: Ich esse kein Fleisch. Ich esse vegetarisch.
+    items: [wobuchirou, wochisu]
+  - speaker: Kellner
+    hanzi: 鱼呢？鱼吃吗？
+    pinyin: yú ne? yú chī ma?
+    german: Und Fisch? Isst du Fisch?
+    items: [yu-fish]
+  - speaker: Du
+    learner: true
+    hanzi: 鱼也不吃。有蔬菜吗？
+    pinyin: yú yě bù chī. yǒu shūcài ma?
+    german: Fisch auch nicht. Gibt es Gemüse?
+    items: [shucai]
+  - speaker: Kellner
+    hanzi: 有。这个是蔬菜，没有肉。
+    pinyin: yǒu. zhège shì shūcài, méiyǒu ròu.
+    german: Ja. Das hier ist Gemüse, ganz ohne Fleisch.
+  - speaker: Wang Li
+    hanzi: 我吃肉！我要牛肉，也要鸡肉。
+    pinyin: wǒ chī ròu! wǒ yào niúròu, yě yào jīròu.
+    german: Ich esse Fleisch! Ich nehme Rind und auch Huhn.
+    items: [niurou, jirou]
+  - speaker: Kellner
+    hanzi: 好，没问题！
+    pinyin: hǎo, méi wèntí!
+    german: Gut, kein Problem!
+
+newItems: [rou, zhurou, wobuchirou, wochisu, yu-fish, shucai, niurou, jirou]
+
+sentences:
+  - id: i-eat-beef
+    items: [wo, chi, niurou]
+    german: Ich esse Rindfleisch.
+  - id: she-eats-fish
+    items: [ta-she, chi, yu-fish]
+    german: Sie isst Fisch.
+  - id: any-vegetables
+    items: [you-have, shucai, ma]
+    german: Gibt es Gemüse?
+  - id: any-pork
+    items: [zhege, you-have, zhurou, ma]
+    german: Ist da Schweinefleisch drin?
+  - id: also-like-chicken
+    items: [wo, ye, xihuan, jirou]
+    german: Ich mag auch Hühnerfleisch.
