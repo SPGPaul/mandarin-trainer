@@ -105,6 +105,11 @@ describe('due Items in a Lesson', () => {
     await user.click(await screen.findByRole('button', { name: 'Jetzt üben' }))
 
     for (let guard = 0; guard < 80 && !screen.queryByRole('heading', { name: 'Lektion geschafft!' }); guard++) {
+      // A card to learn from has no Check: move on.
+      if (!screen.queryByRole('button', { name: 'Prüfen' })) {
+        await user.click(screen.getByRole('button', { name: 'Weiter' }))
+        continue
+      }
       await answerSomehow(user, screen.getByRole('heading', { level: 2 }).textContent!)
       await user.click(screen.getByRole('button', { name: 'Prüfen' }))
       await user.click(screen.getByRole('button', { name: 'Weiter' }))

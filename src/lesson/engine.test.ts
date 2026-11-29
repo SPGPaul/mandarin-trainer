@@ -145,7 +145,7 @@ function play(run: LessonRun, { miss = () => false, ms = () => 3000, hint = () =
   while (current(run).type !== 'done') {
     const step = current(run)
     seen.push(step)
-    if (step.type !== 'scene') {
+    if (step.type !== 'scene' && step.type !== 'learn') {
       run = answer(run, miss(step) ? wrongAnswer(step) : rightAnswer(step), { ms: ms(step), hint: hint(step) }).run
     }
     run = next(run)
@@ -199,9 +199,15 @@ function exercisesOf<K extends Exercise['kind']>(run: LessonRun, kind: K): Extra
   return steps(run).flatMap((s) => (s.type === 'exercise' && s.exercise.kind === kind ? [s.exercise as Extract<Exercise, { kind: K }>] : []))
 }
 
+/** Moves on to the first Exercise. */
+function toFirstExercise(run: LessonRun): LessonRun {
+  while (current(run).type !== 'exercise') run = next(run)
+  return run
+}
+
 describe('answering', () => {
   it('says whether an answer is right', () => {
-    const run = next(start())
+    const run = toFirstExercise(start())
     const step = current(run)
 
     expect(answer(run, wrongAnswer(step), { ms: 1000 }).correct).toBe(false)
@@ -336,7 +342,7 @@ describe('generated Exercises', () => {
   it('skips the Scene in a Lesson without one (Unit 0 tone Lessons)', () => {
     const lesson: Lesson = { ...LESSON, scene: [] }
     const all = steps(start({}, lesson))
-    expect(all[0].type).toBe('exercise')
+    expect(all[0].type).toBe('learn')
     expect(all.some((s) => s.type === 'role-play')).toBe(false)
   })
 })
@@ -344,10 +350,10 @@ describe('generated Exercises', () => {
 describe('a tone Lesson (Unit 0)', () => {
   const run = () => start({}, TONE_LESSON)
 
-  it('is only Exercises: no Scene and no Role-play', () => {
+  it('is a tones card and a sounds card, then only Exercises: no Scene and no Role-play', () => {
     const all = steps(run())
-    expect(all.length).toBeGreaterThan(0)
-    expect(all.every((s) => s.type === 'exercise')).toBe(true)
+    expect(all.slice(0, 2).map((s) => s.type === 'learn' && s.card.kind)).toEqual(['tones', 'sounds'])
+    expect(all.slice(2).every((s) => s.type === 'exercise')).toBe(true)
   })
 
   it('drills the tone of every authored syllable, heard alone, against its four toned spellings', () => {
@@ -419,7 +425,7 @@ describe('progress', () => {
   it('runs from 0 to 1 over the steps, and grows with a re-queued Exercise', () => {
     let run = start()
     expect(progress(run)).toBe(0)
-    run = next(run)
+    run = toFirstExercise(run)
     const before = run.steps.length
     run = answer(run, wrongAnswer(current(run)), { ms: 1000 }).run
     expect(run.steps.length).toBe(before + 1)
@@ -525,5 +531,63 @@ describe('review Items mixed into a Lesson', () => {
   it('adds nothing when no Item is due', () => {
     const plain = startLesson(courseWithOldItems(), LESSON.id, { random: seeded() })
     expect(steps(mixed([]))).toEqual(steps(plain))
+  })
+})
+
+describe('learning before practice', () => {
+  const learnSteps = (run: LessonRun) => steps(run).flatMap((s) => (s.type === 'learn' ? [s.card] : []))
+
+  it('shows every new Item as a card, in order, after the Scene and before the first Exercise', () => {
+    const all = steps(start())
+
+    expect(learnSteps(start())).toEqual(LESSON.newItems.map((item) => ({ kind: 'item', item })))
+    const learn = all.flatMap((s, i) => (s.type === 'learn' ? [i] : []))
+    expect(Math.min(...learn)).toBe(1)
+    expect(Math.max(...learn)).toBeLessThan(all.findIndex((s) => s.type === 'exercise'))
+  })
+
+  it('introduces the tones of a tone Lesson with every drill syllable once, by tone', () => {
+    const [tones] = learnSteps(start({}, { ...TONE_LESSON, drills: { ...TONE_LESSON.drills, tones: ['ma3', 'lü4', 'ma1', 'ma3'] } }))
+
+    expect(tones).toEqual({
+      kind: 'tones',
+      syllables: [
+        { pinyin: 'mā', tone: 1, key: 'ma1' },
+        { pinyin: 'mǎ', tone: 3, key: 'ma3' },
+        { pinyin: 'lǜ', tone: 4, key: 'lü4' },
+      ],
+    })
+  })
+
+  it('lets a tone Lesson compare its sound sets side by side', () => {
+    const sounds = learnSteps(start({}, TONE_LESSON))[1]
+
+    expect(sounds).toEqual({
+      kind: 'sounds',
+      sets: [
+        ['zhī', 'chī', 'shī'],
+        ['jī', 'qī', 'xī'],
+      ].map((set) => set.map((pinyin) => expect.objectContaining({ pinyin }))),
+    })
+  })
+
+  it('introduces the new Items of a tone Lesson after its tones and sounds', () => {
+    const lesson: Lesson = { ...TONE_LESSON, newItems: ['shui', 'cha'] }
+
+    expect(learnSteps(start({}, lesson)).map((c) => c.kind)).toEqual(['tones', 'sounds', 'item', 'item'])
+  })
+
+  it('has no card for review Items: not in a review session, not when mixed into a Lesson', () => {
+    expect(learnSteps(review(['qian', 'nihao']))).toEqual([])
+    const mixed = startLesson(courseWithOldItems(), LESSON.id, { random: seeded(), review: ['qian'] })
+    expect(learnSteps(mixed).map((c) => c.kind === 'item' && c.item)).toEqual(LESSON.newItems)
+  })
+
+  it('takes no answer and grades nothing', () => {
+    let run = next(start())
+    expect(current(run).type).toBe('learn')
+    expect(() => answer(run, { choice: 'shui' }, { ms: 1000 })).toThrow()
+    run = toFirstExercise(run)
+    expect(result(run).grades).toEqual({})
   })
 })

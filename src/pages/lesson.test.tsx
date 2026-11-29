@@ -63,6 +63,7 @@ describe('playing a Lesson', () => {
 
     const seen = new Set<string>()
     for (let guard = 0; guard < 80 && !screen.queryByRole('heading', { name: 'Lektion geschafft!' }); guard++) {
+      if (await learnCard(user)) continue
       const heading = screen.getByRole('heading', { level: 2 }).textContent!
       seen.add(heading)
       if (heading === 'Welcher Ton?') {
@@ -91,6 +92,51 @@ describe('playing a Lesson', () => {
   })
 })
 
+describe('learning before practice', () => {
+  it('shows every new Item as a card after the Scene, playing it on the way in, before the first Exercise', async () => {
+    const { user, played } = await openLesson()
+    await user.click(screen.getByRole('button', { name: 'Jetzt üben' }))
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Neues Wort' })).toBeInTheDocument()
+    expect(screen.getByText('水')).toBeInTheDocument()
+    expect(screen.getByText('shuǐ')).toBeInTheDocument()
+    expect(screen.getByText('Wasser')).toBeInTheDocument()
+    expect(played).toEqual([manifest.items.shui])
+    expect(screen.queryByRole('button', { name: 'Prüfen' })).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Anhören' }))
+    expect(played).toEqual([manifest.items.shui, manifest.items.shui])
+    await user.click(screen.getByRole('button', { name: 'Weiter' }))
+    expect(screen.getByText('Tee')).toBeInTheDocument()
+    expect(played.at(-1)).toBe(manifest.items.cha)
+
+    // Past 茶 and the other four cards (我要 这个 不辣 买单) to the first Exercise.
+    for (let i = 0; i < 5; i++) await user.click(screen.getByRole('button', { name: 'Weiter' }))
+    expect(screen.getByRole('button', { name: 'Prüfen' })).toBeInTheDocument()
+  })
+
+  it('opens a tone Lesson with the four tones, each described, its syllables to hear by tone', async () => {
+    const { user, played } = await openLesson('pinyin-1')
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Die vier Töne' })).toBeInTheDocument()
+    for (const tone of ['1. Ton', '2. Ton', '3. Ton', '4. Ton']) expect(screen.getByRole('heading', { level: 3, name: new RegExp(tone) })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'mǎ' }))
+    expect(played).toEqual([manifest.syllables.ma3])
+    await user.click(screen.getByRole('button', { name: 'Weiter' }))
+    expect(screen.getByRole('heading', { level: 2, name: 'Welcher Ton?' })).toBeInTheDocument()
+  })
+
+  it('lets a tone Lesson compare similar sounds before drilling them', async () => {
+    const { user, played } = await openLesson('pinyin-2')
+    await user.click(screen.getByRole('button', { name: 'Weiter' }))
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Ähnliche Laute' })).toBeInTheDocument()
+    const set = screen.getAllByRole('group')[0]
+    await user.click(within(set).getByRole('button', { name: 'zī' }))
+    expect(played).toEqual([manifest.syllables.zi1])
+  })
+})
+
 describe('a Unit 0 tone Lesson', () => {
   it('has no Scene: tone and sound drills on syllables heard alone, in their own clips, to the end screen', async () => {
     const { user, played } = await openLesson('pinyin-2')
@@ -98,6 +144,7 @@ describe('a Unit 0 tone Lesson', () => {
 
     const seen = new Set<string>()
     for (let guard = 0; guard < 40 && !screen.queryByRole('heading', { name: 'Lektion geschafft!' }); guard++) {
+      if (await learnCard(user)) continue
       const heading = screen.getByRole('heading', { level: 2 }).textContent!
       seen.add(heading)
       await user.click(screen.getByRole('button', { name: 'Anhören' }))
@@ -129,6 +176,7 @@ describe('the third-tone sandhi hint', () => {
         expect(hint).toHaveTextContent(/可以|洗手间/)
         expect(hint).toHaveTextContent(/zweiter Ton/)
       }
+      if (await learnCard(user)) continue
       await answerSomehow(user, screen.getByRole('heading', { level: 2 }).textContent!)
       await user.click(screen.getByRole('button', { name: 'Prüfen' }))
       await user.click(screen.getByRole('button', { name: 'Weiter' }))
@@ -148,6 +196,13 @@ describe('the third-tone sandhi hint', () => {
 })
 
 type User = ReturnType<typeof userEvent.setup>
+
+/** On a card to learn from (no Check), moves on and says so. */
+async function learnCard(user: User): Promise<boolean> {
+  if (screen.queryByRole('button', { name: 'Prüfen' })) return false
+  await user.click(screen.getByRole('button', { name: 'Weiter' }))
+  return true
+}
 
 /** Gives some answer (not necessarily the right one), so Check can be pressed. */
 async function answerSomehow(user: User, heading: string) {

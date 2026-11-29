@@ -31,7 +31,16 @@ export async function answerSomehow(page: Page, heading: string) {
 /** Answers every step (some answer, not necessarily right) until the end screen with this title shows. */
 export async function playToEnd(page: Page, endTitle: string) {
   const done = page.getByRole('heading', { name: endTitle })
-  for (let guard = 0; guard < 80 && !(await done.isVisible()); guard++) {
+  const check = page.getByRole('button', { name: 'Prüfen' })
+  const onward = page.getByRole('button', { name: 'Weiter' })
+  for (let guard = 0; guard < 80; guard++) {
+    await expect(done.or(check).or(onward).first()).toBeVisible()
+    if (await done.isVisible()) break
+    // A card to learn from has no Check: move on.
+    if (!(await check.isVisible())) {
+      await onward.click()
+      continue
+    }
     const heading = (await page.getByRole('heading', { level: 2 }).textContent())!
     await answerSomehow(page, heading)
     await page.getByRole('button', { name: 'Prüfen' }).click()

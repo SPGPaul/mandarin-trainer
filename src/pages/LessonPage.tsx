@@ -5,8 +5,10 @@ import type { Course, Lesson } from '../content/types.ts'
 import { answer, current, next, progress, result, sandhiItem, startLesson, type Answer, type LessonResult, type LessonRun, type Step } from '../lesson/engine.ts'
 import { dueInCourse } from '../progress/due.ts'
 import { useProgress, type Finished, type SaveStatus } from '../progress/ProgressContext.tsx'
+import { useAudio } from '../audio/AudioContext.tsx'
 import { EndScreen } from './lesson/EndScreen.tsx'
 import { ExerciseView, RolePlayView } from './lesson/ExerciseView.tsx'
+import { LearnView } from './lesson/LearnView.tsx'
 import { SandhiHint } from './lesson/SandhiHint.tsx'
 import { markSandhiHintSeen, sandhiHintSeen } from './lesson/sandhiHintSeen.ts'
 import { Scene } from './lesson/Scene.tsx'
@@ -114,9 +116,14 @@ export function PlaySession({ start, finish, endTitle, quitLabel }: PlaySessionP
   const sandhi = sandhiItem(course, lesson, step)
   const hint = sandhi !== undefined && !sandhiHintSeen() ? course.items[sandhi] : undefined
 
+  const audio = useAudio()
   const advance = () => {
     if (hint) markSandhiHintSeen()
-    setRun(next(run))
+    const moved = next(run)
+    // A new Item's card plays it on the way in (from this tap, so iOS allows it).
+    const coming = current(moved)
+    if (coming.type === 'learn' && coming.card.kind === 'item') audio.item(coming.card.item)
+    setRun(moved)
     setGiven(undefined)
     setFeedback(undefined)
     window.scrollTo?.(0, 0)
@@ -154,6 +161,7 @@ export function PlaySession({ start, finish, endTitle, quitLabel }: PlaySessionP
       <div key={`${run.index}/${run.steps.length}`}>
         {hint && <SandhiHint item={hint} />}
         {step.type === 'scene' && <Scene course={course} lesson={lesson} />}
+        {step.type === 'learn' && <LearnView card={step.card} course={course} />}
         {step.type === 'exercise' && (
           <>
             {step.retry && <p className="mb-1 text-xs font-bold text-mute">Noch einmal</p>}
@@ -177,7 +185,7 @@ export function PlaySession({ start, finish, endTitle, quitLabel }: PlaySessionP
           )}
           {step.type === 'scene' ? (
             <Cta onClick={advance}>Jetzt üben</Cta>
-          ) : feedback ? (
+          ) : feedback || step.type === 'learn' ? (
             <Cta onClick={advance}>Weiter</Cta>
           ) : (
             <Cta onClick={check} disabled={!given}>

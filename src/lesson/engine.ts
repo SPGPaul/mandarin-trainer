@@ -1,5 +1,5 @@
 // The Lesson engine: pure and UI-independent. It turns a Lesson into its steps
-// (Scene → Exercises → missed Exercises once → Role-play), takes answers, and grades the session.
+// (Scene → cards to learn from → Exercises → missed Exercises once → Role-play), takes answers, and grades the session.
 import type { Course, Item, Lesson, PinnedExercise, SceneLine } from '../content/types.ts'
 import { drillSyllable, drillSyllables, markTone, thirdTonesMeet, type DrillSyllable, type Tone } from './pinyin.ts'
 
@@ -31,8 +31,18 @@ export interface RolePlayTurn {
   items: string[]
 }
 
+/** A card to learn from before the Exercises; it takes no answer. */
+export type LearnCard =
+  /** One new Item: characters with Pinyin, German, audio. */
+  | { kind: 'item'; item: string }
+  /** The four tones, with a tone Lesson's drill syllables (each once, by tone) to hear. */
+  | { kind: 'tones'; syllables: DrillSyllable[] }
+  /** A tone Lesson's sets of similar syllables, to hear side by side. */
+  | { kind: 'sounds'; sets: DrillSyllable[][] }
+
 export type Step =
   | { type: 'scene' }
+  | { type: 'learn'; card: LearnCard }
   | { type: 'exercise'; exercise: Exercise; retry: boolean }
   | { type: 'role-play'; turn: RolePlayTurn }
   | { type: 'done' }
@@ -234,12 +244,24 @@ function rolePlay(scene: SceneLine[], random: () => number): RolePlayTurn[] {
   })
 }
 
+/** Learn before practice: a tone Lesson's tones and sounds, then every new Item, in order. */
+function learnCards(lesson: Lesson): LearnCard[] {
+  const cards: LearnCard[] = []
+  const toned = [...new Set(lesson.drills.tones)].flatMap((key) => drillSyllable(key) ?? [])
+  if (toned.length > 0) cards.push({ kind: 'tones', syllables: toned.sort((a, b) => a.tone - b.tone) })
+  const sets = lesson.drills.sounds.map((set) => set.flatMap((key) => drillSyllable(key) ?? [])).filter((set) => set.length >= 2)
+  if (sets.length > 0) cards.push({ kind: 'sounds', sets })
+  for (const item of lesson.newItems) cards.push({ kind: 'item', item })
+  return cards
+}
+
 export function startLesson(course: Course, lessonId: string, options: StartOptions = {}): LessonRun {
   const random = options.random ?? Math.random
   const lesson = course.stages.flatMap((s) => s.units.flatMap((u) => u.lessons)).find((l) => l.id === lessonId)
   if (!lesson) throw new Error(`No Lesson ${lessonId}`)
   const steps: Step[] = [
     ...(lesson.scene.length > 0 ? [{ type: 'scene' } as const] : []),
+    ...learnCards(lesson).map((card) => ({ type: 'learn', card }) as const),
     ...practice(lesson, course, options.review ?? [], random).map((exercise) => ({ type: 'exercise', exercise, retry: false }) as const),
     ...rolePlay(lesson.scene, random).map((turn) => ({ type: 'role-play', turn }) as const),
   ]
@@ -345,8 +367,12 @@ function lessonXp(redo: boolean, mistakes: number): number {
 /** An answer slower than this makes its Items Hard. */
 export const SLOW_MS = 15_000
 
-const stepItems = (step: Step): string[] =>
-  step.type === 'exercise' ? step.exercise.items : step.type === 'role-play' ? step.turn.items : []
+function stepItems(step: Step): string[] {
+  if (step.type === 'exercise') return step.exercise.items
+  if (step.type === 'role-play') return step.turn.items
+  if (step.type === 'learn' && step.card.kind === 'item') return [step.card.item]
+  return []
+}
 
 export function result(run: LessonRun): LessonResult {
   const grades: Record<string, Grade> = {}
