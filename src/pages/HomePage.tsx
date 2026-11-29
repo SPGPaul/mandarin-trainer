@@ -10,6 +10,12 @@ export function HomePage() {
   return (
     <section aria-busy={loading === 'loading'}>
       <h1 className="text-2xl font-bold">Lernen</h1>
+      {loading === 'loading' && <p className="mt-2 text-sm text-mute">Fortschritt wird geladen …</p>}
+      {loading === 'error' && (
+        <p role="alert" className="mt-2 rounded-2xl border border-bad p-3 text-sm text-bad">
+          Fortschritt konnte nicht geladen werden. Neuer Versuch läuft …
+        </p>
+      )}
       {course.stages
         .filter((stage) => stage.units.some((u) => u.lessons.length > 0))
         .map((stage) => (
@@ -23,7 +29,15 @@ export function HomePage() {
                 <ul className="mt-1 space-y-2">
                   {unit.lessons.map((lesson) => {
                     const title = lesson.title ?? `Lektion ${lesson.order}`
-                    const s = loading === 'ready' ? status[lesson.id] : 'locked'
+                    if (loading !== 'ready') {
+                      // Until the progress is known, nothing is shown as locked or done.
+                      return (
+                        <li key={lesson.id} className="rounded-2xl border border-line p-4 font-bold text-mute">
+                          {title}
+                        </li>
+                      )
+                    }
+                    const s = status[lesson.id]
                     if (s === 'locked') {
                       return (
                         <li key={lesson.id} aria-disabled="true" className="flex items-center justify-between rounded-2xl border border-line p-4 font-bold text-mute">

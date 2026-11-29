@@ -6,7 +6,8 @@ import { sessionBatch, syncSession, type SyncOptions } from './sync.ts'
 export type SaveStatus = 'saving' | 'saved'
 
 interface ProgressState {
-  status: 'loading' | 'ready'
+  /** 'error' while loading keeps failing; it is retried in the background. */
+  status: 'loading' | 'ready' | 'error'
   progress: Progress
   /** Books a finished Lesson at once and saves it in the background, retrying until it succeeds. */
   finishLesson(lessonId: string, result: LessonResult, redo: boolean): { saved: Promise<void> }
@@ -30,7 +31,9 @@ export function ProgressProvider({ backend, sync, children }: { backend: Backend
         if (!active) return
         setProgress(loaded)
         setStatus('ready')
-      } catch {
+      } catch (error) {
+        console.error('Loading progress failed; retrying', error)
+        if (active) setStatus('error')
         await new Promise((r) => setTimeout(r, delay))
         if (active) return load(Math.min(delay * 2, 30_000))
       }

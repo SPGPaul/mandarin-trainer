@@ -10,6 +10,8 @@ export interface FakeUser {
 interface FakeOptions {
   /** Simulate an unreachable server. */
   offline?: boolean
+  /** Fail this many progress loads (like a server refusing access), then load normally. */
+  failingLoads?: number
   /** Fail this many saves before they reach the server, then save normally. */
   failingSaves?: number
   /** Persist the session and progress in this storage (the e2e build uses localStorage so reloads keep them). */
@@ -37,6 +39,7 @@ export function createFakeBackend(users: FakeUser[], options: FakeOptions = {}):
   )
   let session: string | null = options.storage?.getItem(SESSION_KEY) ?? null
   let failingSaves = options.failingSaves ?? 0
+  let failingLoads = options.failingLoads ?? 0
   const rows = new Map<string, Rows>()
 
   function rowsOf(username: string): Rows {
@@ -71,6 +74,10 @@ export function createFakeBackend(users: FakeUser[], options: FakeOptions = {}):
     },
     async loadProgress() {
       if (options.offline) throw new Error('network')
+      if (failingLoads > 0) {
+        failingLoads--
+        throw new Error('permission denied')
+      }
       const r = rowsOf(requireSession())
       return structuredClone({
         cards: r.cards,

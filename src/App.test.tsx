@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { App } from './App.tsx'
 import { createFakeBackend } from './backend/fake.ts'
 
-async function renderAt(path: string) {
-  const backend = createFakeBackend([{ username: 'paul', password: 'pw', displayName: 'Paul' }])
+async function renderAt(path: string, options: Parameters<typeof createFakeBackend>[1] = {}) {
+  const backend = createFakeBackend([{ username: 'paul', password: 'pw', displayName: 'Paul' }], options)
   await backend.signIn('paul', 'pw')
   return render(
     <MemoryRouter initialEntries={[path]}>
@@ -15,6 +15,16 @@ async function renderAt(path: string) {
 }
 
 describe('App shell', () => {
+  it('says on Home when the progress cannot be loaded, instead of locking every Lesson, and recovers on retry', async () => {
+    await renderAt('/', { failingLoads: 1 })
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Fortschritt konnte nicht geladen werden')
+    expect(screen.queryByLabelText('gesperrt')).not.toBeInTheDocument()
+
+    expect(await screen.findByRole('link', { name: /Die vier Töne/ }, { timeout: 3000 })).toHaveAttribute('aria-current', 'step')
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
   it('shows the lesson path on Home', async () => {
     await renderAt('/')
     expect(await screen.findByRole('heading', { name: 'Lernen' })).toBeInTheDocument()
