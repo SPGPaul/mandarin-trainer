@@ -1,0 +1,63 @@
+id: shopping-6
+unit: shopping
+order: 6
+title: Kann ich mit Karte zahlen?
+
+# An der Kasse im Souvenirladen
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 你好，可以刷卡吗？
+    pinyin: nǐ hǎo, kěyǐ shuākǎ ma?
+    german: Hallo, kann ich mit Karte zahlen?
+    items: [shuaka]
+  - speaker: Kassiererin
+    hanzi: 什么卡？
+    pinyin: shénme kǎ?
+    german: Was für eine Karte?
+  - speaker: Du
+    learner: true
+    hanzi: 信用卡，外国的。
+    pinyin: xìnyòngkǎ, wàiguó de.
+    german: Eine Kreditkarte aus dem Ausland.
+    items: [xinyongka, waiguo]
+  - speaker: Kassiererin
+    hanzi: 对不起，外国卡不能用。我们只收现金。
+    pinyin: duìbuqǐ, wàiguó kǎ bù néng yòng. wǒmen zhǐ shōu xiànjīn.
+    german: Tut mir leid, ausländische Karten gehen nicht. Wir nehmen nur Bargeld.
+    items: [bunengyong, zhishouxianjin]
+  - speaker: Du
+    learner: true
+    hanzi: 好，我付现金。
+    pinyin: hǎo, wǒ fù xiànjīn.
+    german: Okay, dann zahle ich bar.
+    items: [fu-pay]
+  - speaker: Kassiererin
+    hanzi: 两百块。要发票吗？
+    pinyin: liǎngbǎi kuài. yào fāpiào ma?
+    german: Zweihundert Kuai. Brauchst du eine Quittung?
+    items: [fapiao]
+  - speaker: Du
+    learner: true
+    hanzi: 要，谢谢。
+    pinyin: yào, xièxie.
+    german: Ja, danke.
+
+newItems: [shuaka, xinyongka, waiguo, bunengyong, zhishouxianjin, fu-pay, fapiao]
+
+sentences:
+  - id: card-ok
+    items: [keyi, shuaka, ma]
+    german: Kann ich mit Karte zahlen?
+  - id: no-credit-card
+    items: [wo, meiyou, xinyongka]
+    german: Ich habe keine Kreditkarte.
+  - id: want-receipt
+    items: [woyao, fapiao]
+    german: Ich möchte eine Quittung.
+  - id: pay-by-credit-card
+    items: [wo, yong, xinyongka, fu-pay]
+    german: Ich zahle mit Kreditkarte.
+  - id: from-abroad
+    items: [wo, shi, waiguo, ren]
+    german: Ich komme aus dem Ausland.

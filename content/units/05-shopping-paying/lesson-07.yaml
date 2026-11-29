@@ -1,0 +1,66 @@
+id: shopping-7
+unit: shopping
+order: 7
+title: Geld wechseln
+
+# In der Bank
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 你好，我想换钱。
+    pinyin: nǐ hǎo, wǒ xiǎng huàn qián.
+    german: Hallo, ich möchte Geld wechseln.
+    items: [woxianghuanqian]
+  - speaker: Angestellte
+    hanzi: 换欧元吗？
+    pinyin: huàn ōuyuán ma?
+    german: Euro?
+    items: [ouyuan]
+  - speaker: Du
+    learner: true
+    hanzi: 对，欧元换人民币。汇率是多少？
+    pinyin: duì, ōuyuán huàn rénmínbì. huìlǜ shì duōshao?
+    german: Ja, Euro in Renminbi. Wie ist der Wechselkurs?
+    items: [renminbi, huilvshiduoshao]
+  - speaker: Angestellte
+    hanzi: 今天七块八。请给我你的护照。
+    pinyin: jīntiān qī kuài bā. qǐng gěi wǒ nǐ de hùzhào.
+    german: Heute 7,80 Kuai für einen Euro. Gib mir bitte deinen Pass.
+    items: [huzhao]
+  - speaker: Du
+    learner: true
+    hanzi: 好，给你。我换两百欧元。
+    pinyin: hǎo, gěi nǐ. wǒ huàn liǎngbǎi ōuyuán.
+    german: Gut, bitte. Ich wechsle zweihundert Euro.
+  - speaker: Angestellte
+    hanzi: 好。请签字。
+    pinyin: hǎo. qǐng qiānzì.
+    german: Gut. Unterschreib bitte hier.
+    items: [qingqianzi]
+  - speaker: Du
+    learner: true
+    hanzi: 这里可以取钱吗？
+    pinyin: zhèlǐ kěyǐ qǔ qián ma?
+    german: Kann man hier auch Geld abheben?
+    items: [quqian]
+  - speaker: Angestellte
+    hanzi: 可以，在银行外面。
+    pinyin: kěyǐ, zài yínháng wàimiàn.
+    german: Ja, am Automaten draußen vor der Bank.
+    items: [yinhang]
+
+newItems: [woxianghuanqian, ouyuan, renminbi, huilvshiduoshao, huzhao, qingqianzi, quqian, yinhang]
+
+sentences:
+  - id: change-today
+    items: [jintian, woxianghuanqian]
+    german: Heute möchte ich Geld wechseln.
+  - id: have-passport
+    items: [ni, you-have, huzhao, ma]
+    german: Hast du deinen Pass dabei?
+  - id: bank-opening
+    items: [yinhang, jidiankaimen]
+    german: Wann macht die Bank auf?
+  - id: no-renminbi
+    items: [wo, meiyou, renminbi]
+    german: Ich habe keine Renminbi.

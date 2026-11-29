@@ -1659,3 +1659,444 @@
   kind: word
   level: 1
   source: handedict
+
+# Unit 5 Shopping & paying
+# Lesson 1 Gibt es hier Zahnpasta?
+- id: mai-sell
+  hanzi: 卖
+  pinyin: mài
+  german: verkaufen
+  kind: word
+  level: 2
+  source: handedict
+
+- id: yagao
+  hanzi: 牙膏
+  pinyin: yágāo
+  german: Zahnpasta
+  kind: word
+  level: 7-9
+  source: handedict
+
+- id: haiyaobiedema
+  hanzi: 还要别的吗
+  pinyin: hái yào biéde ma
+  german: Sonst noch etwas?
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: yashua
+  hanzi: 牙刷
+  pinyin: yáshuā
+  german: Zahnbürste
+  kind: word
+  level: 4
+  source: handedict
+
+- id: chaoshi
+  hanzi: 超市
+  pinyin: chāoshì
+  german: Supermarkt
+  kind: word
+  level: 2
+  source: handedict
+
+- id: jiuzhexie
+  hanzi: 就这些
+  pinyin: jiù zhèxiē
+  german: Das ist alles.
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: daizi
+  hanzi: 袋子
+  pinyin: dàizi
+  german: Tüte, Beutel
+  kind: word
+  level: travel
+  source: handedict
+
+- id: buyongle
+  hanzi: 不用了
+  pinyin: bú yòng le
+  german: Nicht nötig.
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: pu↗jʊ↘ŋ lɤ   # Kokoro reads bù yòng; force the spoken bú yòng
+
+# Lesson 2 Ich schaue nur
+- id: suibiankankan
+  hanzi: 随便看看
+  pinyin: suíbiàn kànkan
+  german: Ich schaue nur.
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: swei↗pjɛ↘n kʰa↘nkʰan   # Kokoro gives the second 看 a fourth tone; it is neutral
+
+- id: jian-piece
+  hanzi: 件
+  pinyin: jiàn
+  german: Stück (Zählwort für Kleidung)
+  kind: word
+  level: 2
+  source: handedict
+
+- id: yifu
+  hanzi: 衣服
+  pinyin: yīfu
+  german: Kleidung, Kleidungsstück
+  kind: word
+  level: 1
+  source: handedict
+  phonemes: i→fu   # Kokoro gives 服 a second tone; it is neutral
+
+- id: piaoliang
+  hanzi: 漂亮
+  pinyin: piàoliang
+  german: schön, hübsch
+  kind: word
+  level: 2
+  source: handedict
+  phonemes: pʰjau↘ljaŋ   # Kokoro gives 亮 a fourth tone; it is neutral
+
+- id: geiwokankan
+  hanzi: 给我看看
+  pinyin: gěi wǒ kànkan
+  german: Zeig mal!
+  kind: phrase
+  level: travel
+  source: handedict
+  phonemes: kei↗ wo↓ kʰa↘nkʰan   # Kokoro reads kei↓ wo↓ and a fourth-tone second 看; force géi wǒ (third-tone sandhi) and the neutral tone
+
+- id: shi-try
+  hanzi: 试
+  pinyin: shì
+  german: probieren, anprobieren
+  kind: word
+  level: 1
+  source: handedict
+
+- id: zenmeyang
+  hanzi: 怎么样
+  pinyin: zěnmeyàng
+  german: wie (ist es)?
+  kind: word
+  level: 2
+  source: handedict
+
+# Lesson 3 Welche Farbe?
+- id: youmeiyou
+  hanzi: 有没有
+  pinyin: yǒu méiyǒu
+  german: Gibt es …? Hast du …?
+  kind: phrase
+  level: 6
+  source: cc-cedict
+
+- id: yanse
+  hanzi: 颜色
+  pinyin: yánsè
+  german: Farbe
+  kind: word
+  level: 2
+  source: handedict
+
+- id: hongse
+  hanzi: 红色
+  pinyin: hóngsè
+  german: rot
+  kind: word
+  level: 2
+  source: handedict
+
+- id: heise
+  hanzi: 黑色
+  pinyin: hēisè
+  german: schwarz
+  kind: word
+  level: 2
+  source: handedict
+
+- id: baise
+  hanzi: 白色
+  pinyin: báisè
+  german: weiß
+  kind: word
+  level: 2
+  source: handedict
+
+- id: nage-which
+  hanzi: 哪个
+  pinyin: nǎge
+  german: welcher, welche, welches
+  kind: word
+  level: travel
+  source: handedict
+
+- id: lanse
+  hanzi: 蓝色
+  pinyin: lánsè
+  german: blau
+  kind: word
+  level: 2
+  source: handedict
+
+- id: lvse
+  hanzi: 绿色
+  pinyin: lǜsè
+  german: grün
+  kind: word
+  level: 2
+  source: handedict
+
+# Lesson 4 Zu klein, zu groß
+- id: shuang
+  hanzi: 双
+  pinyin: shuāng
+  german: Paar (Zählwort, z. B. für Schuhe)
+  kind: word
+  level: 3
+  source: handedict
+
+- id: xie
+  hanzi: 鞋
+  pinyin: xié
+  german: Schuh
+  kind: word
+  level: 2
+  source: handedict
+
+- id: chuan
+  hanzi: 穿
+  pinyin: chuān
+  german: tragen, anziehen
+  kind: word
+  level: 1
+  source: handedict
+
+- id: heshi
+  hanzi: 合适
+  pinyin: héshì
+  german: passend
+  kind: word
+  level: 2
+  source: handedict
+
+- id: taixiaole
+  hanzi: 太小了
+  pinyin: tài xiǎo le
+  german: zu klein
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: dayidiande
+  hanzi: 大一点的
+  pinyin: dà yìdiǎn de
+  german: etwas Größeres
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: taidale
+  hanzi: 太大了
+  pinyin: tài dà le
+  german: zu groß
+  kind: phrase
+  level: travel
+  source: ai
+
+# Lesson 5 Mit Alipay zahlen
+- id: yong
+  hanzi: 用
+  pinyin: yòng
+  german: benutzen; mit
+  kind: word
+  level: 1
+  source: handedict
+
+- id: zhifubao
+  hanzi: 支付宝
+  pinyin: Zhīfùbǎo
+  german: Alipay
+  kind: word
+  level: travel
+  source: handedict
+
+- id: wosaoni
+  hanzi: 我扫你
+  pinyin: wǒ sǎo nǐ
+  german: Ich scanne deinen Code.
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: wo↗ sau↗ ni↓   # Kokoro reads three third tones; force the natural wó sáo nǐ (third-tone sandhi)
+
+- id: nisaowo
+  hanzi: 你扫我
+  pinyin: nǐ sǎo wǒ
+  german: Scann du meinen Code.
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: ni↗ sau↗ wo↓   # Kokoro reads three third tones; force the natural ní sáo wǒ (third-tone sandhi)
+
+- id: shouji
+  hanzi: 手机
+  pinyin: shǒujī
+  german: Handy
+  kind: word
+  level: 1
+  source: handedict
+
+- id: meidianle
+  hanzi: 没电了
+  pinyin: méi diàn le
+  german: Der Akku ist leer.
+  kind: phrase
+  level: travel
+  source: cc-cedict
+
+- id: chongdianbao
+  hanzi: 充电宝
+  pinyin: chōngdiànbǎo
+  german: Powerbank
+  kind: phrase
+  level: travel
+  source: cc-cedict
+
+- id: shoudao
+  hanzi: 收到
+  pinyin: shōudào
+  german: erhalten, bekommen
+  kind: word
+  level: 2
+  source: handedict
+
+# Lesson 6 Kann ich mit Karte zahlen?
+- id: shuaka
+  hanzi: 刷卡
+  pinyin: shuākǎ
+  german: mit Karte zahlen
+  kind: word
+  level: travel
+  source: handedict
+
+- id: xinyongka
+  hanzi: 信用卡
+  pinyin: xìnyòngkǎ
+  german: Kreditkarte
+  kind: word
+  level: 2
+  source: handedict
+
+- id: waiguo
+  hanzi: 外国
+  pinyin: wàiguó
+  german: Ausland; ausländisch
+  kind: word
+  level: 1
+  source: handedict
+
+- id: bunengyong
+  hanzi: 不能用
+  pinyin: bù néng yòng
+  german: geht nicht, funktioniert nicht
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: zhishouxianjin
+  hanzi: 只收现金
+  pinyin: zhǐ shōu xiànjīn
+  german: nur Barzahlung
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: fu-pay
+  hanzi: 付
+  pinyin: fù
+  german: bezahlen
+  kind: word
+  level: 3
+  source: handedict
+
+- id: fapiao
+  hanzi: 发票
+  pinyin: fāpiào
+  german: Quittung, Rechnung
+  kind: word
+  level: 4
+  source: handedict
+
+# Lesson 7 Geld wechseln
+- id: woxianghuanqian
+  hanzi: 我想换钱
+  pinyin: wǒ xiǎng huàn qián
+  german: Ich möchte Geld wechseln.
+  kind: phrase
+  level: travel
+  source: wikivoyage
+  phonemes: wo↗ ɕja↓ŋ xwa↘nʨʰjɛ↗n   # Kokoro reads wo↓ ɕja↓ŋ; force the natural wó xiǎng (third-tone sandhi)
+
+- id: ouyuan
+  hanzi: 欧元
+  pinyin: ōuyuán
+  german: Euro
+  kind: word
+  level: travel
+  source: handedict
+
+- id: renminbi
+  hanzi: 人民币
+  pinyin: rénmínbì
+  german: Renminbi (chinesisches Geld)
+  kind: word
+  level: 3
+  source: handedict
+
+- id: huilvshiduoshao
+  hanzi: 汇率是多少
+  pinyin: huìlǜ shì duōshao
+  german: Wie ist der Wechselkurs?
+  kind: phrase
+  level: travel
+  source: wikivoyage
+  phonemes: xwei↘ly↘ ʂɨ↘ two→ʂau   # Kokoro reads duōshǎo; 少 is neutral in the question
+
+- id: huzhao
+  hanzi: 护照
+  pinyin: hùzhào
+  german: Reisepass
+  kind: word
+  level: 2
+  source: handedict
+
+- id: qingqianzi
+  hanzi: 请签字
+  pinyin: qǐng qiānzì
+  german: Bitte unterschreiben.
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: quqian
+  hanzi: 取钱
+  pinyin: qǔ qián
+  german: Geld abheben
+  kind: word
+  level: travel
+  source: handedict
+
+- id: yinhang
+  hanzi: 银行
+  pinyin: yínháng
+  german: Bank
+  kind: word
+  level: 2
+  source: handedict

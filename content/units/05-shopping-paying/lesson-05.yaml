@@ -1,0 +1,64 @@
+id: shopping-5
+unit: shopping
+order: 5
+title: Mit Alipay zahlen
+
+# Am Teestand, der Handy-Akku ist fast leer
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 老板，这个茶多少钱？
+    pinyin: lǎobǎn, zhège chá duōshao qián?
+    german: Chef, was kostet dieser Tee?
+  - speaker: Verkäufer
+    hanzi: 八十块。你用支付宝吗？
+    pinyin: bāshí kuài. nǐ yòng Zhīfùbǎo ma?
+    german: Achtzig Kuai. Zahlst du mit Alipay?
+    items: [yong, zhifubao]
+  - speaker: Du
+    learner: true
+    hanzi: 对。我扫你还是你扫我？
+    pinyin: duì. wǒ sǎo nǐ háishi nǐ sǎo wǒ?
+    german: Ja. Scanne ich deinen Code oder du meinen?
+    items: [wosaoni, nisaowo]
+  - speaker: Verkäufer
+    hanzi: 你扫我。扫这里。
+    pinyin: nǐ sǎo wǒ. sǎo zhèlǐ.
+    german: Scann du meinen. Hier.
+  - speaker: Du
+    learner: true
+    hanzi: 不好意思，我手机没电了。
+    pinyin: bù hǎoyìsi, wǒ shǒujī méi diàn le.
+    german: Oh nein, mein Handy-Akku ist leer.
+    items: [shouji, meidianle]
+  - speaker: Verkäufer
+    hanzi: 没关系，我有充电宝。
+    pinyin: méi guānxi, wǒ yǒu chōngdiànbǎo.
+    german: Macht nichts, ich habe eine Powerbank.
+    items: [chongdianbao]
+  - speaker: Du
+    learner: true
+    hanzi: 谢谢！……好了。你收到了吗？
+    pinyin: xièxie! … hǎo le. nǐ shōudào le ma?
+    german: Danke! … So. Ist es angekommen?
+    items: [shoudao]
+  - speaker: Verkäufer
+    hanzi: 收到了，谢谢！
+    pinyin: shōudào le, xièxie!
+    german: Ist angekommen, danke!
+
+newItems: [yong, zhifubao, wosaoni, nisaowo, shouji, meidianle, chongdianbao, shoudao]
+
+sentences:
+  - id: pay-alipay
+    items: [wo, yong, zhifubao]
+    german: Ich zahle mit Alipay.
+  - id: wechat-ok
+    items: [keyi, yong, weixin, ma]
+    german: Kann ich mit WeChat zahlen?
+  - id: phone-dead
+    items: [shouji, meidianle]
+    german: Der Handy-Akku ist leer.
+  - id: any-powerbank
+    items: [you-have, chongdianbao, ma]
+    german: Gibt es eine Powerbank?
