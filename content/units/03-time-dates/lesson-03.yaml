@@ -1,0 +1,68 @@
+id: time-3
+unit: time
+order: 3
+title: Heute, morgen, gestern
+
+# Im Gemeinschaftsraum des Hostels
+scene:
+  - speaker: Lin Na
+    hanzi: 你今天忙吗？
+    pinyin: nǐ jīntiān máng ma?
+    german: Hast du heute viel vor?
+    items: [jintian, mang]
+  - speaker: Du
+    learner: true
+    hanzi: 今天很忙。昨天也很忙。
+    pinyin: jīntiān hěn máng. zuótiān yě hěn máng.
+    german: Heute habe ich viel vor. Gestern auch.
+    items: [zuotian]
+  - speaker: Lin Na
+    hanzi: 明天呢？你有时间吗？
+    pinyin: míngtiān ne? nǐ yǒu shíjiān ma?
+    german: Und morgen? Hast du Zeit?
+    items: [mingtian, shijian]
+  - speaker: Du
+    learner: true
+    hanzi: 明天有时间。什么时候？
+    pinyin: míngtiān yǒu shíjiān. shénme shíhou?
+    german: Morgen habe ich Zeit. Wann?
+    items: [shenmeshihou]
+  - speaker: Lin Na
+    hanzi: 明天早上八点，可以吗？
+    pinyin: míngtiān zǎoshang bā diǎn, kěyǐ ma?
+    german: Morgen um acht Uhr früh, geht das?
+  - speaker: Du
+    learner: true
+    hanzi: 没问题！
+    pinyin: méi wèntí!
+    german: Kein Problem!
+    items: [meiwenti]
+  - speaker: Lin Na
+    hanzi: 好，明天见！
+    pinyin: hǎo, míngtiān jiàn!
+    german: Gut, bis morgen!
+    items: [mingtianjian]
+  - speaker: Du
+    learner: true
+    hanzi: 明天见！
+    pinyin: míngtiān jiàn!
+    german: Bis morgen!
+
+newItems: [jintian, mang, zuotian, mingtian, shijian, shenmeshihou, meiwenti, mingtianjian]
+
+sentences:
+  - id: free-tomorrow
+    items: [wo, mingtian, you-have, shijian]
+    german: Ich habe morgen Zeit.
+  - id: busy-today-question
+    items: [ni, jintian, mang, ma]
+    german: Hast du heute viel vor?
+  - id: when-free
+    items: [ni, shenmeshihou, you-have, shijian]
+    german: Wann hast du Zeit?
+  - id: busy-yesterday
+    items: [zuotian, wo, hen, mang]
+    german: Gestern hatte ich viel zu tun.
+  - id: see-you-tomorrow-morning
+    items: [mingtian, zaoshang, jian-see]
+    german: Bis morgen früh!

@@ -1,0 +1,62 @@
+id: time-1
+unit: time
+order: 1
+title: Wie spät ist es?
+
+# Im Hostel-Schlafsaal, dein Handy ist leer
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 请问，现在几点？
+    pinyin: qǐngwèn, xiànzài jǐ diǎn?
+    german: Entschuldigung, wie spät ist es?
+    items: [xianzaijidian]
+  - speaker: Zimmernachbarin
+    hanzi: 现在是早上七点一刻。
+    pinyin: xiànzài shì zǎoshang qī diǎn yíkè.
+    german: Es ist Viertel nach sieben am Morgen.
+    items: [xianzai, dian-oclock, zaoshang, yike]
+  - speaker: Du
+    learner: true
+    hanzi: 七点一刻？不是八点吗？
+    pinyin: qī diǎn yíkè? bú shì bā diǎn ma?
+    german: Viertel nach sieben? Nicht acht?
+  - speaker: Zimmernachbarin
+    hanzi: 不是。现在七点十五分。
+    pinyin: bú shì. xiànzài qī diǎn shíwǔ fēn.
+    german: Nein. Es ist jetzt sieben Uhr fünfzehn.
+    items: [fen-minute]
+  - speaker: Du
+    learner: true
+    hanzi: 好，我还有一个小时！
+    pinyin: hǎo, wǒ hái yǒu yí gè xiǎoshí!
+    german: Gut, dann habe ich noch eine Stunde!
+    items: [hai-still, xiaoshi]
+  - speaker: Zimmernachbarin
+    hanzi: 一个小时？很好！
+    pinyin: yí gè xiǎoshí? hěn hǎo!
+    german: Eine Stunde? Sehr gut!
+  - speaker: Du
+    learner: true
+    hanzi: 谢谢！
+    pinyin: xièxie!
+    german: Danke!
+
+newItems: [xianzaijidian, xianzai, dian-oclock, zaoshang, yike, fen-minute, hai-still, xiaoshi]
+
+sentences:
+  - id: what-time
+    items: [qingwen, xianzaijidian]
+    german: Entschuldigung, wie spät ist es?
+  - id: seven-oclock
+    items: [xianzai, qi-seven, dian-oclock]
+    german: Es ist jetzt sieben Uhr.
+  - id: quarter-past-nine
+    items: [zaoshang, jiu-nine, dian-oclock, yike]
+    german: Viertel nach neun am Morgen.
+  - id: ten-past-eight
+    items: [ba-eight, dian-oclock, shi-ten, fen-minute]
+    german: Zehn nach acht.
+  - id: two-hours-left
+    items: [wo, hai-still, you-have, liang-two, ge, xiaoshi]
+    german: Ich habe noch zwei Stunden.

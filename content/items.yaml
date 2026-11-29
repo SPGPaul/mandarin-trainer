@@ -737,3 +737,335 @@
   kind: word
   level: 2
   source: handedict
+
+# Unit 3 Time & dates
+# Lesson 1 Wie spät ist es?
+- id: xianzaijidian
+  hanzi: 现在几点
+  pinyin: xiànzài jǐ diǎn
+  german: Wie spät ist es?
+  kind: phrase
+  level: travel
+  source: wikivoyage
+  phonemes: ɕjɛ↘nʦai↘ ʨi↗tjɛ↓n   # Kokoro reads ʨi↓tjɛ↓n; force the natural jí diǎn (third-tone sandhi)
+
+- id: xianzai
+  hanzi: 现在
+  pinyin: xiànzài
+  german: jetzt
+  kind: word
+  level: 1
+  source: handedict
+
+- id: dian-oclock
+  hanzi: 点
+  pinyin: diǎn
+  german: Uhr (bei der Uhrzeit)
+  kind: word
+  level: 1
+  source: handedict
+
+- id: zaoshang
+  hanzi: 早上
+  pinyin: zǎoshang
+  german: Morgen, morgens
+  kind: word
+  level: 1
+  source: handedict
+  phonemes: ʦau↓ʂaŋ   # Kokoro gives 上 a fourth tone; it is neutral
+
+- id: yike
+  hanzi: 一刻
+  pinyin: yíkè
+  german: Viertelstunde
+  kind: word
+  level: travel
+  source: handedict
+  phonemes: i↗kʰɤ↘   # Kokoro reads yī kè; force the spoken yí kè
+
+- id: fen-minute
+  hanzi: 分
+  pinyin: fēn
+  german: Minute (bei der Uhrzeit)
+  kind: word
+  level: 1
+  source: handedict
+
+- id: hai-still
+  hanzi: 还
+  pinyin: hái
+  german: noch
+  kind: word
+  level: 1
+  source: handedict
+
+- id: xiaoshi
+  hanzi: 小时
+  pinyin: xiǎoshí
+  german: Stunde
+  kind: word
+  level: 1
+  source: handedict
+
+# Lesson 2 Morgens, mittags, abends
+- id: women
+  hanzi: 我们
+  pinyin: wǒmen
+  german: wir
+  kind: word
+  level: 1
+  source: handedict
+
+- id: jian-see
+  hanzi: 见
+  pinyin: jiàn
+  german: sich treffen, sehen
+  kind: word
+  level: 1
+  source: handedict
+
+- id: shangwu
+  hanzi: 上午
+  pinyin: shàngwǔ
+  german: Vormittag, vormittags
+  kind: word
+  level: 1
+  source: handedict
+
+- id: buxing
+  hanzi: 不行
+  pinyin: bù xíng
+  german: Das geht nicht.
+  kind: phrase
+  level: 2
+  source: handedict
+
+- id: zhongwu
+  hanzi: 中午
+  pinyin: zhōngwǔ
+  german: Mittag, mittags
+  kind: word
+  level: 1
+  source: handedict
+
+- id: xiawu
+  hanzi: 下午
+  pinyin: xiàwǔ
+  german: Nachmittag, nachmittags
+  kind: word
+  level: 1
+  source: handedict
+
+- id: wanshang
+  hanzi: 晚上
+  pinyin: wǎnshang
+  german: Abend, abends
+  kind: word
+  level: 1
+  source: handedict
+  phonemes: wa↓nʂaŋ   # Kokoro gives 上 a fourth tone; it is neutral
+
+- id: dui
+  hanzi: 对
+  pinyin: duì
+  german: richtig, genau
+  kind: word
+  level: 1
+  source: handedict
+
+# Lesson 3 Heute, morgen, gestern
+- id: jintian
+  hanzi: 今天
+  pinyin: jīntiān
+  german: heute
+  kind: word
+  level: 1
+  source: handedict
+
+- id: mang
+  hanzi: 忙
+  pinyin: máng
+  german: beschäftigt, viel zu tun haben
+  kind: word
+  level: 1
+  source: handedict
+
+- id: zuotian
+  hanzi: 昨天
+  pinyin: zuótiān
+  german: gestern
+  kind: word
+  level: 1
+  source: handedict
+
+- id: mingtian
+  hanzi: 明天
+  pinyin: míngtiān
+  german: morgen
+  kind: word
+  level: 1
+  source: handedict
+
+- id: shijian
+  hanzi: 时间
+  pinyin: shíjiān
+  german: Zeit
+  kind: word
+  level: 1
+  source: handedict
+
+- id: shenmeshihou
+  hanzi: 什么时候
+  pinyin: shénme shíhou
+  german: wann
+  kind: phrase
+  level: travel
+  source: handedict
+  phonemes: ʂə↗nmɤ ʂɨ↗xou   # Kokoro reads shíhòu; 候 is neutral
+
+- id: meiwenti
+  hanzi: 没问题
+  pinyin: méi wèntí
+  german: Kein Problem!
+  kind: phrase
+  level: travel
+  source: handedict
+
+- id: mingtianjian
+  hanzi: 明天见
+  pinyin: míngtiān jiàn
+  german: Bis morgen!
+  kind: phrase
+  level: travel
+  source: handedict
+
+# Lesson 4 Welcher Tag ist heute?
+- id: zai-at
+  hanzi: 在
+  pinyin: zài
+  german: sein (an einem Ort), in
+  kind: word
+  level: 1
+  source: handedict
+
+- id: tian-day
+  hanzi: 天
+  pinyin: tiān
+  german: Tag
+  kind: word
+  level: 1
+  source: handedict
+
+- id: xiagexingqi
+  hanzi: 下个星期
+  pinyin: xià gè xīngqī
+  german: nächste Woche
+  kind: phrase
+  level: travel
+  source: handedict
+
+- id: zhoumo
+  hanzi: 周末
+  pinyin: zhōumò
+  german: Wochenende
+  kind: word
+  level: 2
+  source: handedict
+
+- id: meitian
+  hanzi: 每天
+  pinyin: měitiān
+  german: jeden Tag
+  kind: word
+  level: travel
+  source: handedict
+
+- id: dou
+  hanzi: 都
+  pinyin: dōu
+  german: alle, immer (verstärkt)
+  kind: word
+  level: 1
+  source: handedict
+
+- id: jintianxingqiji
+  hanzi: 今天星期几
+  pinyin: jīntiān xīngqī jǐ
+  german: Welcher Wochentag ist heute?
+  kind: phrase
+  level: travel
+  source: wikivoyage
+
+- id: xingqi
+  hanzi: 星期
+  pinyin: xīngqī
+  german: Woche; (mit Zahl) Wochentag
+  kind: word
+  level: 1
+  source: handedict
+
+# Lesson 5 Wann habt ihr geöffnet?
+- id: zheli
+  hanzi: 这里
+  pinyin: zhèlǐ
+  german: hier
+  kind: word
+  level: 1
+  source: handedict
+
+- id: jidiankaimen
+  hanzi: 几点开门
+  pinyin: jǐ diǎn kāimén
+  german: Wann macht ihr auf?
+  kind: phrase
+  level: travel
+  source: wikivoyage
+  phonemes: ʨi↗tjɛ↓n kʰai→mə↗n   # Kokoro reads ʨi↓tjɛ↓n; force the natural jí diǎn (third-tone sandhi)
+
+- id: kaimen
+  hanzi: 开门
+  pinyin: kāimén
+  german: öffnen, geöffnet haben
+  kind: word
+  level: travel
+  source: handedict
+
+- id: jintianjihao
+  hanzi: 今天几号
+  pinyin: jīntiān jǐ hào
+  german: Welches Datum ist heute?
+  kind: phrase
+  level: travel
+  source: handedict
+
+- id: yue-month
+  hanzi: 月
+  pinyin: yuè
+  german: Monat
+  kind: word
+  level: 1
+  source: handedict
+
+- id: hao-date
+  hanzi: 号
+  pinyin: hào
+  german: (beim Datum) Tag; Nummer
+  kind: word
+  level: 1
+  source: handedict
+
+- id: guanmen
+  hanzi: 关门
+  pinyin: guānmén
+  german: schließen, zumachen
+  kind: word
+  level: travel
+  source: handedict
+
+- id: dao-until
+  hanzi: 到
+  pinyin: dào
+  german: bis; ankommen
+  kind: word
+  level: 1
+  source: handedict

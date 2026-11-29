@@ -1,0 +1,68 @@
+id: time-5
+unit: time
+order: 5
+title: Wann habt ihr geöffnet?
+
+# Vor einem Teehaus am Feiertag
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 你好！这里几点开门？
+    pinyin: nǐ hǎo! zhèlǐ jǐ diǎn kāimén?
+    german: Hallo! Wann macht ihr hier auf?
+    items: [zheli, jidiankaimen]
+  - speaker: Mitarbeiterin
+    hanzi: 今天不开门。
+    pinyin: jīntiān bù kāimén.
+    german: Heute haben wir geschlossen.
+    items: [kaimen]
+  - speaker: Du
+    learner: true
+    hanzi: 今天几号？
+    pinyin: jīntiān jǐ hào?
+    german: Welches Datum ist heute?
+    items: [jintianjihao]
+  - speaker: Mitarbeiterin
+    hanzi: 今天五月一号。我们五月三号开门。
+    pinyin: jīntiān wǔ yuè yī hào. wǒmen wǔ yuè sān hào kāimén.
+    german: Heute ist der erste Mai. Wir machen am dritten Mai wieder auf.
+    items: [yue-month, hao-date]
+  - speaker: Du
+    learner: true
+    hanzi: 五月三号几点开门？
+    pinyin: wǔ yuè sān hào jǐ diǎn kāimén?
+    german: Und um wie viel Uhr am dritten Mai?
+  - speaker: Mitarbeiterin
+    hanzi: 上午九点开门，晚上十点关门。
+    pinyin: shàngwǔ jiǔ diǎn kāimén, wǎnshang shí diǎn guānmén.
+    german: Um neun Uhr vormittags machen wir auf, um zehn Uhr abends zu.
+    items: [guanmen]
+  - speaker: Du
+    learner: true
+    hanzi: 九点到十点。好，谢谢！
+    pinyin: jiǔ diǎn dào shí diǎn. hǎo, xièxie!
+    german: Von neun bis zehn. Gut, danke!
+    items: [dao-until]
+  - speaker: Mitarbeiterin
+    hanzi: 不客气！五月三号见！
+    pinyin: bú kèqi! wǔ yuè sān hào jiàn!
+    german: Gern geschehen! Bis zum dritten Mai!
+
+newItems: [zheli, jidiankaimen, kaimen, jintianjihao, yue-month, hao-date, guanmen, dao-until]
+
+sentences:
+  - id: when-open-here
+    items: [zheli, jidiankaimen]
+    german: Wann macht ihr hier auf?
+  - id: what-date
+    items: [qingwen, jintianjihao]
+    german: Entschuldigung, welches Datum ist heute?
+  - id: first-of-may
+    items: [jintian, wu-five, yue-month, yi-one, hao-date]
+    german: Heute ist der erste Mai.
+  - id: nine-to-five
+    items: [jiu-nine, dian-oclock, dao-until, wu-five, dian-oclock]
+    german: Von neun bis fünf Uhr.
+  - id: closes-at-six
+    items: [wanshang, liu-six, dian-oclock, guanmen]
+    german: Um sechs Uhr abends wird geschlossen.

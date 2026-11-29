@@ -1,0 +1,68 @@
+id: time-2
+unit: time
+order: 2
+title: Morgens, mittags, abends
+
+# Am Telefon: ein Treffen mit Wang Li ausmachen
+scene:
+  - speaker: Wang Li
+    hanzi: 我们几点见？
+    pinyin: wǒmen jǐ diǎn jiàn?
+    german: Wann treffen wir uns?
+    items: [women, jian-see]
+  - speaker: Du
+    learner: true
+    hanzi: 上午十点，可以吗？
+    pinyin: shàngwǔ shí diǎn, kěyǐ ma?
+    german: Um zehn Uhr vormittags, geht das?
+    items: [shangwu]
+  - speaker: Wang Li
+    hanzi: 上午不行。中午呢？
+    pinyin: shàngwǔ bù xíng. zhōngwǔ ne?
+    german: Vormittags geht es nicht. Und mittags?
+    items: [buxing, zhongwu]
+  - speaker: Du
+    learner: true
+    hanzi: 中午我不行。下午三点呢？
+    pinyin: zhōngwǔ wǒ bù xíng. xiàwǔ sān diǎn ne?
+    german: Mittags kann ich nicht. Und um drei Uhr nachmittags?
+    items: [xiawu]
+  - speaker: Wang Li
+    hanzi: 下午不行，晚上可以。
+    pinyin: xiàwǔ bù xíng, wǎnshang kěyǐ.
+    german: Nachmittags geht es nicht, abends schon.
+    items: [wanshang]
+  - speaker: Du
+    learner: true
+    hanzi: 晚上七点半？
+    pinyin: wǎnshang qī diǎn bàn?
+    german: Um halb acht abends?
+  - speaker: Wang Li
+    hanzi: 对！晚上七点半见！
+    pinyin: duì! wǎnshang qī diǎn bàn jiàn!
+    german: Genau! Dann bis halb acht!
+    items: [dui]
+  - speaker: Du
+    learner: true
+    hanzi: 好，再见！
+    pinyin: hǎo, zàijiàn!
+    german: Gut, tschüss!
+
+newItems: [women, jian-see, shangwu, buxing, zhongwu, xiawu, wanshang, dui]
+
+sentences:
+  - id: when-meet
+    items: [women, ji-how-many, dian-oclock, jian-see]
+    german: Wann treffen wir uns?
+  - id: afternoon-no
+    items: [xiawu, buxing]
+    german: Nachmittags geht es nicht.
+  - id: noon-ok
+    items: [zhongwu, keyi, ma]
+    german: Geht es mittags?
+  - id: see-you-at-eight
+    items: [wanshang, ba-eight, dian-oclock, jian-see]
+    german: Bis um acht Uhr abends!
+  - id: ten-in-the-morning
+    items: [shangwu, shi-ten, dian-oclock]
+    german: Um zehn Uhr vormittags.

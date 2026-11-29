@@ -26,6 +26,11 @@ units:
     order: 2
     title: Zahlen & Preise
 
+  - id: time
+    stage: 1
+    order: 3
+    title: Zeit & Datum
+
   - id: food-drink
     stage: 1
     order: 4

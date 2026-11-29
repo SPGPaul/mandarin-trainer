@@ -1,0 +1,63 @@
+id: time-4
+unit: time
+order: 4
+title: Welcher Tag ist heute?
+
+# Im Taxi plaudert der Fahrer mit dir
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 请问，今天星期几？
+    pinyin: qǐngwèn, jīntiān xīngqī jǐ?
+    german: Entschuldigung, welcher Wochentag ist heute?
+    items: [jintianxingqiji]
+  - speaker: Fahrer
+    hanzi: 今天星期四。你在上海几天？
+    pinyin: jīntiān xīngqīsì. nǐ zài Shànghǎi jǐ tiān?
+    german: Heute ist Donnerstag. Wie viele Tage bist du in Shanghai?
+    items: [xingqi, zai-at, tian-day]
+  - speaker: Du
+    learner: true
+    hanzi: 三天。
+    pinyin: sān tiān.
+    german: Drei Tage.
+  - speaker: Fahrer
+    hanzi: 下个星期你还在上海吗？
+    pinyin: xià gè xīngqī nǐ hái zài Shànghǎi ma?
+    german: Bist du nächste Woche noch in Shanghai?
+    items: [xiagexingqi]
+  - speaker: Du
+    learner: true
+    hanzi: 不，周末我在北京。
+    pinyin: bù, zhōumò wǒ zài Běijīng.
+    german: Nein, am Wochenende bin ich in Peking.
+    items: [zhoumo]
+  - speaker: Fahrer
+    hanzi: 你中文很好！
+    pinyin: nǐ Zhōngwén hěn hǎo!
+    german: Dein Chinesisch ist sehr gut!
+  - speaker: Du
+    learner: true
+    hanzi: 谢谢！我每天都说一点儿中文。
+    pinyin: xièxie! wǒ měitiān dōu shuō yìdiǎnr Zhōngwén.
+    german: Danke! Ich spreche jeden Tag ein bisschen Chinesisch.
+    items: [meitian, dou]
+
+newItems: [jintianxingqiji, xingqi, zai-at, tian-day, xiagexingqi, zhoumo, meitian, dou]
+
+sentences:
+  - id: today-monday
+    items: [jintian, xingqi, yi-one]
+    german: Heute ist Montag.
+  - id: weekend-shanghai
+    items: [zhoumo, wo, zai-at, shanghai]
+    german: Am Wochenende bin ich in Shanghai.
+  - id: next-week-beijing
+    items: [xiagexingqi, wo, zai-at, beijing]
+    german: Nächste Woche bin ich in Peking.
+  - id: seven-days-china
+    items: [wo, zai-at, zhongguo, qi-seven, tian-day]
+    german: Ich bin sieben Tage in China.
+  - id: busy-every-day
+    items: [wo, meitian, dou, hen, mang]
+    german: Ich habe jeden Tag viel zu tun.
