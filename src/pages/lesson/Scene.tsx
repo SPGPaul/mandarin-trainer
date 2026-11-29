@@ -29,7 +29,7 @@ export function Scene({ course, lesson }: { course: Course; lesson: Lesson }) {
                 }}
                 className={`rounded-2xl border border-line px-3 py-2 text-left text-2xl ${line.learner ? 'bg-accent/10' : 'bg-card'}`}
               >
-                <RubyText hanzi={line.hanzi} pinyin={line.pinyin} />
+                <RubyText hanzi={line.hanzi} pinyin={line.pinyin} items={line.items.map((id) => course.items[id])} />
                 <small className="mt-1 block text-sm text-mute">{revealed.has(i) ? line.german : '▶ antippen'}</small>
               </button>
               <div className="flex flex-wrap gap-1">

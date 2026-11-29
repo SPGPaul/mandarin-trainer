@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { course } from '../content/index.ts'
 import type { Course, Lesson } from '../content/types.ts'
-import { answer, current, next, progress, result, sandhiItem, startLesson, type Answer, type LessonResult, type LessonRun, type Step } from '../lesson/engine.ts'
+import { answer, current, fadedItems, next, progress, result, reveal, sandhiItem, startLesson, type Answer, type LessonResult, type LessonRun, type Step } from '../lesson/engine.ts'
 import { dueInCourse } from '../progress/due.ts'
 import { useProgress, type Finished, type SaveStatus } from '../progress/ProgressContext.tsx'
 import { useAudio } from '../audio/AudioContext.tsx'
 import { EndScreen } from './lesson/EndScreen.tsx'
+import { FadingProvider } from './lesson/Fading.tsx'
 import { ExerciseView, RolePlayView } from './lesson/ExerciseView.tsx'
 import { LearnView } from './lesson/LearnView.tsx'
 import { SandhiHint } from './lesson/SandhiHint.tsx'
@@ -116,6 +117,14 @@ export function PlaySession({ start, finish, endTitle, quitLabel }: PlaySessionP
   const sandhi = sandhiItem(course, lesson, step)
   const hint = sandhi !== undefined && !sandhiHintSeen() ? course.items[sandhi] : undefined
 
+  // Pinyin fades on Items the Learner knows well (unless turned off in Settings), until revealed.
+  const { progress: saved, settings } = useProgress()
+  const known = useMemo(() => (settings.pinyinFading ? fadedItems(saved.cards) : new Set<string>()), [settings.pinyinFading, saved.cards])
+  const fading = {
+    faded: (item: string) => known.has(item) && !run.revealed.includes(item),
+    reveal: (item: string) => setRun((r) => reveal(r, item)),
+  }
+
   const audio = useAudio()
   const advance = () => {
     if (hint) markSandhiHintSeen()
@@ -140,61 +149,63 @@ export function PlaySession({ start, finish, endTitle, quitLabel }: PlaySessionP
 
   const view = { course, lesson, onChange: setGiven, locked: feedback !== undefined }
   return (
-    <div className="pb-40">
-      <div className="mb-4 flex items-center gap-3">
-        <Link to="/" aria-label={quitLabel} className="text-xl text-mute">
-          ✕
-        </Link>
-        <div
-          role="progressbar"
-          aria-label="Fortschritt"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(progress(run) * 100)}
-          className="h-3 flex-1 overflow-hidden rounded-full bg-line"
+    <FadingProvider value={fading}>
+      <div className="pb-40">
+        <div className="mb-4 flex items-center gap-3">
+          <Link to="/" aria-label={quitLabel} className="text-xl text-mute">
+            ✕
+          </Link>
+          <div
+            role="progressbar"
+            aria-label="Fortschritt"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(progress(run) * 100)}
+            className="h-3 flex-1 overflow-hidden rounded-full bg-line"
+          >
+            <div className="h-full bg-accent transition-[width]" style={{ width: `${progress(run) * 100}%` }} />
+          </div>
+        </div>
+
+        {/* A new key per step resets the views' own selection state. */}
+        <div key={`${run.index}/${run.steps.length}`}>
+          {hint && <SandhiHint item={hint} />}
+          {step.type === 'scene' && <Scene course={course} lesson={lesson} />}
+          {step.type === 'learn' && <LearnView card={step.card} course={course} />}
+          {step.type === 'exercise' && (
+            <>
+              {step.retry && <p className="mb-1 text-xs font-bold text-mute">Noch einmal</p>}
+              <ExerciseView {...view} exercise={step.exercise} />
+            </>
+          )}
+          {step.type === 'role-play' && <RolePlayView {...view} turn={step.turn} />}
+        </div>
+
+        <footer
+          className={`fixed inset-x-0 bottom-0 z-10 border-t border-line px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] ${
+            feedback === undefined ? 'bg-bg' : feedback.correct ? 'bg-[color-mix(in_srgb,var(--color-ok)_15%,var(--color-bg))]' : 'bg-[color-mix(in_srgb,var(--color-bad)_15%,var(--color-bg))]'
+          }`}
         >
-          <div className="h-full bg-accent transition-[width]" style={{ width: `${progress(run) * 100}%` }} />
-        </div>
+          <div className="mx-auto max-w-md">
+            {feedback && (
+              <div role="status" className="mb-2">
+                <p className={`font-bold ${feedback.correct ? 'text-ok' : 'text-bad'}`}>{feedback.correct ? 'Richtig!' : 'Nicht ganz.'}</p>
+                {feedback.solution && <p lang="zh-CN">Lösung: {feedback.solution}</p>}
+              </div>
+            )}
+            {step.type === 'scene' ? (
+              <Cta onClick={advance}>Jetzt üben</Cta>
+            ) : feedback || step.type === 'learn' ? (
+              <Cta onClick={advance}>Weiter</Cta>
+            ) : (
+              <Cta onClick={check} disabled={!given}>
+                Prüfen
+              </Cta>
+            )}
+          </div>
+        </footer>
       </div>
-
-      {/* A new key per step resets the views' own selection state. */}
-      <div key={`${run.index}/${run.steps.length}`}>
-        {hint && <SandhiHint item={hint} />}
-        {step.type === 'scene' && <Scene course={course} lesson={lesson} />}
-        {step.type === 'learn' && <LearnView card={step.card} course={course} />}
-        {step.type === 'exercise' && (
-          <>
-            {step.retry && <p className="mb-1 text-xs font-bold text-mute">Noch einmal</p>}
-            <ExerciseView {...view} exercise={step.exercise} />
-          </>
-        )}
-        {step.type === 'role-play' && <RolePlayView {...view} turn={step.turn} />}
-      </div>
-
-      <footer
-        className={`fixed inset-x-0 bottom-0 z-10 border-t border-line px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] ${
-          feedback === undefined ? 'bg-bg' : feedback.correct ? 'bg-[color-mix(in_srgb,var(--color-ok)_15%,var(--color-bg))]' : 'bg-[color-mix(in_srgb,var(--color-bad)_15%,var(--color-bg))]'
-        }`}
-      >
-        <div className="mx-auto max-w-md">
-          {feedback && (
-            <div role="status" className="mb-2">
-              <p className={`font-bold ${feedback.correct ? 'text-ok' : 'text-bad'}`}>{feedback.correct ? 'Richtig!' : 'Nicht ganz.'}</p>
-              {feedback.solution && <p lang="zh-CN">Lösung: {feedback.solution}</p>}
-            </div>
-          )}
-          {step.type === 'scene' ? (
-            <Cta onClick={advance}>Jetzt üben</Cta>
-          ) : feedback || step.type === 'learn' ? (
-            <Cta onClick={advance}>Weiter</Cta>
-          ) : (
-            <Cta onClick={check} disabled={!given}>
-              Prüfen
-            </Cta>
-          )}
-        </div>
-      </footer>
-    </div>
+    </FadingProvider>
   )
 }
 

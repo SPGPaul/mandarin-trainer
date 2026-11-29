@@ -41,6 +41,14 @@ export interface Progress {
   xp: XpEvent[]
 }
 
+/** The logged-in Learner's own settings. */
+export interface Settings {
+  /** Pinyin fades on Items the Learner knows well. On unless the Learner turned it off. */
+  pinyinFading: boolean
+}
+
+export const DEFAULT_SETTINGS: Settings = { pinyinFading: true }
+
 /**
  * What one Learner may see about another: XP per study day, nothing else. The Leaderboard derives
  * weekly XP, total XP and the Streak from it.
@@ -63,6 +71,10 @@ export interface Backend {
   loadProgress(): Promise<Progress>
   /** Applies the whole batch or nothing; rejects on failure. A batch already saved is ignored. */
   saveSession(batch: SessionBatch): Promise<void>
+  /** The logged-in Learner's settings (the defaults until they change one). Rejects on failure. */
+  loadSettings(): Promise<Settings>
+  /** Stores the logged-in Learner's settings. Rejects on failure. */
+  saveSettings(settings: Settings): Promise<void>
   /** Every Learner (the logged-in one included) with their XP per study day. Rejects on failure. */
   loadLeaderboard(): Promise<LeaderboardEntry[]>
 }

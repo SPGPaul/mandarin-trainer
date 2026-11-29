@@ -1,6 +1,7 @@
 // The Lesson engine: pure and UI-independent. It turns a Lesson into its steps
 // (Scene → cards to learn from → Exercises → missed Exercises once → Role-play), takes answers, and grades the session.
 import type { Course, Item, Lesson, PinnedExercise, SceneLine } from '../content/types.ts'
+import type { CardState } from '../progress/scheduler.ts'
 import { drillSyllable, drillSyllables, markTone, thirdTonesMeet, type DrillSyllable, type Tone } from './pinyin.ts'
 
 export type Exercise =
@@ -64,6 +65,8 @@ export interface LessonRun {
   redo: boolean
   /** Step index → how its answer went. */
   outcomes: Record<number, Outcome>
+  /** Items whose faded Pinyin the Learner revealed: a hint, so they are graded Hard at best. */
+  revealed: string[]
 }
 
 export interface StartOptions {
@@ -265,7 +268,7 @@ export function startLesson(course: Course, lessonId: string, options: StartOpti
     ...practice(lesson, course, options.review ?? [], random).map((exercise) => ({ type: 'exercise', exercise, retry: false }) as const),
     ...rolePlay(lesson.scene, random).map((turn) => ({ type: 'role-play', turn }) as const),
   ]
-  return { lesson, steps, index: 0, review: false, redo: options.redo ?? false, outcomes: {} }
+  return { lesson, steps, index: 0, review: false, redo: options.redo ?? false, outcomes: {}, revealed: [] }
 }
 
 /**
@@ -291,7 +294,7 @@ export function startReview(course: Course, due: string[], options: Pick<StartOp
   const matchItems = shuffle(items, random).slice(0, MATCH_PAIRS)
   if (matchItems.length >= 2) exercises.push({ kind: 'match', items: matchItems })
   const steps: Step[] = exercises.map((exercise) => ({ type: 'exercise', exercise, retry: false }))
-  return { lesson, steps, index: 0, review: true, redo: false, outcomes: {} }
+  return { lesson, steps, index: 0, review: true, redo: false, outcomes: {}, revealed: [] }
 }
 
 export function current(run: LessonRun): Step {
@@ -347,6 +350,11 @@ export function answer(run: LessonRun, given: Answer, meta: AnswerMeta): { run: 
   return { run: { ...run, steps, outcomes: { ...run.outcomes, [run.index]: outcome } }, correct }
 }
 
+/** The Learner tapped an Item's faded Pinyin to see it, on any step: a hint for that Item. */
+export function reveal(run: LessonRun, item: string): LessonRun {
+  return run.revealed.includes(item) ? run : { ...run, revealed: [...run.revealed, item] }
+}
+
 export interface LessonResult {
   /** One grade per practised Item: Again = any mistake, Hard = hint used or slow, Good = clean. */
   grades: Record<string, Grade>
@@ -382,6 +390,7 @@ export function result(run: LessonRun): LessonResult {
     const grade: Grade = !outcome.correct ? 'again' : outcome.hint || outcome.ms > SLOW_MS ? 'hard' : 'good'
     for (const id of stepItems(run.steps[Number(index)])) grades[id] = worse(grades[id], grade)
   }
+  for (const id of run.revealed) if (grades[id]) grades[id] = worse(grades[id], 'hard')
   return { grades, mistakes, xp: run.review ? 0 : lessonXp(run.redo, mistakes) }
 }
 
@@ -400,4 +409,20 @@ export function sandhiItem(course: Course, lesson: Lesson, step: Step): string |
 /** How far through the Lesson the Learner is, 0 to 1. */
 export function progress(run: LessonRun): number {
   return run.steps.length === 0 ? 1 : run.index / run.steps.length
+}
+
+/**
+ * Pinyin fades once an Item's card is in review and stable for this many days (FSRS stability).
+ * With clean answers that is the first Lesson plus 2 reviews (the 10-minute step and the one
+ * 2 days later); a mistake lowers the stability, and the Pinyin shows again until 3 clean reviews.
+ */
+export const FADE_STABILITY_DAYS = 10
+
+/** The Items whose Pinyin fades: the Learner knows them well. */
+export function fadedItems(cards: Record<string, CardState>): Set<string> {
+  return new Set(
+    Object.values(cards)
+      .filter((card) => card.state === 'review' && card.stability >= FADE_STABILITY_DAYS)
+      .map((card) => card.item),
+  )
 }

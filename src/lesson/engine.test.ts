@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Course, Item, Lesson } from '../content/types.ts'
-import { answer, current, next, progress, result, REVIEW_IN_LESSON, REVIEW_SIZE, sandhiItem, startLesson, startReview, type Answer, type Exercise, type LessonRun, type Step } from './engine.ts'
+import { answer, current, FADE_STABILITY_DAYS, fadedItems, next, progress, result, reveal, REVIEW_IN_LESSON, REVIEW_SIZE, sandhiItem, startLesson, startReview, type Answer, type Exercise, type Grade, type LessonRun, type Step } from './engine.ts'
+import { scheduleSession, type CardState } from '../progress/scheduler.ts'
 
 // A copy of the Unit 4 sample Lesson, so content edits don't move these tests.
 const ITEMS: Item[] = [
@@ -589,5 +590,77 @@ describe('learning before practice', () => {
     expect(() => answer(run, { choice: 'shui' }, { ms: 1000 })).toThrow()
     run = toFirstExercise(run)
     expect(result(run).grades).toEqual({})
+  })
+})
+
+describe('Pinyin fading', () => {
+  const LEARNT = new Date('2026-12-01T10:00:00.000Z')
+  /** The card after the Item's first Lesson and then one session per grade, each when it fell due. */
+  function cardAfter(...grades: Grade[]): CardState {
+    let card = scheduleSession({}, { shui: 'good' }, LEARNT).cards[0]
+    for (const grade of grades) card = scheduleSession({ shui: card }, { shui: grade }, new Date(card.due)).cards[0]
+    return card
+  }
+  const faded = (card: CardState) => fadedItems({ shui: card }).has('shui')
+
+  // The first 'good' is the 10-minute learning step; the next falls due 2 days later.
+  it(`fades once the card is stable for ${FADE_STABILITY_DAYS} days: after the first Lesson and 2 clean reviews`, () => {
+    expect(FADE_STABILITY_DAYS).toBe(10)
+    expect(faded(cardAfter())).toBe(false)
+    expect(faded(cardAfter('good'))).toBe(false)
+    expect(faded(cardAfter('good', 'good'))).toBe(true)
+  })
+
+  it('stays shown while the Learner only manages Hard', () => {
+    expect(faded(cardAfter('hard', 'hard', 'hard'))).toBe(false)
+  })
+
+  it('shows the Pinyin again after a mistake, until 3 clean reviews make the card stable again', () => {
+    expect(faded(cardAfter('good', 'good', 'again'))).toBe(false)
+    expect(faded(cardAfter('good', 'good', 'again', 'good', 'good'))).toBe(false)
+    expect(faded(cardAfter('good', 'good', 'again', 'good', 'good', 'good'))).toBe(true)
+  })
+
+  it('fades nothing without a card', () => {
+    expect(fadedItems({}).size).toBe(0)
+  })
+})
+
+describe('revealing faded Pinyin', () => {
+  it('grades the revealed Item Hard and leaves the other Items of the step alone', () => {
+    let run = toFirstExercise(start())
+    const step = current(run) as Extract<Step, { type: 'exercise' }>
+    const other = LESSON.newItems.find((id) => !step.exercise.items.includes(id))!
+    run = reveal(run, other)
+    const grades = result(play(run).run).grades
+
+    expect(grades[other]).toBe('hard')
+    for (const id of step.exercise.items) expect(grades[id]).toBe('good')
+    expect(Object.values(grades).filter((g) => g === 'hard')).toHaveLength(1)
+  })
+
+  it('keeps a mistake Again', () => {
+    const run = reveal(start(), 'shui')
+    const { run: played } = play(run, { miss: (step) => step.type === 'exercise' && !step.retry && step.exercise.items.includes('shui') })
+
+    expect(result(played).grades.shui).toBe('again')
+  })
+
+  it('counts on a learning card, before the Item is asked', () => {
+    let run = next(start())
+    expect(current(run)).toMatchObject({ type: 'learn', card: { kind: 'item', item: LESSON.newItems[0] } })
+    run = reveal(run, LESSON.newItems[0])
+
+    expect(result(play(run).run).grades[LESSON.newItems[0]]).toBe('hard')
+  })
+
+  it('counts in a review session', () => {
+    const run = reveal(review(['qian', 'nihao']), 'nihao')
+
+    expect(result(play(run).run).grades).toEqual({ qian: 'good', nihao: 'hard' })
+  })
+
+  it('grades nothing for an Item the session does not practise', () => {
+    expect(result(play(reveal(review(['qian']), 'nihao')).run).grades).toEqual({ qian: 'good' })
   })
 })

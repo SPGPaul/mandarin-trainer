@@ -1,7 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
-import type { Backend, Progress, SessionBatch } from '../backend/types.ts'
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { DEFAULT_SETTINGS, type Backend, type Progress, type SessionBatch, type Settings } from '../backend/types.ts'
 import type { LessonResult } from '../lesson/engine.ts'
-import { sessionBatch, syncSession, type SessionInput, type SyncOptions } from './sync.ts'
+import { retrying, sessionBatch, syncSession, type SessionInput, type SyncOptions } from './sync.ts'
 
 export type SaveStatus = 'saving' | 'saved'
 
@@ -16,6 +16,11 @@ interface ProgressState {
   finishLesson(lessonId: string, result: LessonResult, redo: boolean): Finished
   /** The same for a finished review session. */
   finishReview(result: LessonResult): Finished
+  /** The Learner's settings: the defaults until they have loaded. */
+  settings: Settings
+  settingsLoaded: boolean
+  /** Changes the settings at once and saves them in the background, retrying until it succeeds. */
+  changeSettings(change: Partial<Settings>): Promise<void>
 }
 
 export interface Finished {
@@ -28,31 +33,58 @@ const ProgressContext = createContext<ProgressState | null>(null)
 
 const newId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`
 
-/** Holds the logged-in Learner's progress. Mount it only for a logged-in Learner. */
+/** Loads with backoff until it succeeds, or gives up once `active()` turns false. */
+async function loadRetrying<T>(load: () => Promise<T>, active: () => boolean, onError: () => void): Promise<T | undefined> {
+  for (let delay = 1000; active(); delay = Math.min(delay * 2, 30_000)) {
+    try {
+      return await load()
+    } catch (error) {
+      console.error('Loading failed; retrying', error)
+      if (active()) onError()
+      await new Promise((r) => setTimeout(r, delay))
+    }
+  }
+  return undefined
+}
+
+/** Holds the logged-in Learner's progress and settings. Mount it only for a logged-in Learner. */
 export function ProgressProvider({ backend, sync, children }: { backend: Backend; sync?: SyncOptions; children: ReactNode }) {
   const [status, setStatus] = useState<ProgressState['status']>('loading')
   const [progress, setProgress] = useState<Progress>(EMPTY)
 
+  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS)
+  const [settingsLoaded, setSettingsLoaded] = useState(false)
+  const settingsVersion = useRef(0)
+
   useEffect(() => {
     let active = true
-    const load = async (delay: number): Promise<void> => {
-      try {
-        const loaded = await backend.loadProgress()
-        if (!active) return
-        setProgress(loaded)
-        setStatus('ready')
-      } catch (error) {
-        console.error('Loading progress failed; retrying', error)
-        if (active) setStatus('error')
-        await new Promise((r) => setTimeout(r, delay))
-        if (active) return load(Math.min(delay * 2, 30_000))
-      }
-    }
-    load(1000)
+    const isActive = () => active
+    void loadRetrying(() => backend.loadProgress(), isActive, () => setStatus('error')).then((loaded) => {
+      if (!loaded || !active) return
+      setProgress(loaded)
+      setStatus('ready')
+    })
+    // Settings load on their own: until they do, fading stays on and nothing else waits for them.
+    void loadRetrying(() => backend.loadSettings(), isActive, () => {}).then((loaded) => {
+      if (!loaded || !active) return
+      setSettings(loaded)
+      setSettingsLoaded(true)
+    })
     return () => {
       active = false
     }
   }, [backend])
+
+  const changeSettings = useCallback(
+    (change: Partial<Settings>) => {
+      const next = { ...settings, ...change }
+      setSettings(next)
+      const version = ++settingsVersion.current
+      // A newer change replaces an older one that is still being retried.
+      return retrying(() => backend.saveSettings(next), sync, () => version !== settingsVersion.current)
+    },
+    [backend, settings, sync],
+  )
 
   const finish = useCallback(
     (input: Omit<SessionInput, 'id' | 'cards' | 'xp' | 'now'>): Finished => {
@@ -73,7 +105,7 @@ export function ProgressProvider({ backend, sync, children }: { backend: Backend
   )
   const finishReview = useCallback((result: LessonResult) => finish({ kind: 'review', result, redo: false }), [finish])
 
-  return <ProgressContext.Provider value={{ status, progress, finishLesson, finishReview }}>{children}</ProgressContext.Provider>
+  return <ProgressContext.Provider value={{ status, progress, finishLesson, finishReview, settings, settingsLoaded, changeSettings }}>{children}</ProgressContext.Provider>
 }
 
 export function useProgress(): ProgressState {

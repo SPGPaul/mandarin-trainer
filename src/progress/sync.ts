@@ -15,16 +15,24 @@ export interface SyncOptions {
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 
-export async function syncSession(backend: Backend, batch: SessionBatch, options: SyncOptions = {}): Promise<void> {
+/**
+ * Runs `attempt` until it succeeds, with backoff of 1 s, doubling, capped at 30 s. It gives up
+ * quietly once `stale()` says a newer write has taken its place.
+ */
+export async function retrying(attempt: () => Promise<void>, options: SyncOptions = {}, stale: () => boolean = () => false): Promise<void> {
   const wait = options.wait ?? sleep
-  for (let delay = FIRST_DELAY_MS; ; delay = Math.min(delay * 2, MAX_DELAY_MS)) {
+  for (let delay = FIRST_DELAY_MS; !stale(); delay = Math.min(delay * 2, MAX_DELAY_MS)) {
     try {
-      await backend.saveSession(batch)
+      await attempt()
       return
     } catch {
       await wait(delay)
     }
   }
+}
+
+export function syncSession(backend: Backend, batch: SessionBatch, options: SyncOptions = {}): Promise<void> {
+  return retrying(() => backend.saveSession(batch), options)
 }
 
 /** XP for reviewing one due Item: once per Item and study day. */

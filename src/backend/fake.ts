@@ -1,5 +1,5 @@
 import { dailyXp } from '../progress/rules.ts'
-import type { Backend, Learner, Progress, SessionBatch, XpEvent } from './types.ts'
+import { DEFAULT_SETTINGS, type Backend, type Learner, type Progress, type SessionBatch, type Settings, type XpEvent } from './types.ts'
 import { normaliseUsername } from './username.ts'
 
 export interface FakeUser {
@@ -15,6 +15,8 @@ interface FakeOptions {
   failingLoads?: number
   /** Fail this many saves before they reach the server, then save normally. */
   failingSaves?: number
+  /** Fail this many settings saves, then save normally. */
+  failingSettingsSaves?: number
   /** Persist the session and progress in this storage (the e2e build uses localStorage so reloads keep them). */
   storage?: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
   /** XP events each Learner (by username) already has, e.g. for the Leaderboard. */
@@ -31,6 +33,7 @@ interface Rows {
   reviews: SessionBatch['reviews']
   xp: Progress['xp']
   completions: { session: string; lessonId: string; completedAt: string }[]
+  settings?: Settings
 }
 
 const emptyRows = (): Rows => ({ sessions: [], cards: {}, reviews: [], xp: [], completions: [] })
@@ -43,6 +46,7 @@ export function createFakeBackend(users: FakeUser[], options: FakeOptions = {}):
   let session: string | null = options.storage?.getItem(SESSION_KEY) ?? null
   let failingSaves = options.failingSaves ?? 0
   let failingLoads = options.failingLoads ?? 0
+  let failingSettingsSaves = options.failingSettingsSaves ?? 0
   const rows = new Map<string, Rows>()
 
   function rowsOf(username: string): Rows {
@@ -106,6 +110,21 @@ export function createFakeBackend(users: FakeUser[], options: FakeOptions = {}):
       if (batch.kind === 'lesson') next.completions.push({ session: batch.id, lessonId: batch.lessonId, completedAt: batch.completedAt })
       rows.set(username, next)
       options.storage?.setItem(progressKey(username), JSON.stringify(next))
+    },
+    async loadSettings() {
+      if (options.offline) throw new Error('network')
+      return { ...DEFAULT_SETTINGS, ...rowsOf(requireSession()).settings }
+    },
+    async saveSettings(settings) {
+      if (options.offline) throw new Error('network')
+      if (failingSettingsSaves > 0) {
+        failingSettingsSaves--
+        throw new Error('network')
+      }
+      const username = requireSession()
+      const r = rowsOf(username)
+      r.settings = { ...settings }
+      options.storage?.setItem(progressKey(username), JSON.stringify(r))
     },
     async loadLeaderboard() {
       if (options.offline) throw new Error('network')

@@ -1,6 +1,6 @@
 import { createClient, type User } from '@supabase/supabase-js'
 import type { CardState } from '../progress/scheduler.ts'
-import type { Backend, Learner, LeaderboardEntry, XpEvent } from './types.ts'
+import { DEFAULT_SETTINGS, type Backend, type Learner, type LeaderboardEntry, type XpEvent } from './types.ts'
 import { authEmailFor, normaliseUsername, usernameFromAuthEmail } from './username.ts'
 
 function toLearner(user: User): Learner {
@@ -49,6 +49,21 @@ export function createSupabaseBackend(url: string, publishableKey: string): Back
     },
     async saveSession(batch) {
       const { error } = await client.rpc('save_session', { batch })
+      if (error) throw error
+    },
+    // One row per Learner in learner_settings (supabase/migrations/20261129200000_learner_settings.sql);
+    // none yet means the defaults.
+    async loadSettings() {
+      const { data, error } = await client.from('learner_settings').select('pinyin_fading').maybeSingle()
+      if (error) throw error
+      return data ? { pinyinFading: data.pinyin_fading as boolean } : { ...DEFAULT_SETTINGS }
+    },
+    async saveSettings(settings) {
+      const { data } = await client.auth.getSession()
+      if (!data.session) throw new Error('not logged in')
+      const { error } = await client
+        .from('learner_settings')
+        .upsert({ learner_id: data.session.user.id, pinyin_fading: settings.pinyinFading, updated_at: new Date().toISOString() })
       if (error) throw error
     },
     // leaderboard() returns one row per Learner and study day (and one row with day null for a
