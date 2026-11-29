@@ -326,7 +326,46 @@
     "qi-ride": "521f26bc86a33d76.mp3",
     "zixingche": "fb77d9cf5606530a.mp3",
     "jiuzaiqianmian": "0242ddc023ff5f7f.mp3",
-    "ditu": "c56f4abe504b20b9.mp3"
+    "ditu": "c56f4abe504b20b9.mp3",
+    "wodinglefangjian": "eb9d250341fbb9c4.mp3",
+    "fangjian": "ab2f368a68f1fe4b.mp3",
+    "zhu-stay": "a56b2210979ea54b.mp3",
+    "wan-night": "653e6d8c06d455fb.mp3",
+    "yajin": "8f0087d83321d9a6.mp3",
+    "fangka": "57e23a37dfc4a991.mp3",
+    "lou-floor": "5636be50cb5d30fc.mp3",
+    "dianti": "5b56de3ad110ba0c.mp3",
+    "youfangjianma": "558ec7bcc47a6b08.mp3",
+    "danrenjian": "0b3e2aa3351aded1.mp3",
+    "man-full": "8a89220b9a9e82c1.mp3",
+    "shuangrenjian": "9741fd9c45504e3b.mp3",
+    "yiwanduoshaoqian": "26ae8f9d8cdd7541.mp3",
+    "hanzaocanma": "3c0e455dae5633c4.mp3",
+    "anjing": "d57b1c39be6d6411.mp3",
+    "ganjing": "0f2ae2598a244ba1.mp3",
+    "shangwang": "2f950ffd635e0624.mp3",
+    "mianfei": "3421dc8c26335d5a.mp3",
+    "lianbushang": "b1501cc5cd908cbb.mp3",
+    "wang-net": "ee8326b21d60f18e.mp3",
+    "man-slow": "d050fe998ab0ff6a.mp3",
+    "tiao": "2a180bbfc1b11a76.mp3",
+    "maojin": "bdd59b401eab2c51.mp3",
+    "kongtiao": "4137045032cf4b46.mp3",
+    "huaile": "3be4d62d5a29879f.mp3",
+    "meiyoureshui": "0f185043e132db6c.mp3",
+    "xizao": "1565c47a56a6e7d7.mp3",
+    "xiu-repair": "189aab0252c50554.mp3",
+    "taichaole": "363b7fe8afe4ca7d.mp3",
+    "nengbuneng": "1f8aea543834c29b.mp3",
+    "mendabukai": "744b04ed88e7d625.mp3",
+    "jidiantuifang": "09d3ce0790b28d57.mp3",
+    "tuifang": "e62a542fe55cf38b.mp3",
+    "dasao": "d371056d26410fba.mp3",
+    "jiaoxing": "549add21917af871.mp3",
+    "bang-help": "016724be08ce188c.mp3",
+    "jicunxingli": "49d8c708038e0221.mp3",
+    "tui-return": "c076bb7ff7663804.mp3",
+    "huanyingzailai": "0b16d317e1fb55a1.mp3"
   },
   "lines": {
     "hello-1": [
@@ -724,6 +763,54 @@
       "290806c2273ebd5e.mp3",
       "0176f3433d64585c.mp3",
       "7c34a025c3a9e381.mp3"
+    ],
+    "hotel-1": [
+      "91437dc37046ef00.mp3",
+      "66f8dc99eff55683.mp3",
+      "c2a06b836c18d6a0.mp3",
+      "b3641a8264c1d989.mp3",
+      "b45bba37ac3c2a70.mp3",
+      "aa67d19b2d83a2eb.mp3",
+      "88c4f60b46ad31cc.mp3",
+      "a6903956b73e51c4.mp3"
+    ],
+    "hotel-2": [
+      "da2cf518d73fd033.mp3",
+      "d7e22146ec228c30.mp3",
+      "4d4117f23dbd3fb0.mp3",
+      "767cbbda6c69cb27.mp3",
+      "97e0cb68f3873595.mp3",
+      "c7b79533fbde949b.mp3",
+      "bad6d803c884a59f.mp3"
+    ],
+    "hotel-3": [
+      "bc8ecc7c09db5b5a.mp3",
+      "3506121c112f37b9.mp3",
+      "3e46dacb409ae0eb.mp3",
+      "689631b864d1b2df.mp3",
+      "cea402ba0363ed67.mp3",
+      "e1a6b0705a742b80.mp3",
+      "d2fcb9297648d2ef.mp3",
+      "443a2912f9fdafc6.mp3"
+    ],
+    "hotel-4": [
+      "baa5b217da09ec45.mp3",
+      "82cefaf533ecfae8.mp3",
+      "c4f30440a43709cf.mp3",
+      "ca07b78c7b2bc48d.mp3",
+      "fc81621c36be7b69.mp3",
+      "4171ff6e39f3e0e1.mp3",
+      "7722436c7ea64a29.mp3"
+    ],
+    "hotel-5": [
+      "2cd82729306a7f36.mp3",
+      "67a14bc587fe4477.mp3",
+      "c75b303edc07aa32.mp3",
+      "820416126574118c.mp3",
+      "65b8ac402f08d853.mp3",
+      "8372cae2b7b94fc5.mp3",
+      "7bf0468ea91116f1.mp3",
+      "77ed63d8e0e9a9e3.mp3"
     ]
   },
   "sentences": {
@@ -995,6 +1082,39 @@
       "ride-bike": "e60957db7d4d6b9b.mp3",
       "metro-just-ahead": "3e058f796e080cdb.mp3",
       "lost": "9c4c856956270c9c.mp3"
+    },
+    "hotel-1": {
+      "stay-two-nights": "f0f3010613da8327.mp3",
+      "room-eighth-floor": "fe793491a8c3d9f1.mp3",
+      "lift-where": "7683fb9c9e221002.mp3",
+      "deposit-how-much": "7fe46e6cab99f5d1.mp3",
+      "card-not-working": "ff847a6ce1a89978.mp3"
+    },
+    "hotel-2": {
+      "want-single": "be5d038d36196b14.mp3",
+      "double-per-night": "1d69944616c105c7.mp3",
+      "room-quiet": "a3d77ef00beac2cf.mp3",
+      "toilet-clean": "ed2fd319163c29d5.mp3"
+    },
+    "hotel-3": {
+      "internet-free": "028e64a67bbb73c2.mp3",
+      "net-slow": "6db2e0d255399271.mp3",
+      "two-towels": "e86533388d5e6fb8.mp3",
+      "phone-no-connection": "aa7cbdcd584c1759.mp3"
+    },
+    "hotel-4": {
+      "aircon-broken": "3a096f2bb7ec56a1.mp3",
+      "card-broken": "f5bdf3b8d35972cd.mp3",
+      "no-hot-water-now": "789e675243b9834f.mp3",
+      "change-room": "18bb4a5987e5eec7.mp3",
+      "can-repair": "36c18970772ce54e.mp3"
+    },
+    "hotel-5": {
+      "checkout-tomorrow": "9e43ce44f7850a0c.mp3",
+      "want-checkout": "d6fc5d40a027a405.mp3",
+      "help-store-luggage": "8f888ca20140ce1b.mp3",
+      "clean-room": "f682de6fb9de9d80.mp3",
+      "wake-me-tomorrow": "5543893b7a35d94a.mp3"
     }
   },
   "syllables": {
@@ -1267,6 +1387,28 @@
     "jin4": "5f4e5aae09494f55.mp3",
     "qi2": "6a9d906e0d140f9f.mp3",
     "tu2": "0c1ae5f7ed4732a2.mp3",
+    "ding4": "b5bbcac0a9b811b4.mp3",
+    "fang2": "457494985d820a40.mp3",
+    "zhu4": "0fa57fc37e9c3191.mp3",
+    "lou2": "0b99f185cd8bb02d.mp3",
+    "ti1": "bde16cb2835dfe89.mp3",
+    "man3": "c282b1caf4d2a8cb.mp3",
+    "han2": "cdd3127ed99b70cc.mp3",
+    "can1": "38c0f5ffd03c7a45.mp3",
+    "jing4": "ac5fb9fe496d5e78.mp3",
+    "mian3": "dfafdda282646f35.mp3",
+    "fei4": "89c6b647f907bef0.mp3",
+    "lian2": "5d77ae5ec63b5782.mp3",
+    "mao2": "e933cd3be17a503e.mp3",
+    "kong1": "3d5908970a80a476.mp3",
+    "huai4": "83e2b06de1091cfe.mp3",
+    "xiu1": "4e39900ed128978f.mp3",
+    "chao3": "777881307a3fcfb2.mp3",
+    "tui4": "a4ec9b4c137154dc.mp3",
+    "xing3": "32f43da8a70d5bbf.mp3",
+    "bang1": "b9c7895cffebe18a.mp3",
+    "ji4": "6d901bbbfdc8dbe4.mp3",
+    "cun2": "c81e8fdbea177e5e.mp3",
     "ma1": "eb9172a1f2627ba8.mp3",
     "ma2": "fae2036acd6fa809.mp3",
     "ma4": "47aad196c117aa31.mp3",

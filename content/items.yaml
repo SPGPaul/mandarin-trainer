@@ -2729,3 +2729,327 @@
   kind: word
   level: 1
   source: handedict
+
+# Unit 7 Hotel
+# Lesson 1 Einchecken
+- id: wodinglefangjian
+  hanzi: 我订了房间
+  pinyin: wǒ dìngle fángjiān
+  german: Ich habe ein Zimmer gebucht.
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: fangjian
+  hanzi: 房间
+  pinyin: fángjiān
+  german: Zimmer
+  kind: word
+  level: 1
+  source: handedict
+
+- id: zhu-stay
+  hanzi: 住
+  pinyin: zhù
+  german: wohnen, übernachten
+  kind: word
+  level: 1
+  source: handedict
+
+- id: wan-night
+  hanzi: 晚
+  pinyin: wǎn
+  german: Abend, Nacht
+  kind: word
+  level: 1
+  source: handedict
+
+- id: yajin
+  hanzi: 押金
+  pinyin: yājīn
+  german: Kaution
+  kind: word
+  level: 5
+  source: handedict
+
+- id: fangka
+  hanzi: 房卡
+  pinyin: fángkǎ
+  german: Zimmerkarte
+  kind: phrase
+  level: travel
+  source: cc-cedict
+
+- id: lou-floor
+  hanzi: 楼
+  pinyin: lóu
+  german: Stock, Etage; Gebäude
+  kind: word
+  level: 1
+  source: handedict
+
+- id: dianti
+  hanzi: 电梯
+  pinyin: diàntī
+  german: Aufzug
+  kind: word
+  level: 4
+  source: handedict
+
+# Lesson 2 Gibt es noch ein Zimmer?
+- id: youfangjianma
+  hanzi: 有房间吗
+  pinyin: yǒu fángjiān ma
+  german: Habt ihr ein Zimmer frei?
+  kind: phrase
+  level: travel
+  source: wikivoyage
+
+- id: danrenjian
+  hanzi: 单人间
+  pinyin: dānrénjiān
+  german: Einzelzimmer
+  kind: word
+  level: travel
+  source: handedict
+
+- id: man-full
+  hanzi: 满
+  pinyin: mǎn
+  german: voll, ausgebucht
+  kind: word
+  level: 2
+  source: handedict
+
+- id: shuangrenjian
+  hanzi: 双人间
+  pinyin: shuāngrénjiān
+  german: Doppelzimmer
+  kind: word
+  level: travel
+  source: handedict
+
+- id: yiwanduoshaoqian
+  hanzi: 一晚多少钱
+  pinyin: yì wǎn duōshao qián
+  german: Was kostet eine Nacht?
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: i↘ wa↓n two→ʂau ʨʰjɛ↗n   # Kokoro reads yī wǎn and duōshǎo; force the spoken yì and the neutral 少
+
+- id: hanzaocanma
+  hanzi: 含早餐吗
+  pinyin: hán zǎocān ma
+  german: Ist das Frühstück dabei?
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: anjing
+  hanzi: 安静
+  pinyin: ānjìng
+  german: ruhig, still
+  kind: word
+  level: 2
+  source: handedict
+
+- id: ganjing
+  hanzi: 干净
+  pinyin: gānjìng
+  german: sauber
+  kind: word
+  level: 1
+  source: handedict
+
+# Lesson 3 Das WLAN geht nicht
+- id: shangwang
+  hanzi: 上网
+  pinyin: shàngwǎng
+  german: ins Internet gehen
+  kind: word
+  level: 1
+  source: handedict
+
+- id: mianfei
+  hanzi: 免费
+  pinyin: miǎnfèi
+  german: kostenlos
+  kind: word
+  level: 4
+  source: handedict
+
+- id: lianbushang
+  hanzi: 连不上
+  pinyin: lián bú shàng
+  german: keine Verbindung bekommen
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: ljɛ↗n pu↗ ʂa↘ŋ   # Kokoro reads bù; it is bú before a fourth tone
+
+- id: wang-net
+  hanzi: 网
+  pinyin: wǎng
+  german: Netz, Internet
+  kind: word
+  level: 2
+  source: handedict
+
+- id: man-slow
+  hanzi: 慢
+  pinyin: màn
+  german: langsam
+  kind: word
+  level: 1
+  source: handedict
+
+- id: tiao
+  hanzi: 条
+  pinyin: tiáo
+  german: Stück (Zählwort für Längliches, z. B. Handtücher)
+  kind: word
+  level: 2
+  source: handedict
+
+- id: maojin
+  hanzi: 毛巾
+  pinyin: máojīn
+  german: Handtuch
+  kind: word
+  level: 4
+  source: handedict
+
+# Lesson 4 Die Klimaanlage ist kaputt
+- id: kongtiao
+  hanzi: 空调
+  pinyin: kōngtiáo
+  german: Klimaanlage
+  kind: word
+  level: 3
+  source: handedict
+
+- id: huaile
+  hanzi: 坏了
+  pinyin: huài le
+  german: kaputt
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: meiyoureshui
+  hanzi: 没有热水
+  pinyin: méiyǒu rèshuǐ
+  german: Es gibt kein heißes Wasser.
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: xizao
+  hanzi: 洗澡
+  pinyin: xǐzǎo
+  german: duschen, baden
+  kind: word
+  level: 2
+  source: handedict
+  phonemes: ɕi↗ʦau↓   # Kokoro reads two third tones; force the natural xí zǎo (third-tone sandhi)
+
+- id: xiu-repair
+  hanzi: 修
+  pinyin: xiū
+  german: reparieren
+  kind: word
+  level: 3
+  source: handedict
+
+- id: taichaole
+  hanzi: 太吵了
+  pinyin: tài chǎo le
+  german: Es ist zu laut.
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: nengbuneng
+  hanzi: 能不能
+  pinyin: néng bù néng
+  german: Geht es, dass …? / Kann man …?
+  kind: phrase
+  level: 3
+  source: handedict
+
+- id: mendabukai
+  hanzi: 门打不开
+  pinyin: mén dǎ bù kāi
+  german: Die Tür geht nicht auf.
+  kind: phrase
+  level: travel
+  source: ai
+
+# Lesson 5 Auschecken
+- id: jidiantuifang
+  hanzi: 几点退房
+  pinyin: jǐ diǎn tuìfáng
+  german: Wann muss man auschecken?
+  kind: phrase
+  level: travel
+  source: wikivoyage
+  phonemes: ʨi↗tjɛ↓n tʰwei↘fa↗ŋ   # Kokoro reads ʨi↓tjɛ↓n; force the natural jí diǎn (third-tone sandhi)
+
+- id: tuifang
+  hanzi: 退房
+  pinyin: tuìfáng
+  german: auschecken
+  kind: word
+  level: travel
+  source: handedict
+
+- id: dasao
+  hanzi: 打扫
+  pinyin: dǎsǎo
+  german: putzen, sauber machen
+  kind: word
+  level: 4
+  source: handedict
+  phonemes: ta↗sau↓   # Kokoro reads two third tones; force the natural dá sǎo (third-tone sandhi)
+
+- id: jiaoxing
+  hanzi: 叫醒
+  pinyin: jiàoxǐng
+  german: wecken
+  kind: word
+  level: travel
+  source: handedict
+
+- id: bang-help
+  hanzi: 帮
+  pinyin: bāng
+  german: helfen
+  kind: word
+  level: 1
+  source: handedict
+
+- id: jicunxingli
+  hanzi: 寄存行李
+  pinyin: jìcún xíngli
+  german: Gepäck aufbewahren
+  kind: phrase
+  level: travel
+  source: cc-cedict
+  phonemes: ʨi↘ʦʰwə↗n ɕi↗ŋli   # Kokoro gives 李 a third tone; it is neutral
+
+- id: tui-return
+  hanzi: 退
+  pinyin: tuì
+  german: zurückgeben
+  kind: word
+  level: 3
+  source: handedict
+
+- id: huanyingzailai
+  hanzi: 欢迎再来
+  pinyin: huānyíng zài lái
+  german: Komm gerne wieder!
+  kind: phrase
+  level: travel
+  source: ai

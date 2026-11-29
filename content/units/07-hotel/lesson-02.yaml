@@ -1,0 +1,60 @@
+id: hotel-2
+unit: hotel
+order: 2
+title: Gibt es noch ein Zimmer?
+
+# Im Hostel, ohne Reservierung
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 你好，有房间吗？
+    pinyin: nǐ hǎo, yǒu fángjiān ma?
+    german: Hallo, habt ihr ein Zimmer frei?
+    items: [youfangjianma]
+  - speaker: Rezeptionist
+    hanzi: 单人间满了，还有双人间。
+    pinyin: dānrénjiān mǎn le, hái yǒu shuāngrénjiān.
+    german: Die Einzelzimmer sind ausgebucht, aber es gibt noch Doppelzimmer.
+    items: [danrenjian, man-full, shuangrenjian]
+  - speaker: Du
+    learner: true
+    hanzi: 一晚多少钱？
+    pinyin: yì wǎn duōshao qián?
+    german: Was kostet eine Nacht?
+    items: [yiwanduoshaoqian]
+  - speaker: Rezeptionist
+    hanzi: 三百八十块。
+    pinyin: sānbǎi bāshí kuài.
+    german: 380 Kuai.
+  - speaker: Du
+    learner: true
+    hanzi: 含早餐吗？
+    pinyin: hán zǎocān ma?
+    german: Ist das Frühstück dabei?
+    items: [hanzaocanma]
+  - speaker: Rezeptionist
+    hanzi: 含。房间很安静，也很干净。
+    pinyin: hán. fángjiān hěn ānjìng, yě hěn gānjìng.
+    german: Ja. Das Zimmer ist ruhig und auch sauber.
+    items: [anjing, ganjing]
+  - speaker: Du
+    learner: true
+    hanzi: 好，我要双人间。
+    pinyin: hǎo, wǒ yào shuāngrénjiān.
+    german: Gut, ich nehme das Doppelzimmer.
+
+newItems: [youfangjianma, danrenjian, man-full, shuangrenjian, yiwanduoshaoqian, hanzaocanma, anjing, ganjing]
+
+sentences:
+  - id: want-single
+    items: [woyao, danrenjian]
+    german: Ich möchte ein Einzelzimmer.
+  - id: double-per-night
+    items: [shuangrenjian, yiwanduoshaoqian]
+    german: Was kostet das Doppelzimmer pro Nacht?
+  - id: room-quiet
+    items: [fangjian, hen, anjing]
+    german: Das Zimmer ist ruhig.
+  - id: toilet-clean
+    items: [xishoujian, hen, ganjing]
+    german: Die Toilette ist sauber.

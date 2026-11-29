@@ -1,0 +1,68 @@
+id: hotel-5
+unit: hotel
+order: 5
+title: Auschecken
+
+# Am Abend vor der Abreise und am Morgen danach
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 请问，明天几点退房？
+    pinyin: qǐngwèn, míngtiān jǐ diǎn tuìfáng?
+    german: Entschuldigung, bis wann muss ich morgen auschecken?
+    items: [jidiantuifang, tuifang]
+  - speaker: Rezeptionist
+    hanzi: 十二点。要打扫房间吗？
+    pinyin: shí'èr diǎn. yào dǎsǎo fángjiān ma?
+    german: Bis zwölf. Sollen wir dein Zimmer putzen?
+    items: [dasao]
+  - speaker: Du
+    learner: true
+    hanzi: 不用了。早上六点可以叫醒我吗？
+    pinyin: bú yòng le. zǎoshang liù diǎn kěyǐ jiàoxǐng wǒ ma?
+    german: Nicht nötig. Kannst du mich um sechs Uhr früh wecken?
+    items: [jiaoxing]
+  - speaker: Rezeptionist
+    hanzi: 没问题。
+    pinyin: méi wèntí.
+    german: Kein Problem.
+  - speaker: Du
+    learner: true
+    hanzi: ……我要退房。可以帮我寄存行李吗？
+    pinyin: …… wǒ yào tuìfáng. kěyǐ bāng wǒ jìcún xíngli ma?
+    german: … Ich möchte auschecken. Kannst du mein Gepäck aufbewahren?
+    items: [bang-help, jicunxingli]
+  - speaker: Rezeptionist
+    hanzi: 可以。这是你的押金，退你三百块。
+    pinyin: kěyǐ. zhè shì nǐ de yājīn, tuì nǐ sānbǎi kuài.
+    german: Klar. Hier ist deine Kaution, 300 Kuai zurück.
+    items: [tui-return]
+  - speaker: Du
+    learner: true
+    hanzi: 谢谢！再见！
+    pinyin: xièxie! zàijiàn!
+    german: Danke! Tschüss!
+  - speaker: Rezeptionist
+    hanzi: 再见，欢迎再来！
+    pinyin: zàijiàn, huānyíng zài lái!
+    german: Tschüss, komm gerne wieder!
+    items: [huanyingzailai]
+
+newItems: [jidiantuifang, tuifang, dasao, jiaoxing, bang-help, jicunxingli, tui-return, huanyingzailai]
+
+sentences:
+  - id: checkout-tomorrow
+    items: [mingtian, jidiantuifang]
+    german: Bis wann muss ich morgen auschecken?
+  - id: want-checkout
+    items: [woyao, tuifang]
+    german: Ich möchte auschecken.
+  - id: help-store-luggage
+    items: [qing, bang-help, wo, jicunxingli]
+    german: Bitte bewahr mein Gepäck auf.
+  - id: clean-room
+    items: [qing, dasao, fangjian]
+    german: Bitte putz das Zimmer.
+  - id: wake-me-tomorrow
+    items: [qing, mingtian, zaoshang, jiaoxing, wo]
+    german: Bitte weck mich morgen früh.

@@ -1,0 +1,63 @@
+id: hotel-4
+unit: hotel
+order: 4
+title: Die Klimaanlage ist kaputt
+
+# An der Rezeption, mit einer Beschwerde
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 不好意思，空调坏了。
+    pinyin: bù hǎoyìsi, kōngtiáo huài le.
+    german: Entschuldigung, die Klimaanlage ist kaputt.
+    items: [kongtiao, huaile]
+  - speaker: Rezeptionistin
+    hanzi: 几号房间？
+    pinyin: jǐ hào fángjiān?
+    german: Welche Zimmernummer?
+  - speaker: Du
+    learner: true
+    hanzi: 八零八。也没有热水，我不能洗澡。
+    pinyin: bā líng bā. yě méiyǒu rèshuǐ, wǒ bù néng xǐzǎo.
+    german: 808. Und es gibt kein heißes Wasser, ich kann nicht duschen.
+    items: [meiyoureshui, xizao]
+  - speaker: Rezeptionistin
+    hanzi: 对不起！师傅马上来修。
+    pinyin: duìbuqǐ! shīfu mǎshàng lái xiū.
+    german: Entschuldigung! Der Techniker kommt gleich und repariert das.
+    items: [xiu-repair]
+  - speaker: Du
+    learner: true
+    hanzi: 房间也太吵了。能不能换房间？
+    pinyin: fángjiān yě tài chǎo le. néng bù néng huàn fángjiān?
+    german: Das Zimmer ist auch zu laut. Kann ich das Zimmer wechseln?
+    items: [taichaole, nengbuneng]
+  - speaker: Rezeptionistin
+    hanzi: 可以。这是八二零的房卡。
+    pinyin: kěyǐ. zhè shì bā èr líng de fángkǎ.
+    german: Ja. Hier ist die Zimmerkarte für 820.
+  - speaker: Du
+    learner: true
+    hanzi: ……不好意思，门打不开。
+    pinyin: …… bù hǎoyìsi, mén dǎ bù kāi.
+    german: … Entschuldigung, die Tür geht nicht auf.
+    items: [mendabukai]
+
+newItems: [kongtiao, huaile, meiyoureshui, xizao, xiu-repair, taichaole, nengbuneng, mendabukai]
+
+sentences:
+  - id: aircon-broken
+    items: [kongtiao, huaile]
+    german: Die Klimaanlage ist kaputt.
+  - id: card-broken
+    items: [fangka, huaile]
+    german: Die Zimmerkarte ist kaputt.
+  - id: no-hot-water-now
+    items: [xianzai, meiyoureshui]
+    german: Gerade gibt es kein heißes Wasser.
+  - id: change-room
+    items: [nengbuneng, huan, fangjian]
+    german: Kann ich das Zimmer wechseln?
+  - id: can-repair
+    items: [nengbuneng, xiu-repair]
+    german: Kann man das reparieren?
