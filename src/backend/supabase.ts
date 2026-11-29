@@ -1,5 +1,6 @@
 import { createClient, type User } from '@supabase/supabase-js'
-import type { Backend, Learner } from './types.ts'
+import type { CardState } from '../progress/scheduler.ts'
+import type { Backend, Learner, XpEvent } from './types.ts'
 import { authEmailFor, normaliseUsername, usernameFromAuthEmail } from './username.ts'
 
 function toLearner(user: User): Learner {
@@ -31,5 +32,51 @@ export function createSupabaseBackend(url: string, publishableKey: string): Back
     async signOut() {
       await client.auth.signOut()
     },
+    // Row-level security returns only the logged-in Learner's rows.
+    async loadProgress() {
+      const [cards, completions, xp] = await Promise.all([
+        client.from('card_states').select('*'),
+        client.from('lesson_completions').select('lesson_id, completed_at').order('completed_at'),
+        client.from('xp_events').select('amount, reason, lesson_id, item_id, at').order('at'),
+      ])
+      const error = cards.error ?? completions.error ?? xp.error
+      if (error) throw error
+      return {
+        cards: Object.fromEntries((cards.data ?? []).map((r) => [r.item, toCard(r)])),
+        completedLessons: [...new Set((completions.data ?? []).map((r) => r.lesson_id as string))],
+        xp: (xp.data ?? []).map(toXp),
+      }
+    },
+    async saveSession(batch) {
+      const { error } = await client.rpc('save_session', { batch })
+      if (error) throw error
+    },
+  }
+}
+
+type Row = Record<string, any>
+
+function toCard(r: Row): CardState {
+  return {
+    item: r.item,
+    due: new Date(r.due).toISOString(),
+    stability: r.stability,
+    difficulty: r.difficulty,
+    scheduledDays: r.scheduled_days,
+    learningSteps: r.learning_steps,
+    reps: r.reps,
+    lapses: r.lapses,
+    state: r.state,
+    ...(r.last_review ? { lastReview: new Date(r.last_review).toISOString() } : {}),
+  }
+}
+
+function toXp(r: Row): XpEvent {
+  return {
+    amount: r.amount,
+    reason: r.reason,
+    ...(r.lesson_id ? { lessonId: r.lesson_id } : {}),
+    ...(r.item_id ? { itemId: r.item_id } : {}),
+    at: new Date(r.at).toISOString(),
   }
 }

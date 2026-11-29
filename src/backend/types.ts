@@ -1,3 +1,5 @@
+import type { CardState, ReviewEntry } from '../progress/scheduler.ts'
+
 export interface Learner {
   id: string
   username: string
@@ -7,6 +9,33 @@ export interface Learner {
 
 export type SignInResult = { ok: true; learner: Learner } | { ok: false; reason: 'invalid' | 'network' }
 
+export interface XpEvent {
+  amount: number
+  reason: 'lesson' | 'lesson-redo' | 'review'
+  lessonId?: string
+  itemId?: string
+  at: string
+}
+
+/** One finished Lesson's results, saved all at once. `id` makes saving the same batch twice harmless. */
+export interface SessionBatch {
+  id: string
+  lessonId: string
+  completedAt: string
+  /** Only the cards this session changed. */
+  cards: CardState[]
+  reviews: ReviewEntry[]
+  xp: XpEvent[]
+}
+
+/** What the server holds about the logged-in Learner. */
+export interface Progress {
+  cards: Record<string, CardState>
+  /** Each finished Lesson once, in the order first finished. */
+  completedLessons: string[]
+  xp: XpEvent[]
+}
+
 /**
  * Everything the app needs from the server. One Supabase implementation for real use,
  * one in-memory fake for tests and the e2e build. Later tickets extend this interface.
@@ -15,4 +44,8 @@ export interface Backend {
   currentLearner(): Promise<Learner | null>
   signIn(username: string, password: string): Promise<SignInResult>
   signOut(): Promise<void>
+  /** The logged-in Learner's progress. Rejects when the server can't be reached. */
+  loadProgress(): Promise<Progress>
+  /** Applies the whole batch or nothing; rejects on failure. A batch already saved is ignored. */
+  saveSession(batch: SessionBatch): Promise<void>
 }
