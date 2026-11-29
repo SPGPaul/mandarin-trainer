@@ -1,0 +1,67 @@
+id: hotel-1
+unit: hotel
+order: 1
+title: Einchecken
+
+# An der Rezeption im Hotel
+scene:
+  - speaker: Rezeptionistin
+    hanzi: 晚上好！
+    pinyin: wǎnshang hǎo!
+    german: Guten Abend!
+  - speaker: Du
+    learner: true
+    hanzi: 你好，我订了房间。这是我的护照。
+    pinyin: nǐ hǎo, wǒ dìngle fángjiān. zhè shì wǒ de hùzhào.
+    german: Hallo, ich habe ein Zimmer gebucht. Hier ist mein Pass.
+    items: [wodinglefangjian, fangjian]
+  - speaker: Rezeptionistin
+    hanzi: 好。你住几晚？
+    pinyin: hǎo. nǐ zhù jǐ wǎn?
+    german: Gut. Wie viele Nächte bleibst du?
+    items: [zhu-stay, wan-night]
+  - speaker: Du
+    learner: true
+    hanzi: 住两晚。
+    pinyin: zhù liǎng wǎn.
+    german: Zwei Nächte.
+  - speaker: Rezeptionistin
+    hanzi: 押金三百块。
+    pinyin: yājīn sānbǎi kuài.
+    german: Die Kaution ist 300 Kuai.
+    items: [yajin]
+  - speaker: Du
+    learner: true
+    hanzi: 好，可以刷卡吗？
+    pinyin: hǎo, kěyǐ shuākǎ ma?
+    german: Gut, geht das mit Karte?
+  - speaker: Rezeptionistin
+    hanzi: 可以。这是你的房卡，房间在八楼。
+    pinyin: kěyǐ. zhè shì nǐ de fángkǎ, fángjiān zài bā lóu.
+    german: Ja. Hier ist deine Zimmerkarte, das Zimmer ist auf Etage 8.
+    items: [fangka, lou-floor]
+  - speaker: Du
+    learner: true
+    hanzi: 电梯在哪儿？
+    pinyin: diàntī zài nǎr?
+    german: Wo ist der Aufzug?
+    items: [dianti]
+
+newItems: [wodinglefangjian, fangjian, zhu-stay, wan-night, yajin, fangka, lou-floor, dianti]
+
+sentences:
+  - id: stay-two-nights
+    items: [wo, zhu-stay, liang-two, wan-night]
+    german: Ich bleibe zwei Nächte.
+  - id: room-eighth-floor
+    items: [fangjian, zai-at, ba-eight, lou-floor]
+    german: Das Zimmer ist auf Etage 8.
+  - id: lift-where
+    items: [dianti, zai-at, nar-where]
+    german: Wo ist der Aufzug?
+  - id: deposit-how-much
+    items: [yajin, duoshaoqian]
+    german: Wie hoch ist die Kaution?
+  - id: card-not-working
+    items: [fangka, bunengyong]
+    german: Die Zimmerkarte geht nicht.

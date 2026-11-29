@@ -1,0 +1,64 @@
+id: hotel-3
+unit: hotel
+order: 3
+title: Das WLAN geht nicht
+
+# Abends im Zimmer, am Telefon mit der Rezeption
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 你好，房间可以上网吗？
+    pinyin: nǐ hǎo, fángjiān kěyǐ shàngwǎng ma?
+    german: Hallo, gibt es im Zimmer Internet?
+    items: [shangwang]
+  - speaker: Rezeptionistin
+    hanzi: 可以，免费的。密码是八八八八。
+    pinyin: kěyǐ, miǎnfèi de. mìmǎ shì bā bā bā bā.
+    german: Ja, kostenlos. Das Passwort ist 8888.
+    items: [mianfei]
+  - speaker: Du
+    learner: true
+    hanzi: 我连不上。
+    pinyin: wǒ lián bú shàng.
+    german: Ich bekomme keine Verbindung.
+    items: [lianbushang]
+  - speaker: Rezeptionistin
+    hanzi: 现在呢？
+    pinyin: xiànzài ne?
+    german: Und jetzt?
+  - speaker: Du
+    learner: true
+    hanzi: 好了。可是网很慢。
+    pinyin: hǎo le. kěshì wǎng hěn màn.
+    german: Jetzt geht es. Aber das Internet ist langsam.
+    items: [wang-net, man-slow]
+  - speaker: Rezeptionistin
+    hanzi: 晚上人很多。
+    pinyin: wǎnshang rén hěn duō.
+    german: Abends sind viele Leute online.
+  - speaker: Du
+    learner: true
+    hanzi: 好吧。我要两条毛巾。
+    pinyin: hǎo ba. wǒ yào liǎng tiáo máojīn.
+    german: Na gut. Ich hätte gern zwei Handtücher.
+    items: [tiao, maojin]
+  - speaker: Rezeptionistin
+    hanzi: 好，没问题。
+    pinyin: hǎo, méi wèntí.
+    german: Gut, kein Problem.
+
+newItems: [shangwang, mianfei, lianbushang, wang-net, man-slow, tiao, maojin]
+
+sentences:
+  - id: internet-free
+    items: [shangwang, mianfei, ma]
+    german: Ist das Internet kostenlos?
+  - id: net-slow
+    items: [wang-net, hen, man-slow]
+    german: Das Internet ist langsam.
+  - id: two-towels
+    items: [woyao, liang-two, tiao, maojin]
+    german: Ich hätte gern zwei Handtücher.
+  - id: phone-no-connection
+    items: [shouji, lianbushang]
+    german: Das Handy bekommt keine Verbindung.

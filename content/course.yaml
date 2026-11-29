@@ -45,3 +45,8 @@ units:
     stage: 1
     order: 6
     title: Unterwegs
+
+  - id: hotel
+    stage: 1
+    order: 7
+    title: Im Hotel
