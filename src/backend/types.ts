@@ -18,10 +18,14 @@ export interface XpEvent {
   at: string
 }
 
-/** One finished Lesson's results, saved all at once. `id` makes saving the same batch twice harmless. */
-export interface SessionBatch {
+/**
+ * One finished session's results, saved all at once: a Lesson (which it marks as completed) or a
+ * review session of due Items. `id` makes saving the same batch twice harmless.
+ */
+export type SessionBatch = SessionResults & ({ kind: 'lesson'; lessonId: string } | { kind: 'review'; lessonId?: undefined })
+
+interface SessionResults {
   id: string
-  lessonId: string
   completedAt: string
   /** Only the cards this session changed. */
   cards: CardState[]

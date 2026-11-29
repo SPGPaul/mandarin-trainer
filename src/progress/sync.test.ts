@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { createFakeBackend } from '../backend/fake.ts'
-import type { SessionBatch } from '../backend/types.ts'
-import { scheduleSession } from './scheduler.ts'
+import type { SessionBatch, XpEvent } from '../backend/types.ts'
+import type { LessonResult } from '../lesson/engine.ts'
+import { dueItems, scheduleSession, type CardState } from './scheduler.ts'
 import { sessionBatch, syncSession } from './sync.ts'
 
 const NOW = new Date('2026-12-01T10:00:00.000Z')
@@ -10,6 +11,7 @@ function batch(id = 'session-1'): SessionBatch {
   const { cards, reviews } = scheduleSession({}, { bula: 'good', la: 'again' }, NOW)
   return {
     id,
+    kind: 'lesson',
     lessonId: 'food-drink-1',
     completedAt: NOW.toISOString(),
     cards,
@@ -34,7 +36,7 @@ describe('building the batch for a finished Lesson', () => {
   const result = { grades: { bula: 'good' as const, la: 'hard' as const }, mistakes: 0, xp: 15 }
 
   it('holds the new cards, their reviews, the Lesson XP and the completion', () => {
-    const b = sessionBatch({ id: 's1', lessonId: 'food-drink-1', result, cards: {}, redo: false, now: NOW })
+    const b = sessionBatch({ id: 's1', lessonId: 'food-drink-1', result, cards: {}, xp: [], redo: false, now: NOW })
 
     expect(b).toMatchObject({ id: 's1', lessonId: 'food-drink-1', completedAt: NOW.toISOString() })
     expect(b.cards.map((c) => c.item)).toEqual(['bula', 'la'])
@@ -46,10 +48,10 @@ describe('building the batch for a finished Lesson', () => {
   })
 
   it('books a redo as redo XP and leaves cards that are not due alone', () => {
-    const first = sessionBatch({ id: 's1', lessonId: 'food-drink-1', result, cards: {}, redo: false, now: NOW })
+    const first = sessionBatch({ id: 's1', lessonId: 'food-drink-1', result, cards: {}, xp: [], redo: false, now: NOW })
     const cards = Object.fromEntries(first.cards.map((c) => [c.item, c]))
 
-    const redo = sessionBatch({ id: 's2', lessonId: 'food-drink-1', result: { ...result, xp: 5 }, cards, redo: true, now: NOW })
+    const redo = sessionBatch({ id: 's2', lessonId: 'food-drink-1', result: { ...result, xp: 5 }, cards, xp: first.xp, redo: true, now: NOW })
 
     expect(redo.xp).toEqual([{ amount: 5, reason: 'lesson-redo', lessonId: 'food-drink-1', at: NOW.toISOString() }])
     expect(redo.cards).toEqual([])
@@ -115,6 +117,79 @@ describe('saving a finished Lesson', () => {
     expect(progress.xp.map((e) => [e.reason, e.amount])).toEqual([
       ['lesson', 10],
       ['lesson-redo', 5],
+    ])
+  })
+})
+
+describe('a review session', () => {
+  // Cards learnt on 1 December at 10:00 UTC: an Again comes back 1 minute later.
+  const learnt = Object.fromEntries(scheduleSession({}, { bula: 'again', cha: 'again' }, NOW).cards.map((c) => [c.item, c]))
+  const result = (grades: LessonResult['grades']): LessonResult => ({ grades, mistakes: 0, xp: 0 })
+  const at = (iso: string) => new Date(iso)
+  const reviewBatch = (cards: Record<string, CardState>, xp: XpEvent[], now: Date, grades: LessonResult['grades'] = { bula: 'good', cha: 'hard' }) =>
+    sessionBatch({ id: `r-${now.toISOString()}`, kind: 'review', result: result(grades), cards, xp, redo: false, now })
+
+  it('reschedules every due Item, logs each review and earns 1 XP per Item, with no Lesson completed', async () => {
+    const backend = await loggedIn()
+    const now = at('2026-12-01T10:05:00Z')
+    expect(dueItems(learnt, now)).toEqual(['bula', 'cha'])
+
+    const b = reviewBatch(learnt, [], now)
+    await syncSession(backend, b)
+
+    expect(b.reviews.map((r) => [r.item, r.grade, r.state])).toEqual([
+      ['bula', 'good', 'learning'],
+      ['cha', 'hard', 'learning'],
+    ])
+    const progress = await backend.loadProgress()
+    expect(dueItems(progress.cards, now)).toEqual([])
+    expect(progress.cards.bula.reps).toBe(2)
+    expect(progress.completedLessons).toEqual([])
+    expect(progress.xp).toEqual([
+      { amount: 1, reason: 'review', itemId: 'bula', at: now.toISOString() },
+      { amount: 1, reason: 'review', itemId: 'cha', at: now.toISOString() },
+    ])
+  })
+
+  it('earns an Item its XP only once per study day; the day ends at 04:00 Berlin time', () => {
+    const first = reviewBatch(learnt, [], at('2026-12-01T10:05:00Z'))
+    const cards = { ...learnt, ...Object.fromEntries(first.cards.map((c) => [c.item, c])) }
+
+    // Later that evening, and at 03:30 the next night (02:30 UTC): still the same study day.
+    const evening = reviewBatch(cards, first.xp, at('2026-12-01T20:00:00Z'))
+    const night = reviewBatch(cards, first.xp, at('2026-12-02T02:30:00Z'))
+    // At 04:00 Berlin time a new study day begins.
+    const nextDay = reviewBatch(cards, first.xp, at('2026-12-02T03:00:00Z'))
+
+    expect(evening.reviews).toHaveLength(2)
+    expect(evening.xp).toEqual([])
+    expect(night.xp).toEqual([])
+    expect(nextDay.xp.map((e) => e.itemId)).toEqual(['bula', 'cha'])
+  })
+
+  it('earns no XP for an Item that was not due, and saves nothing for it', () => {
+    const b = reviewBatch(learnt, [], at('2026-12-01T10:00:30Z'))
+
+    expect(b.cards).toEqual([])
+    expect(b.reviews).toEqual([])
+    expect(b.xp).toEqual([])
+  })
+
+  it('also earns the review XP for due Items mixed into a Lesson, next to the Lesson XP, but not for new Items', () => {
+    const now = at('2026-12-01T10:05:00Z')
+    const lesson = sessionBatch({
+      id: 'l1',
+      lessonId: 'food-drink-1',
+      result: { grades: { bula: 'good', shui: 'good' }, mistakes: 0, xp: 15 },
+      cards: learnt,
+      xp: [],
+      redo: false,
+      now,
+    })
+
+    expect(lesson.xp).toEqual([
+      { amount: 15, reason: 'lesson', lessonId: 'food-drink-1', at: now.toISOString() },
+      { amount: 1, reason: 'review', itemId: 'bula', at: now.toISOString() },
     ])
   })
 })

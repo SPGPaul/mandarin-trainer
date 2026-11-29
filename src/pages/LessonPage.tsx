@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { course } from '../content/index.ts'
 import type { Course, Lesson } from '../content/types.ts'
-import { answer, current, next, progress, result, sandhiItem, startLesson, type Answer, type LessonRun, type Step } from '../lesson/engine.ts'
-import { useProgress, type SaveStatus } from '../progress/ProgressContext.tsx'
+import { answer, current, next, progress, result, sandhiItem, startLesson, type Answer, type LessonResult, type LessonRun, type Step } from '../lesson/engine.ts'
+import { dueInCourse } from '../progress/due.ts'
+import { useProgress, type Finished, type SaveStatus } from '../progress/ProgressContext.tsx'
 import { EndScreen } from './lesson/EndScreen.tsx'
 import { ExerciseView, RolePlayView } from './lesson/ExerciseView.tsx'
 import { SandhiHint } from './lesson/SandhiHint.tsx'
@@ -29,6 +30,31 @@ export function LessonPage() {
   return <PlayLesson key={lesson.id} lesson={lesson} />
 }
 
+function PlayLesson({ lesson }: { lesson: Lesson }) {
+  const { status, progress: saved, finishLesson } = useProgress()
+  // The due Items to mix in are only known once the progress has loaded.
+  if (status !== 'ready') {
+    return (
+      <p role={status === 'error' ? 'alert' : undefined} className="text-mute">
+        {status === 'error' ? 'Fortschritt konnte nicht geladen werden. Neuer Versuch läuft …' : 'Fortschritt wird geladen …'}
+      </p>
+    )
+  }
+  return (
+    <PlaySession
+      // Due Items from earlier Lessons are mixed in.
+      start={() => startLesson(course, lesson.id, { review: dueInCourse(course, saved) })}
+      finish={(run) => {
+        const redo = saved.completedLessons.includes(lesson.id)
+        const final = result({ ...run, redo })
+        return { result: final, ...finishLesson(lesson.id, final, redo) }
+      }}
+      endTitle="Lektion geschafft!"
+      quitLabel="Lektion beenden"
+    />
+  )
+}
+
 function solution(step: Step, lesson: Lesson): string {
   if (step.type === 'role-play') return lesson.scene[step.turn.line].hanzi
   if (step.type !== 'exercise') return ''
@@ -50,8 +76,18 @@ function solution(step: Step, lesson: Lesson): string {
   }
 }
 
-function PlayLesson({ lesson }: { lesson: Lesson }) {
-  const [run, setRun] = useState<LessonRun>(() => startLesson(course, lesson.id))
+interface PlaySessionProps {
+  start: () => LessonRun
+  /** Books the finished run once and starts saving it. */
+  finish: (run: LessonRun) => Finished & { result: LessonResult }
+  endTitle: string
+  quitLabel: string
+}
+
+/** Plays a Lesson or a review session: step by step with Check and feedback, then the end screen. */
+export function PlaySession({ start, finish, endTitle, quitLabel }: PlaySessionProps) {
+  const [run, setRun] = useState<LessonRun>(start)
+  const lesson = run.lesson
   const [given, setGiven] = useState<Answer>()
   const [feedback, setFeedback] = useState<{ correct: boolean; solution: string }>()
   // When the current step appeared, to tell slow answers (Hard) from quick ones.
@@ -60,18 +96,20 @@ function PlayLesson({ lesson }: { lesson: Lesson }) {
     shownAt.current = Date.now()
   }, [run.index])
   const step = current(run)
-  const { progress: saved, finishLesson } = useProgress()
-  // The finished Lesson is booked once, when the end screen first shows.
-  const [finished, setFinished] = useState<{ result: ReturnType<typeof result>; save: SaveStatus }>()
+  // The finished session is booked once, when the end screen first shows.
+  const [finished, setFinished] = useState<{ result: LessonResult; xp: number; save: SaveStatus }>()
   const booked = useRef(false)
+  const finishRef = useRef(finish)
+  useEffect(() => {
+    finishRef.current = finish
+  })
   useEffect(() => {
     if (step.type !== 'done' || booked.current) return
     booked.current = true
-    const redo = saved.completedLessons.includes(lesson.id)
-    const final = result({ ...run, redo })
-    setFinished({ result: final, save: 'saving' })
-    finishLesson(lesson.id, final, redo).saved.then(() => setFinished((f) => f && { ...f, save: 'saved' }))
-  }, [step.type, run, lesson.id, saved.completedLessons, finishLesson])
+    const done = finishRef.current(run)
+    setFinished({ result: done.result, xp: done.xp, save: 'saving' })
+    done.saved.then(() => setFinished((f) => f && { ...f, save: 'saved' }))
+  }, [step.type, run])
   // The one-time third-tone sandhi hint, on the first step where two third tones meet.
   const sandhi = sandhiItem(course, lesson, step)
   const hint = sandhi !== undefined && !sandhiHintSeen() ? course.items[sandhi] : undefined
@@ -90,13 +128,14 @@ function PlayLesson({ lesson }: { lesson: Lesson }) {
     setFeedback({ correct: checked.correct, solution: checked.correct ? '' : solution(step, lesson) })
   }
 
-  if (step.type === 'done') return finished ? <EndScreen course={course} result={finished.result} save={finished.save} /> : null
+  if (step.type === 'done')
+    return finished ? <EndScreen course={course} title={endTitle} result={finished.result} xp={finished.xp} save={finished.save} /> : null
 
   const view = { course, lesson, onChange: setGiven, locked: feedback !== undefined }
   return (
     <div className="pb-40">
       <div className="mb-4 flex items-center gap-3">
-        <Link to="/" aria-label="Lektion beenden" className="text-xl text-mute">
+        <Link to="/" aria-label={quitLabel} className="text-xl text-mute">
           ✕
         </Link>
         <div

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Course, Item, Lesson } from '../content/types.ts'
-import { answer, current, next, progress, result, sandhiItem, startLesson, type Answer, type Exercise, type LessonRun, type Step } from './engine.ts'
+import { answer, current, next, progress, result, REVIEW_IN_LESSON, REVIEW_SIZE, sandhiItem, startLesson, startReview, type Answer, type Exercise, type LessonRun, type Step } from './engine.ts'
 
 // A copy of the Unit 4 sample Lesson, so content edits don't move these tests.
 const ITEMS: Item[] = [
@@ -424,5 +424,106 @@ describe('progress', () => {
     run = answer(run, wrongAnswer(current(run)), { ms: 1000 }).run
     expect(run.steps.length).toBe(before + 1)
     expect(progress(play(run).run)).toBe(1)
+  })
+})
+
+// Items learnt in earlier Lessons, not used by the sample Lesson.
+const OLD_ITEMS: Item[] = [
+  { id: 'qian', hanzi: '钱', pinyin: 'qián', german: 'Geld', kind: 'word', level: 1, source: 'handedict' },
+  { id: 'duoshao', hanzi: '多少', pinyin: 'duōshao', german: 'wie viel', kind: 'word', level: 1, source: 'handedict' },
+  { id: 'yuan', hanzi: '元', pinyin: 'yuán', german: 'Yuan', kind: 'word', level: 1, source: 'handedict' },
+]
+
+function courseWithOldItems(): Course {
+  const c = course()
+  return { ...c, items: { ...c.items, ...Object.fromEntries(OLD_ITEMS.map((item) => [item.id, item])) } }
+}
+
+const review = (items: string[], options: Parameters<typeof startReview>[2] = {}) =>
+  startReview(courseWithOldItems(), items, { random: seeded(), ...options })
+
+describe('a review session', () => {
+  const due = ['qian', 'nihao', 'duoshao', 'yuan']
+
+  it('is only Exercises: a listen-and-pick for every due Item, then match pairs of them', () => {
+    const all = steps(review(due))
+
+    expect(all.every((s) => s.type === 'exercise')).toBe(true)
+    expect(exercisesOf(review(due), 'listen').map((e) => e.item).sort()).toEqual([...due].sort())
+    expect(all.at(-1)).toMatchObject({ exercise: { kind: 'match' } })
+    expect((all.at(-1) as Extract<Step, { type: 'exercise' }>).exercise.items.sort()).toEqual([...due].sort())
+  })
+
+  it('picks wrong options from the other Items with a different German', () => {
+    for (const e of exercisesOf(review(due), 'listen')) {
+      expect(e.options).toHaveLength(3)
+      expect(e.options).toContain(e.item)
+      expect(new Set(e.options).size).toBe(3)
+    }
+  })
+
+  it('brings a missed Exercise back once at the end, and grades its Item Again', () => {
+    const { run, seen } = play(review(due), { miss: (step) => step.type === 'exercise' && !step.retry && isKind('listen')(step) && step.exercise.items[0] === 'qian' })
+
+    expect(seen.at(-1)).toMatchObject({ type: 'exercise', retry: true, exercise: { kind: 'listen', item: 'qian' } })
+    expect(result(run).grades).toEqual({ qian: 'again', nihao: 'good', duoshao: 'good', yuan: 'good' })
+    expect(result(run).mistakes).toBe(1)
+  })
+
+  it('grades Hard for a slow answer, like a Lesson', () => {
+    const { run } = play(review(['qian', 'nihao']), { ms: (step) => (isKind('listen')(step) && step.type === 'exercise' && step.exercise.items[0] === 'nihao' ? 20_000 : 2000) })
+
+    expect(result(run).grades).toEqual({ qian: 'good', nihao: 'hard' })
+  })
+
+  it('earns no Lesson XP: reviewed Items earn their XP when the session is saved', () => {
+    expect(result(play(review(due)).run).xp).toBe(0)
+  })
+
+  it(`takes at most ${REVIEW_SIZE} Items, in the order given (the most overdue first)`, () => {
+    const big = courseWithOldItems()
+    for (let i = 0; i < REVIEW_SIZE + 5; i++) big.items[`w${i}`] = { ...OLD_ITEMS[0], id: `w${i}`, german: `Wort ${i}` }
+    const all = Array.from({ length: REVIEW_SIZE + 5 }, (_, i) => `w${i}`)
+    const listens = exercisesOf(startReview(big, all, { random: seeded() }), 'listen')
+    expect(listens.map((e) => e.item).sort()).toEqual(all.slice(0, REVIEW_SIZE).sort())
+  })
+
+  it('skips Items that are no longer in the Course', () => {
+    expect(exercisesOf(review(['qian', 'gone']), 'listen').map((e) => e.item)).toEqual(['qian'])
+  })
+})
+
+describe('review Items mixed into a Lesson', () => {
+  const mixed = (due: string[]) => startLesson(courseWithOldItems(), LESSON.id, { random: seeded(), review: due })
+
+  it(`adds a listen-and-pick for up to ${REVIEW_IN_LESSON} due Items from earlier Lessons, among the other Exercises`, () => {
+    const run = mixed(['qian', 'nihao', 'duoshao', 'yuan'])
+    const all = steps(run)
+
+    const reviewed = exercisesOf(run, 'listen').filter((e) => !LESSON.newItems.includes(e.item)).map((e) => e.item)
+    expect(reviewed).toEqual(['qian', 'nihao', 'duoshao'])
+    const exercises = all.filter((s) => s.type === 'exercise')
+    expect(exercises.length).toBeLessThanOrEqual(15)
+    expect(all.findIndex((s) => s.type === 'role-play')).toBeGreaterThan(all.findLastIndex((s) => s.type === 'exercise'))
+  })
+
+  it('gives a due Item the Lesson practises anyway no extra Exercise', () => {
+    const run = mixed(['shui', 'qian'])
+
+    expect(exercisesOf(run, 'listen').filter((e) => e.item === 'shui')).toHaveLength(1)
+    expect(exercisesOf(run, 'listen').filter((e) => e.item === 'qian')).toHaveLength(1)
+  })
+
+  it('grades the mixed-in Items with the rest, and leaves the Lesson XP as it is', () => {
+    const { run } = play(mixed(['qian', 'yuan']), { miss: (step) => step.type === 'exercise' && !step.retry && isKind('listen')(step) && step.exercise.items[0] === 'yuan' })
+
+    const r = result(run)
+    expect(r.grades).toMatchObject({ qian: 'good', yuan: 'again', shui: 'good' })
+    expect(r.xp).toBe(10)
+  })
+
+  it('adds nothing when no Item is due', () => {
+    const plain = startLesson(courseWithOldItems(), LESSON.id, { random: seeded() })
+    expect(steps(mixed([]))).toEqual(steps(plain))
   })
 })

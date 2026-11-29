@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
-import type { Backend, Progress } from '../backend/types.ts'
+import type { Backend, Progress, SessionBatch } from '../backend/types.ts'
 import type { LessonResult } from '../lesson/engine.ts'
-import { sessionBatch, syncSession, type SyncOptions } from './sync.ts'
+import { sessionBatch, syncSession, type SessionInput, type SyncOptions } from './sync.ts'
 
 export type SaveStatus = 'saving' | 'saved'
 
@@ -9,8 +9,18 @@ interface ProgressState {
   /** 'error' while loading keeps failing; it is retried in the background. */
   status: 'loading' | 'ready' | 'error'
   progress: Progress
-  /** Books a finished Lesson at once and saves it in the background, retrying until it succeeds. */
-  finishLesson(lessonId: string, result: LessonResult, redo: boolean): { saved: Promise<void> }
+  /**
+   * Books a finished Lesson at once and saves it in the background, retrying until it succeeds.
+   * `xp` is all it earned: the Lesson XP plus the review XP of due Items practised in it.
+   */
+  finishLesson(lessonId: string, result: LessonResult, redo: boolean): Finished
+  /** The same for a finished review session. */
+  finishReview(result: LessonResult): Finished
+}
+
+export interface Finished {
+  saved: Promise<void>
+  xp: number
 }
 
 const EMPTY: Progress = { cards: {}, completedLessons: [], xp: [] }
@@ -44,20 +54,26 @@ export function ProgressProvider({ backend, sync, children }: { backend: Backend
     }
   }, [backend])
 
-  const finishLesson = useCallback(
-    (lessonId: string, result: LessonResult, redo: boolean) => {
-      const batch = sessionBatch({ id: newId(), lessonId, result, cards: progress.cards, redo, now: new Date() })
+  const finish = useCallback(
+    (input: Omit<SessionInput, 'id' | 'cards' | 'xp' | 'now'>): Finished => {
+      const batch: SessionBatch = sessionBatch({ ...input, id: newId(), cards: progress.cards, xp: progress.xp, now: new Date() } as SessionInput)
       setProgress((p) => ({
         cards: { ...p.cards, ...Object.fromEntries(batch.cards.map((c) => [c.item, c])) },
-        completedLessons: p.completedLessons.includes(lessonId) ? p.completedLessons : [...p.completedLessons, lessonId],
+        completedLessons:
+          batch.kind === 'review' || p.completedLessons.includes(batch.lessonId) ? p.completedLessons : [...p.completedLessons, batch.lessonId],
         xp: [...p.xp, ...batch.xp],
       }))
-      return { saved: syncSession(backend, batch, sync) }
+      return { saved: syncSession(backend, batch, sync), xp: batch.xp.reduce((sum, e) => sum + e.amount, 0) }
     },
-    [backend, progress.cards, sync],
+    [backend, progress.cards, progress.xp, sync],
   )
+  const finishLesson = useCallback(
+    (lessonId: string, result: LessonResult, redo: boolean) => finish({ kind: 'lesson', lessonId, result, redo }),
+    [finish],
+  )
+  const finishReview = useCallback((result: LessonResult) => finish({ kind: 'review', result, redo: false }), [finish])
 
-  return <ProgressContext.Provider value={{ status, progress, finishLesson }}>{children}</ProgressContext.Provider>
+  return <ProgressContext.Provider value={{ status, progress, finishLesson, finishReview }}>{children}</ProgressContext.Provider>
 }
 
 export function useProgress(): ProgressState {

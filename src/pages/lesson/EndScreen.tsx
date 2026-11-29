@@ -10,13 +10,22 @@ const GRADE: Record<Grade, { label: string; className: string; note: string }> =
   good: { label: 'Gut', className: 'text-ok', note: 'sauber' },
 }
 
-/** The end of a Lesson: XP, how each Item went, and whether it is saved yet. */
-export function EndScreen({ course, result, save }: { course: Course; result: LessonResult; save: SaveStatus }) {
+interface EndScreenProps {
+  course: Course
+  title: string
+  result: LessonResult
+  /** All XP the session earned, review XP included. */
+  xp: number
+  save: SaveStatus
+}
+
+/** The end of a Lesson or review session: XP, how each Item went, and whether it is saved yet. */
+export function EndScreen({ course, title, result, xp, save }: EndScreenProps) {
   return (
     <div>
-      <h1 className="text-2xl font-bold">Lektion geschafft!</h1>
+      <h1 className="text-2xl font-bold">{title}</h1>
       <p className="mt-3 rounded-2xl border border-line bg-card p-4 text-xl font-bold">
-        <span>+{result.xp} XP</span>
+        <span>+{xp} XP</span>
         <span className="ml-2 text-sm font-normal text-mute">
           {result.mistakes === 0 ? 'ohne Fehler' : `${result.mistakes} Fehler`}
         </span>

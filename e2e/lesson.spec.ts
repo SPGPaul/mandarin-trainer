@@ -1,32 +1,5 @@
-import { expect, test, type Page } from '@playwright/test'
-
-// The e2e build uses the in-memory fake backend with the user paul / geheim-123.
-async function logIn(page: Page) {
-  await page.goto('/')
-  await page.getByLabel('Benutzername').fill('paul')
-  await page.getByLabel('Passwort').fill('geheim-123')
-  await page.getByRole('button', { name: 'Anmelden' }).click()
-  await expect(page.getByRole('heading', { name: 'Lernen' })).toBeVisible()
-}
-
-/** Gives some answer (not necessarily the right one), so Check can be pressed. */
-async function answerSomehow(page: Page, heading: string) {
-  if (heading === 'Finde die Paare') {
-    const left = page.getByRole('group', { name: 'Zeichen' }).getByRole('button')
-    const right = page.getByRole('group', { name: 'Deutsch' }).getByRole('button')
-    for (let i = 0; i < (await left.count()); i++) {
-      if (await left.nth(i).isDisabled()) continue
-      await left.nth(i).click()
-      for (let j = 0; j < (await right.count()) && !(await left.nth(i).isDisabled()); j++) {
-        if (!(await right.nth(j).isDisabled())) await right.nth(j).click()
-      }
-    }
-    return
-  }
-  const options = page.locator('button[aria-pressed]:enabled')
-  if ((await options.count()) > 0) return options.first().click()
-  await page.getByRole('group', { name: 'Bausteine' }).getByRole('button').first().click()
-}
+import { expect, test } from '@playwright/test'
+import { logIn, playToEnd } from './helpers.ts'
 
 test('a Learner plays the sample Lesson to the end screen, with real audio, and after a reload Home shows it done', async ({ page }) => {
   await logIn(page)
@@ -40,16 +13,7 @@ test('a Learner plays the sample Lesson to the end screen, with real audio, and 
   await expect(page.getByText('Scharf?')).toBeVisible()
 
   await page.getByRole('button', { name: 'Jetzt üben' }).click()
-  const done = page.getByRole('heading', { name: 'Lektion geschafft!' })
-  for (let guard = 0; guard < 80 && !(await done.isVisible()); guard++) {
-    const heading = (await page.getByRole('heading', { level: 2 }).textContent())!
-    await answerSomehow(page, heading)
-    await page.getByRole('button', { name: 'Prüfen' }).click()
-    await expect(page.getByRole('status')).toContainText(/Richtig!|Nicht ganz\./)
-    await page.getByRole('button', { name: 'Weiter' }).click()
-  }
-
-  await expect(done).toBeVisible()
+  await playToEnd(page, 'Lektion geschafft!')
   await expect(page.getByText(/^\+1[05] XP$/)).toBeVisible()
   await expect(page.getByRole('list', { name: 'Bewertung pro Wort' })).toContainText('不辣')
   await expect(page.getByRole('status')).toHaveText('Gespeichert ✓')

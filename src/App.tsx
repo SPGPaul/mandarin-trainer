@@ -5,7 +5,7 @@ import { AuthProvider, useAuth } from './auth/AuthContext.tsx'
 import type { Backend } from './backend/types.ts'
 import { HomePage } from './pages/HomePage.tsx'
 import { LessonPage } from './pages/LessonPage.tsx'
-import { ReviewPage } from './pages/ReviewPage.tsx'
+import { ReviewPage, ReviewSessionPage } from './pages/ReviewPage.tsx'
 import { LeaderboardPage } from './pages/LeaderboardPage.tsx'
 import { LoginPage } from './pages/LoginPage.tsx'
 import { SettingsPage } from './pages/SettingsPage.tsx'
@@ -43,8 +43,10 @@ function Gate({ backend }: { backend: Backend }) {
 }
 
 function Shell({ backend }: { backend: Backend }) {
-  // A Lesson takes the whole screen; its ✕ leads back.
-  const inLesson = useMatch('/lesson/:lessonId') !== null
+  // A Lesson or review session takes the whole screen; its ✕ leads back.
+  const lessonMatch = useMatch('/lesson/:lessonId')
+  const reviewMatch = useMatch('/review/session')
+  const inLesson = lessonMatch !== null || reviewMatch !== null
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-bg text-ink">
       <main className={inLesson ? 'flex-1 px-4 pt-4' : 'flex-1 px-4 pt-4 pb-24'}>
@@ -52,6 +54,7 @@ function Shell({ backend }: { backend: Backend }) {
           <Route path="/" element={<HomePage />} />
           <Route path="/lesson/:lessonId" element={<LessonPage />} />
           <Route path="/review" element={<ReviewPage />} />
+          <Route path="/review/session" element={<ReviewSessionPage />} />
           <Route path="/leaderboard" element={<LeaderboardPage backend={backend} />} />
           <Route path="/settings" element={<SettingsPage />} />
         </Routes>

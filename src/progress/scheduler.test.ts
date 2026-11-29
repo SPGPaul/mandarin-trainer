@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { scheduleSession } from './scheduler.ts'
+import { dueItems, scheduleSession } from './scheduler.ts'
 
 const NOW = new Date('2026-12-01T10:00:00.000Z')
 
@@ -41,5 +41,32 @@ describe('scheduling a finished Lesson', () => {
 
     expect(cards[0]).toMatchObject({ item: 'bula', state: 'relearning', reps: 5, lapses: 1 })
     expect(reviews[0]).toMatchObject({ item: 'bula', grade: 'again', rating: 1, state: 'review' })
+  })
+})
+
+describe('the due Items', () => {
+  const learnt = (item: string, grade: 'again' | 'good', at: Date) => scheduleSession({}, { [item]: grade }, at).cards[0]
+
+  it('are exactly the cards the scheduler would reschedule now, the most overdue first', () => {
+    const cards = {
+      // Again at 10:00 is due again 1 minute later; Good at 10:00 ten minutes later.
+      cha: learnt('cha', 'good', NOW),
+      shui: learnt('shui', 'again', NOW),
+      bula: learnt('bula', 'again', new Date(NOW.getTime() - 3600_000)),
+    }
+    const at = new Date(NOW.getTime() + 2 * 60_000)
+
+    expect(dueItems(cards, at)).toEqual(['bula', 'shui'])
+    const rescheduled = scheduleSession(cards, { cha: 'good', shui: 'good', bula: 'good' }, at).cards.map((c) => c.item)
+    expect(rescheduled.sort()).toEqual(['bula', 'shui'])
+  })
+
+  it('include a card that is due this very moment', () => {
+    const shui = learnt('shui', 'again', NOW)
+    expect(dueItems({ shui }, new Date(shui.due))).toEqual(['shui'])
+  })
+
+  it('are none for a new Learner', () => {
+    expect(dueItems({}, NOW)).toEqual([])
   })
 })

@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { course } from '../content/index.ts'
 import { lessonStatus } from '../progress/path.ts'
 import { dailyXp, streak, studyDay } from '../progress/rules.ts'
+import { dueInCourse } from '../progress/due.ts'
 import { useProgress } from '../progress/ProgressContext.tsx'
 import { streakLabel } from './streakLabel.ts'
 
@@ -11,6 +12,7 @@ export function HomePage() {
   const { status: loading, progress } = useProgress()
   const status = lessonStatus(course, progress.completedLessons)
   const [today] = useState(() => studyDay(new Date()))
+  const due = dueInCourse(course, progress).length
   return (
     <section aria-busy={loading === 'loading'}>
       <div className="flex items-center justify-between">
@@ -28,6 +30,21 @@ export function HomePage() {
           Fortschritt konnte nicht geladen werden. Neuer Versuch läuft …
         </p>
       )}
+      {loading === 'ready' &&
+        (due > 0 ? (
+          <Link to="/review" className="mt-3 flex items-center justify-between rounded-2xl border border-accent bg-card p-4 font-bold">
+            <span>
+              <span aria-hidden>🔁 </span>
+              {due === 1 ? '1 Item fällig' : `${due} Items fällig`}
+            </span>
+            <span className="text-sm text-accent">Wiederholen</span>
+          </Link>
+        ) : (
+          <p className="mt-3 rounded-2xl border border-line p-4 text-sm text-mute">
+            <span aria-hidden>🔁 </span>
+            <span>Keine Items fällig</span>
+          </p>
+        ))}
       {course.stages
         .filter((stage) => stage.units.some((u) => u.lessons.length > 0))
         .map((stage) => (

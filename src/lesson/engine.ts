@@ -49,6 +49,8 @@ export interface LessonRun {
   lesson: Lesson
   steps: Step[]
   index: number
+  /** A review session of due Items rather than a Lesson from the path. */
+  review: boolean
   redo: boolean
   /** Step index → how its answer went. */
   outcomes: Record<number, Outcome>
@@ -59,11 +61,17 @@ export interface StartOptions {
   random?: () => number
   /** The Learner finished this Lesson before: it earns redo XP. */
   redo?: boolean
+  /** The Learner's due Items, most overdue first; up to REVIEW_IN_LESSON of them are mixed into the Lesson. */
+  review?: string[]
 }
 
 const MAX_EXERCISES = 15
 const TONE_DRILLS = 3
 const MATCH_PAIRS = 5
+/** At most this many due Items from earlier Lessons are mixed into a Lesson. */
+export const REVIEW_IN_LESSON = 3
+/** At most this many due Items make one review session; the rest wait for the next one. */
+export const REVIEW_SIZE = 20
 
 function shuffle<T>(list: readonly T[], random: () => number): T[] {
   const out = [...list]
@@ -157,8 +165,11 @@ function pinnedExercise(pin: PinnedExercise, lesson: Lesson, course: Course, ran
 
 const sameExercise = (a: Exercise, b: Exercise) => a.kind === b.kind && a.items.join() === b.items.join()
 
-/** The Practice part: pinned Exercises first, then generated ones, interleaved by kind; match pairs last. */
-function practice(lesson: Lesson, course: Course, random: () => number): Exercise[] {
+/**
+ * The Practice part: pinned Exercises first, then generated ones, interleaved by kind; match pairs last.
+ * A listen-and-pick for each mixed-in due Item is spread among them.
+ */
+function practice(lesson: Lesson, course: Course, review: string[], random: () => number): Exercise[] {
   const newItems = lesson.newItems.map((id) => course.items[id])
   const listens = newItems.map((item) => listen(item, lesson, course, random))
   const tones = shuffle(
@@ -190,11 +201,23 @@ function practice(lesson: Lesson, course: Course, random: () => number): Exercis
 
   const pinned = lesson.pinned.flatMap((pin) => pinnedExercise(pin, lesson, course, random) ?? [])
   const generated = mixed.filter((e) => !pinned.some((p) => sameExercise(p, e)))
+  const own = new Set(lessonItemIds(lesson))
+  const reviews = review
+    .filter((id) => course.items[id] && !own.has(id))
+    .slice(0, REVIEW_IN_LESSON)
+    .map((id) => listen(course.items[id], lesson, course, random))
+  const room = MAX_EXERCISES - reviews.length
   const all = [...pinned, ...generated]
+  // Make room by dropping generated tone drills on Items first, then trim from the end.
+  while (all.length > room) {
+    const drop = all.findLastIndex((e) => e.kind === 'tone' && e.item !== undefined && !pinned.includes(e))
+    if (drop < 0) break
+    all.splice(drop, 1)
+  }
   // Keep the match pairs when trimming to the maximum.
-  if (all.length <= MAX_EXERCISES) return all
   const match = all.findLast((e) => e.kind === 'match')
-  const rest = all.filter((e) => e !== match).slice(0, match ? MAX_EXERCISES - 1 : MAX_EXERCISES)
+  const rest = all.filter((e) => e !== match).slice(0, match ? room - 1 : room)
+  reviews.forEach((e, i) => rest.splice(Math.round(((i + 1) * rest.length) / (reviews.length + 1)) + i, 0, e))
   return match ? [...rest, match] : rest
 }
 
@@ -217,10 +240,36 @@ export function startLesson(course: Course, lessonId: string, options: StartOpti
   if (!lesson) throw new Error(`No Lesson ${lessonId}`)
   const steps: Step[] = [
     ...(lesson.scene.length > 0 ? [{ type: 'scene' } as const] : []),
-    ...practice(lesson, course, random).map((exercise) => ({ type: 'exercise', exercise, retry: false }) as const),
+    ...practice(lesson, course, options.review ?? [], random).map((exercise) => ({ type: 'exercise', exercise, retry: false }) as const),
     ...rolePlay(lesson.scene, random).map((turn) => ({ type: 'role-play', turn }) as const),
   ]
-  return { lesson, steps, index: 0, redo: options.redo ?? false, outcomes: {} }
+  return { lesson, steps, index: 0, review: false, redo: options.redo ?? false, outcomes: {} }
+}
+
+/**
+ * A review session of due Items (most overdue first, at most REVIEW_SIZE): a listen-and-pick for
+ * each, then match pairs. It is run, answered and graded like a Lesson, but earns no Lesson XP.
+ */
+export function startReview(course: Course, due: string[], options: Pick<StartOptions, 'random'> = {}): LessonRun {
+  const random = options.random ?? Math.random
+  const items = [...new Set(due)].filter((id) => course.items[id]).slice(0, REVIEW_SIZE)
+  const lesson: Lesson = {
+    id: 'review',
+    unit: 'review',
+    stage: 1,
+    order: 0,
+    title: 'Wiederholen',
+    scene: [],
+    newItems: items,
+    sentences: [],
+    pinned: [],
+    drills: { tones: [], sounds: [] },
+  }
+  const exercises: Exercise[] = shuffle(items, random).map((id) => listen(course.items[id], lesson, course, random))
+  const matchItems = shuffle(items, random).slice(0, MATCH_PAIRS)
+  if (matchItems.length >= 2) exercises.push({ kind: 'match', items: matchItems })
+  const steps: Step[] = exercises.map((exercise) => ({ type: 'exercise', exercise, retry: false }))
+  return { lesson, steps, index: 0, review: true, redo: false, outcomes: {} }
 }
 
 export function current(run: LessonRun): Step {
@@ -281,6 +330,7 @@ export interface LessonResult {
   grades: Record<string, Grade>
   /** Wrong answers in the whole Lesson, retries and Role-play included. */
   mistakes: number
+  /** Lesson XP (0 for a review session). XP for reviewed Items is added when the session is saved. */
   xp: number
 }
 
@@ -306,7 +356,7 @@ export function result(run: LessonRun): LessonResult {
     const grade: Grade = !outcome.correct ? 'again' : outcome.hint || outcome.ms > SLOW_MS ? 'hard' : 'good'
     for (const id of stepItems(run.steps[Number(index)])) grades[id] = worse(grades[id], grade)
   }
-  return { grades, mistakes, xp: lessonXp(run.redo, mistakes) }
+  return { grades, mistakes, xp: run.review ? 0 : lessonXp(run.redo, mistakes) }
 }
 
 const RANK: Record<Grade, number> = { again: 0, hard: 1, good: 2 }

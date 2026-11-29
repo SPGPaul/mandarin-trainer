@@ -76,6 +76,16 @@ function fromFsrs(item: string, card: Card): CardState {
   }
 }
 
+const isDue = (card: CardState, now: Date) => new Date(card.due).getTime() <= now.getTime()
+
+/** The Items whose cards are due now (the ones a session would reschedule), the most overdue first. */
+export function dueItems(cards: Record<string, CardState>, now: Date): string[] {
+  return Object.values(cards)
+    .filter((card) => isDue(card, now))
+    .sort((a, b) => new Date(a.due).getTime() - new Date(b.due).getTime())
+    .map((card) => card.item)
+}
+
 /** Applies a session's grades (one per Item) to the Learner's cards. Returns only the cards that changed. */
 export function scheduleSession(
   cards: Record<string, CardState>,
@@ -87,7 +97,7 @@ export function scheduleSession(
   for (const [item, grade] of Object.entries(grades)) {
     const stored = cards[item]
     // A card is only updated when due, or on first learning; practising it early changes nothing.
-    if (stored && new Date(stored.due).getTime() > now.getTime()) continue
+    if (stored && !isDue(stored, now)) continue
     const { card, log } = scheduler.next(stored ? toFsrs(stored) : createEmptyCard(now), now, RATING[grade])
     changed.push(fromFsrs(item, card))
     reviews.push({

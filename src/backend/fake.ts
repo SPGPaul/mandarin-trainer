@@ -103,7 +103,7 @@ export function createFakeBackend(users: FakeUser[], options: FakeOptions = {}):
       for (const card of batch.cards) next.cards[card.item] = card
       next.reviews.push(...batch.reviews)
       next.xp.push(...batch.xp)
-      next.completions.push({ session: batch.id, lessonId: batch.lessonId, completedAt: batch.completedAt })
+      if (batch.kind === 'lesson') next.completions.push({ session: batch.id, lessonId: batch.lessonId, completedAt: batch.completedAt })
       rows.set(username, next)
       options.storage?.setItem(progressKey(username), JSON.stringify(next))
     },
