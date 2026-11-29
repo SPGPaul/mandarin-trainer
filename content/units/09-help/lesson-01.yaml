@@ -1,0 +1,58 @@
+id: help-1
+unit: help
+order: 1
+title: Mir geht's nicht gut
+
+# Morgens im Hostelzimmer, mit Wang Li
+scene:
+  - speaker: Wang Li
+    hanzi: 你怎么了？
+    pinyin: nǐ zěnme le?
+    german: Was ist los mit dir?
+    items: [nizenmele]
+  - speaker: Du
+    learner: true
+    hanzi: 我不舒服，头疼。
+    pinyin: wǒ bù shūfu, tóuténg.
+    german: Mir geht's nicht gut, ich habe Kopfschmerzen.
+    items: [bushufu, touteng]
+  - speaker: Wang Li
+    hanzi: 发烧吗？
+    pinyin: fāshāo ma?
+    german: Hast du Fieber?
+    items: [fashao]
+  - speaker: Du
+    learner: true
+    hanzi: 不发烧。
+    pinyin: bù fāshāo.
+    german: Nein, kein Fieber.
+  - speaker: Wang Li
+    hanzi: 你感冒了。今天多休息！
+    pinyin: nǐ gǎnmào le. jīntiān duō xiūxi!
+    german: Du hast dich erkältet. Ruh dich heute viel aus!
+    items: [ganmao, duoxiuxi]
+  - speaker: Du
+    learner: true
+    hanzi: 好。我要喝热水。
+    pinyin: hǎo. wǒ yào hē rèshuǐ.
+    german: Gut. Ich trinke heißes Wasser.
+  - speaker: Wang Li
+    hanzi: 好，没问题。
+    pinyin: hǎo, méi wèntí.
+    german: Gut, kein Problem.
+
+newItems: [nizenmele, bushufu, touteng, fashao, ganmao, duoxiuxi]
+
+sentences:
+  - id: not-well
+    items: [wo, bushufu]
+    german: Mir geht es nicht gut.
+  - id: headache
+    items: [wo, touteng]
+    german: Ich habe Kopfschmerzen.
+  - id: fever
+    items: [ni, fashao, ma]
+    german: Hast du Fieber?
+  - id: rest-today
+    items: [jintian, duoxiuxi]
+    german: Ruh dich heute viel aus!

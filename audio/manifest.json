@@ -399,7 +399,38 @@
     "jidianjihe": "0b42bac3eea6ec5c.mp3",
     "jihe": "ae78dd660fa54473.mp3",
     "biechidao": "778fdcf435d0763f.mp3",
-    "rentaiduole": "04d2c65ef5bbff28.mp3"
+    "rentaiduole": "04d2c65ef5bbff28.mp3",
+    "nizenmele": "34159934d17dcb0b.mp3",
+    "bushufu": "b246299120eb52d6.mp3",
+    "touteng": "4d08e2e428b9e63d.mp3",
+    "fashao": "9d74100ee8c8af58.mp3",
+    "ganmao": "23df553b540e022d.mp3",
+    "duoxiuxi": "1454999abb32db89.mp3",
+    "yaodian": "7cbb1887290a836b.mp3",
+    "laduzi": "7c3669fb0fc622ed.mp3",
+    "yao-medicine": "6d3e0341e6559f8c.mp3",
+    "yitianjici": "5b7c39868fe96452.mp3",
+    "ci-times": "bd4f8ddd1456c349.mp3",
+    "duoheshui": "d5b4acf6ffa76716.mp3",
+    "yiyuan": "2529856ff787c69f.mp3",
+    "yisheng": "d26e1cf8c97d41c5.mp3",
+    "narbushufu": "700ebbc4b7936c2a.mp3",
+    "teng": "efd9bc936b650510.mp3",
+    "jiancha": "fe5df38723ff8db4.mp3",
+    "buyaojin": "6abb0734673c233b.mp3",
+    "jiuming": "3fc02f3f0d101632.mp3",
+    "qingbangbangwo": "9d7a20da1202b59e.mp3",
+    "kuaijiaojiuhuche": "c9185605eb718956.mp3",
+    "jiuhuche": "2e9cedd316678315.mp3",
+    "xiaoxin": "4e785a44942bc193.mp3",
+    "weixian": "e42279bf6c0d1752.mp3",
+    "paichusuo": "4340d206b909a049.mp3",
+    "jingcha": "8837920cd4e9fce5.mp3",
+    "woyaobaojing": "909e8416500745f9.mp3",
+    "wodeqianbaodiule": "faad90bf9abb3d2b.mp3",
+    "qianbao": "bda0ae2974c469c5.mp3",
+    "beitoule": "94bc24de101e07b8.mp3",
+    "dashiguan": "0fbe3ee5473ba604.mp3"
   },
   "lines": {
     "hello-1": [
@@ -891,6 +922,53 @@
       "32bef91701acafec.mp3",
       "0bb712913e4864e3.mp3",
       "a94841d2d039c173.mp3"
+    ],
+    "help-1": [
+      "6b6dd8812a2351a0.mp3",
+      "4c9f031c30c40676.mp3",
+      "42f07741ff60633e.mp3",
+      "5bf3741edb8e8fcf.mp3",
+      "7c145e55889387bc.mp3",
+      "91901d6a633714bb.mp3",
+      "443a2912f9fdafc6.mp3"
+    ],
+    "help-2": [
+      "59076afba93bbd6d.mp3",
+      "ea5a6a627a5487be.mp3",
+      "4e6b0dab8837b83f.mp3",
+      "e372f15796c2069f.mp3",
+      "cdd87ec688398c82.mp3",
+      "0d7203f546602cec.mp3",
+      "429647c89af8143b.mp3"
+    ],
+    "help-3": [
+      "5d91f1b8e2456545.mp3",
+      "c00da4633a49dfcd.mp3",
+      "382b673327dfb123.mp3",
+      "645bf0c0ef38c9e6.mp3",
+      "9fef0cdb21e24f43.mp3",
+      "eda284ce2e1916cf.mp3",
+      "2eae68ac5142f173.mp3",
+      "4b68963f3301545a.mp3"
+    ],
+    "help-4": [
+      "8c106f8bbf9d26a3.mp3",
+      "f0628e52c9618254.mp3",
+      "a1451381dd3f4ad5.mp3",
+      "de68187c57c992ae.mp3",
+      "a3130d74e550a7c2.mp3",
+      "e625a6d79d96efd5.mp3",
+      "eafd9b1d20ae9272.mp3"
+    ],
+    "help-5": [
+      "f34b8108aa280725.mp3",
+      "cc02768c56172315.mp3",
+      "f752c4e396562bb1.mp3",
+      "8f253a5d13159c0e.mp3",
+      "0d3662fcc3b5d121.mp3",
+      "3919fa1ec746b153.mp3",
+      "f4fdfd9b9fe390a8.mp3",
+      "b7fd9409d5b4d876.mp3"
     ]
   },
   "sentences": {
@@ -1228,6 +1306,37 @@
       "meet-at-entrance": "7e19f2cc7f3142d1.mp3",
       "tomorrow-dont-be-late": "244d399ec2d2570f.mp3",
       "weekend-too-full": "2b1d830b9cd203c1.mp3"
+    },
+    "help-1": {
+      "not-well": "794e954fbd168663.mp3",
+      "headache": "17d3698cdd474a96.mp3",
+      "fever": "8d23f781dce4bc23.mp3",
+      "rest-today": "c4bb2ebc1114ca83.mp3"
+    },
+    "help-2": {
+      "pharmacy-where": "63f28df989ceb781.mp3",
+      "diarrhoea": "8b2b201b93f65d62.mp3",
+      "how-often-this": "c63974092cdcf354.mp3",
+      "twice": "40c2205ccb4c735f.mp3",
+      "drink-water-please": "2b945b73555cc18f.mp3"
+    },
+    "help-3": {
+      "hospital-where": "5b1cad6d628b9b1f.mp3",
+      "where-hurts": "1ccd8ab25686184f.mp3",
+      "go-to-hospital": "da261cf406eb1b6e.mp3",
+      "cold-not-serious": "ad7c428e4ac09535.mp3"
+    },
+    "help-4": {
+      "caution-danger": "b3b416fb3e41b071.mp3",
+      "friend-unwell": "86b3450c9917d9d2.mp3",
+      "here-dangerous": "5f4500dc46316ea6.mp3",
+      "help-please": "f7a4ca5fef34f68d.mp3"
+    },
+    "help-5": {
+      "police-station-where": "304a05bda037d23c.mp3",
+      "phone-stolen": "3e396f88519c2d15.mp3",
+      "embassy-in-beijing": "98037812fb26a796.mp3",
+      "police-there": "67a69b6ad6bc95c0.mp3"
     }
   },
   "syllables": {
@@ -1550,6 +1659,25 @@
     "ri4": "b32a59c854e8fc1f.mp3",
     "kuo4": "10ece49e157d1fbc.mp3",
     "chi2": "82059b43f2bda796.mp3",
+    "tou2": "3c5fa32d5ad9353f.mp3",
+    "teng2": "564c3d3b42a96cf0.mp3",
+    "shao1": "e1376e1999574ccc.mp3",
+    "gan3": "ba43d38fca96d58f.mp3",
+    "mao4": "5f0d4e5c8a447f8c.mp3",
+    "la1": "ef94b1ed674f8ad5.mp3",
+    "du4": "4d860cd8068e9012.mp3",
+    "ci4": "a8bf51c3f6c52cc3.mp3",
+    "yuan4": "dbd6df4a7f456b99.mp3",
+    "jin3": "2ef76c85fba805d2.mp3",
+    "ming4": "ebf17ab0deec3ab7.mp3",
+    "xin1": "0264b4db00131951.mp3",
+    "xian3": "7bbf42aa0352d37a.mp3",
+    "pai4": "5ebc0a7bf52fe5d8.mp3",
+    "suo3": "e64f29f182c81001.mp3",
+    "bao4": "7d039c3ff4ccd2a0.mp3",
+    "diu1": "43df4cc2a9e646af.mp3",
+    "bei4": "eacdc194980b2e31.mp3",
+    "tou1": "22273a975e9dcf2a.mp3",
     "ma1": "eb9172a1f2627ba8.mp3",
     "ma2": "fae2036acd6fa809.mp3",
     "ma4": "47aad196c117aa31.mp3",

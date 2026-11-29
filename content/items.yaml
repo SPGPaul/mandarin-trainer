@@ -3336,3 +3336,263 @@
   kind: phrase
   level: travel
   source: ai
+
+# Unit 9 Help & health
+# Lesson 1 Mir geht's nicht gut
+- id: nizenmele
+  hanzi: 你怎么了
+  pinyin: nǐ zěnme le
+  german: Was ist los?
+  kind: phrase
+  level: travel
+  source: handedict
+  phonemes: ni↗ ʦə↓nmɤ lɤ   # Kokoro reads ni↓ ʦə↓n; force the natural ní zěnme (third-tone sandhi)
+
+- id: bushufu
+  hanzi: 不舒服
+  pinyin: bù shūfu
+  german: sich nicht wohlfühlen
+  kind: word
+  level: travel
+  source: handedict
+  phonemes: pu↘ ʂu→fu   # Kokoro gives 服 a second tone; it is neutral
+
+- id: touteng
+  hanzi: 头疼
+  pinyin: tóuténg
+  german: Kopfschmerzen
+  kind: word
+  level: 6
+  source: handedict
+
+- id: fashao
+  hanzi: 发烧
+  pinyin: fāshāo
+  german: Fieber haben
+  kind: word
+  level: 4
+  source: handedict
+
+- id: ganmao
+  hanzi: 感冒
+  pinyin: gǎnmào
+  german: Erkältung; sich erkälten
+  kind: word
+  level: 3
+  source: handedict
+
+- id: duoxiuxi
+  hanzi: 多休息
+  pinyin: duō xiūxi
+  german: Ruh dich viel aus!
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: two→ ɕjou→ɕi   # Kokoro gives 息 a first tone; it is neutral
+
+# Lesson 2 In der Apotheke
+- id: yaodian
+  hanzi: 药店
+  pinyin: yàodiàn
+  german: Apotheke
+  kind: word
+  level: 2
+  source: handedict
+
+- id: laduzi
+  hanzi: 拉肚子
+  pinyin: lā dùzi
+  german: Durchfall haben
+  kind: word
+  level: travel
+  source: handedict
+
+- id: yao-medicine
+  hanzi: 药
+  pinyin: yào
+  german: Medikament
+  kind: word
+  level: 2
+  source: handedict
+
+- id: yitianjici
+  hanzi: 一天几次
+  pinyin: yì tiān jǐ cì
+  german: Wie oft am Tag?
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: i↘tʰjɛ→n ʨi↓ʦʰɨ↘   # Kokoro reads yī tiān; force the spoken yì
+
+- id: ci-times
+  hanzi: 次
+  pinyin: cì
+  german: Mal (Zählwort)
+  kind: word
+  level: 1
+  source: cc-cedict
+
+- id: duoheshui
+  hanzi: 多喝水
+  pinyin: duō hē shuǐ
+  german: Trink viel Wasser!
+  kind: phrase
+  level: travel
+  source: ai
+
+# Lesson 3 Beim Arzt
+- id: yiyuan
+  hanzi: 医院
+  pinyin: yīyuàn
+  german: Krankenhaus
+  kind: word
+  level: 1
+  source: handedict
+
+- id: yisheng
+  hanzi: 医生
+  pinyin: yīshēng
+  german: Arzt, Ärztin
+  kind: word
+  level: 1
+  source: handedict
+
+- id: narbushufu
+  hanzi: 哪儿不舒服
+  pinyin: nǎr bù shūfu
+  german: Was fehlt dir?
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: na↓ɚ pu↘ ʂu→fu   # Kokoro gives 儿 and 服 a second tone; 儿 only adds the r, 服 is neutral
+
+- id: teng
+  hanzi: 疼
+  pinyin: téng
+  german: wehtun
+  kind: word
+  level: 2
+  source: handedict
+
+- id: jiancha
+  hanzi: 检查
+  pinyin: jiǎnchá
+  german: untersuchen
+  kind: word
+  level: 2
+  source: handedict
+
+- id: buyaojin
+  hanzi: 不要紧
+  pinyin: bú yàojǐn
+  german: Nicht schlimm.
+  kind: phrase
+  level: 4
+  source: handedict
+
+# Lesson 4 Hilfe!
+- id: jiuming
+  hanzi: 救命
+  pinyin: jiùmìng
+  german: Hilfe!
+  kind: word
+  level: 6
+  source: handedict
+
+- id: qingbangbangwo
+  hanzi: 请帮帮我
+  pinyin: qǐng bāngbāng wǒ
+  german: Bitte hilf mir!
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: kuaijiaojiuhuche
+  hanzi: 快叫救护车
+  pinyin: kuài jiào jiùhùchē
+  german: Ruf schnell einen Krankenwagen!
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: jiuhuche
+  hanzi: 救护车
+  pinyin: jiùhùchē
+  german: Krankenwagen
+  kind: word
+  level: 7-9
+  source: handedict
+
+- id: xiaoxin
+  hanzi: 小心
+  pinyin: xiǎoxīn
+  german: Vorsicht!; vorsichtig sein
+  kind: word
+  level: 2
+  source: handedict
+
+- id: weixian
+  hanzi: 危险
+  pinyin: wēixiǎn
+  german: Gefahr; gefährlich
+  kind: word
+  level: 3
+  source: handedict
+
+# Lesson 5 Die Geldbörse ist weg
+- id: paichusuo
+  hanzi: 派出所
+  pinyin: pàichūsuǒ
+  german: Polizeiwache
+  kind: word
+  level: travel
+  source: handedict
+
+- id: jingcha
+  hanzi: 警察
+  pinyin: jǐngchá
+  german: Polizei; Polizist, Polizistin
+  kind: word
+  level: 3
+  source: handedict
+
+- id: woyaobaojing
+  hanzi: 我要报警
+  pinyin: wǒ yào bàojǐng
+  german: Ich möchte das der Polizei melden.
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: wodeqianbaodiule
+  hanzi: 我的钱包丢了
+  pinyin: wǒ de qiánbāo diū le
+  german: Meine Geldbörse ist weg.
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: qianbao
+  hanzi: 钱包
+  pinyin: qiánbāo
+  german: Geldbörse
+  kind: word
+  level: 1
+  source: handedict
+
+- id: beitoule
+  hanzi: 被偷了
+  pinyin: bèi tōu le
+  german: gestohlen worden
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: dashiguan
+  hanzi: 大使馆
+  pinyin: dàshǐguǎn
+  german: Botschaft
+  kind: word
+  level: 3
+  source: handedict
+  phonemes: ta↘ʂɨ↗kwa↓n   # Kokoro reads ʂɨ↓kwa↓n; force the natural shí guǎn (third-tone sandhi)

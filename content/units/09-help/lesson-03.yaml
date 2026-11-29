@@ -1,0 +1,64 @@
+id: help-3
+unit: help
+order: 3
+title: Beim Arzt
+
+# Auf dem Weg ins Krankenhaus und bei der Ärztin
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 请问，医院在哪儿？
+    pinyin: qǐngwèn, yīyuàn zài nǎr?
+    german: Entschuldigung, wo ist das Krankenhaus?
+    items: [yiyuan]
+  - speaker: Passantin
+    hanzi: 就在前面。
+    pinyin: jiù zài qiánmiàn.
+    german: Gleich da vorne.
+  - speaker: Ärztin
+    hanzi: 你好，我是医生。哪儿不舒服？
+    pinyin: nǐ hǎo, wǒ shì yīshēng. nǎr bù shūfu?
+    german: Hallo, ich bin die Ärztin. Was fehlt dir?
+    items: [yisheng, narbushufu]
+  - speaker: Du
+    learner: true
+    hanzi: 这里疼。
+    pinyin: zhèlǐ téng.
+    german: Hier tut es weh.
+    items: [teng]
+  - speaker: Ärztin
+    hanzi: 好，我给你检查。
+    pinyin: hǎo, wǒ gěi nǐ jiǎnchá.
+    german: Gut, ich untersuche dich.
+    items: [jiancha]
+  - speaker: Du
+    learner: true
+    hanzi: 严重吗？
+    pinyin: yánzhòng ma?
+    german: Ist es schlimm?
+  - speaker: Ärztin
+    hanzi: 不要紧。多休息，多喝水。
+    pinyin: bú yàojǐn. duō xiūxi, duō hē shuǐ.
+    german: Nicht schlimm. Ruh dich aus und trink viel Wasser.
+    items: [buyaojin]
+  - speaker: Du
+    learner: true
+    hanzi: 好，谢谢医生！
+    pinyin: hǎo, xièxie yīshēng!
+    german: Gut, danke, Frau Doktor!
+
+newItems: [yiyuan, yisheng, narbushufu, teng, jiancha, buyaojin]
+
+sentences:
+  - id: hospital-where
+    items: [yiyuan, zai-at, nar-where]
+    german: Wo ist das Krankenhaus?
+  - id: where-hurts
+    items: [ni, nar-where, teng]
+    german: Wo tut es dir weh?
+  - id: go-to-hospital
+    items: [wo, qu-go, yiyuan]
+    german: Ich gehe ins Krankenhaus.
+  - id: cold-not-serious
+    items: [ganmao, buyaojin]
+    german: Eine Erkältung ist nicht schlimm.

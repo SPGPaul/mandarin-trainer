@@ -1,0 +1,58 @@
+id: help-4
+unit: help
+order: 4
+title: Hilfe!
+
+# Auf der Straße, ein Freund bricht zusammen
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 救命！请帮帮我！
+    pinyin: jiùmìng! qǐng bāngbāng wǒ!
+    german: Hilfe! Bitte hilf mir!
+    items: [jiuming, qingbangbangwo]
+  - speaker: Passant
+    hanzi: 怎么了？
+    pinyin: zěnme le?
+    german: Was ist passiert?
+  - speaker: Du
+    learner: true
+    hanzi: 我的朋友不舒服！
+    pinyin: wǒ de péngyou bù shūfu!
+    german: Meinem Freund geht es sehr schlecht!
+  - speaker: Passant
+    hanzi: 快叫救护车！
+    pinyin: kuài jiào jiùhùchē!
+    german: Ruf schnell einen Krankenwagen!
+    items: [kuaijiaojiuhuche, jiuhuche]
+  - speaker: Du
+    learner: true
+    hanzi: 你可以打电话吗？
+    pinyin: nǐ kěyǐ dǎ diànhuà ma?
+    german: Kannst du anrufen?
+  - speaker: Passant
+    hanzi: 好。小心，那儿很危险！
+    pinyin: hǎo. xiǎoxīn, nàr hěn wēixiǎn!
+    german: Gut. Vorsicht, dort ist es gefährlich!
+    items: [xiaoxin, weixian]
+  - speaker: Du
+    learner: true
+    hanzi: 谢谢你！
+    pinyin: xièxie nǐ!
+    german: Danke dir!
+
+newItems: [jiuming, qingbangbangwo, kuaijiaojiuhuche, jiuhuche, xiaoxin, weixian]
+
+sentences:
+  - id: caution-danger
+    items: [xiaoxin, weixian]
+    german: Vorsicht, Gefahr!
+  - id: friend-unwell
+    items: [wo, pengyou, bushufu]
+    german: Meinem Freund geht es nicht gut.
+  - id: here-dangerous
+    items: [zheli, hen, weixian]
+    german: Hier ist es gefährlich.
+  - id: help-please
+    items: [jiuming, qingbangbangwo]
+    german: Hilfe! Bitte hilf mir!

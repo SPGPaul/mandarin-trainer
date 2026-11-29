@@ -1,0 +1,64 @@
+id: help-5
+unit: help
+order: 5
+title: Die Geldbörse ist weg
+
+# Auf dem Weg zur Polizeiwache und dort
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 请问，派出所在哪儿？
+    pinyin: qǐngwèn, pàichūsuǒ zài nǎr?
+    german: Entschuldigung, wo ist die Polizeiwache?
+    items: [paichusuo]
+  - speaker: Passant
+    hanzi: 在银行旁边。你找警察吗？
+    pinyin: zài yínháng pángbiān. nǐ zhǎo jǐngchá ma?
+    german: Neben der Bank. Suchst du die Polizei?
+    items: [jingcha]
+  - speaker: Du
+    learner: true
+    hanzi: 你好，我要报警。我的钱包丢了。
+    pinyin: nǐ hǎo, wǒ yào bàojǐng. wǒ de qiánbāo diū le.
+    german: Hallo, ich möchte etwas melden. Meine Geldbörse ist weg.
+    items: [woyaobaojing, wodeqianbaodiule, qianbao]
+  - speaker: Polizistin
+    hanzi: 在哪儿丢的？
+    pinyin: zài nǎr diū de?
+    german: Wo hast du sie verloren?
+  - speaker: Du
+    learner: true
+    hanzi: 在地铁上，被偷了！
+    pinyin: zài dìtiě shàng, bèi tōu le!
+    german: In der U-Bahn. Sie ist gestohlen worden!
+    items: [beitoule]
+  - speaker: Polizistin
+    hanzi: 护照也丢了吗？
+    pinyin: hùzhào yě diū le ma?
+    german: Ist dein Pass auch weg?
+  - speaker: Du
+    learner: true
+    hanzi: 对，护照也丢了！
+    pinyin: duì, hùzhào yě diū le!
+    german: Ja, der Pass ist auch weg!
+  - speaker: Polizistin
+    hanzi: 别急。你要去德国大使馆。
+    pinyin: bié jí. nǐ yào qù Déguó dàshǐguǎn.
+    german: Keine Sorge. Du musst zur deutschen Botschaft.
+    items: [dashiguan]
+
+newItems: [paichusuo, jingcha, woyaobaojing, wodeqianbaodiule, qianbao, beitoule, dashiguan]
+
+sentences:
+  - id: police-station-where
+    items: [paichusuo, zai-at, nar-where]
+    german: Wo ist die Polizeiwache?
+  - id: phone-stolen
+    items: [shouji, beitoule]
+    german: Das Handy ist gestohlen worden.
+  - id: embassy-in-beijing
+    items: [deguo, dashiguan, zai-at, beijing]
+    german: Die deutsche Botschaft ist in Peking.
+  - id: police-there
+    items: [jingcha, zai-at, nar-there]
+    german: Die Polizei ist dort.
