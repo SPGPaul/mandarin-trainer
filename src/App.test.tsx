@@ -22,9 +22,11 @@ describe('App shell', () => {
 
   it('opens only the first Lesson of the path for a new Learner; later ones are locked', async () => {
     await renderAt('/')
-    const first = await screen.findByRole('link', { name: /Hallo und danke/ })
-    expect(first).toHaveAttribute('href', '/lesson/hello-1')
+    // The path starts with Unit 0 Pinyin & tones.
+    const first = await screen.findByRole('link', { name: /Die vier Töne/ })
+    expect(first).toHaveAttribute('href', '/lesson/pinyin-1')
     expect(first).toHaveAttribute('aria-current', 'step')
+    expect(screen.queryByRole('link', { name: /Hallo und danke/ })).not.toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Im Restaurant bestellen/ })).not.toBeInTheDocument()
     expect(screen.getByText('Im Restaurant bestellen').closest('li')).toHaveAttribute('aria-disabled', 'true')
   })

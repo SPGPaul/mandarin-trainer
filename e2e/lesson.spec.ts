@@ -30,7 +30,7 @@ async function answerSomehow(page: Page, heading: string) {
 
 test('a Learner plays the sample Lesson to the end screen, with real audio, and after a reload Home shows it done', async ({ page }) => {
   await logIn(page)
-  // The sample Lesson sits behind Unit 1 on the path, so it is opened by its link.
+  // The sample Lesson sits behind Units 0 and 1 on the path, so it is opened by its link.
   await page.goto('/lesson/food-drink-1')
   await expect(page.getByRole('heading', { name: 'Im Restaurant bestellen' })).toBeVisible()
 
@@ -59,5 +59,5 @@ test('a Learner plays the sample Lesson to the end screen, with real audio, and 
   const sample = page.getByRole('link', { name: /Im Restaurant bestellen/ })
   await expect(sample).toHaveAttribute('href', '/lesson/food-drink-1')
   await expect(sample.getByLabel('erledigt')).toBeVisible()
-  await expect(page.getByRole('link', { name: /Hallo und danke/ })).toHaveAttribute('aria-current', 'step')
+  await expect(page.getByRole('link', { name: /Die vier Töne/ })).toHaveAttribute('aria-current', 'step')
 })
