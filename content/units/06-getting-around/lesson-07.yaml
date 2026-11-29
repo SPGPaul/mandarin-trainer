@@ -1,0 +1,64 @@
+id: getting-around-7
+unit: getting-around
+order: 7
+title: Der Zug hat Verspätung
+
+# Im Wartesaal des Bahnhofs
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 请问，去上海的高铁在哪儿检票？
+    pinyin: qǐngwèn, qù Shànghǎi de gāotiě zài nǎr jiǎnpiào?
+    german: Entschuldigung, wo steigt man in den Schnellzug nach Shanghai ein?
+    items: [jianpiao]
+  - speaker: Angestellte
+    hanzi: 十点的？晚点了。
+    pinyin: shí diǎn de? wǎndiǎn le.
+    german: Der um zehn? Der hat Verspätung.
+    items: [wandianle]
+  - speaker: Du
+    learner: true
+    hanzi: 晚点了？要等多长时间？
+    pinyin: wǎndiǎn le? yào děng duō cháng shíjiān?
+    german: Verspätung? Wie lange müssen wir warten?
+  - speaker: Angestellte
+    hanzi: 半个小时。你可以在这里等。
+    pinyin: bàn gè xiǎoshí. nǐ kěyǐ zài zhèlǐ děng.
+    german: Eine halbe Stunde. Du kannst hier warten.
+  - speaker: Du
+    learner: true
+    hanzi: 我的行李很多。有座位吗？
+    pinyin: wǒ de xíngli hěn duō. yǒu zuòwèi ma?
+    german: Ich habe viel Gepäck. Gibt es einen Sitzplatz?
+    items: [xingli, zuowei]
+  - speaker: Angestellte
+    hanzi: 那儿有。
+    pinyin: nàr yǒu.
+    german: Dort drüben.
+  - speaker: Durchsage
+    hanzi: 去上海的高铁开始检票。
+    pinyin: qù Shànghǎi de gāotiě kāishǐ jiǎnpiào.
+    german: Der Schnellzug nach Shanghai ist jetzt zum Einsteigen bereit.
+    items: [kaishijianpiao]
+  - speaker: Du
+    learner: true
+    hanzi: 快走吧！来不及了！
+    pinyin: kuài zǒu ba! lái bu jí le!
+    german: Schnell, gehen wir! Sonst schaffen wir es nicht!
+    items: [kuai-fast, laibujile]
+
+newItems: [jianpiao, wandianle, xingli, zuowei, kaishijianpiao, kuai-fast, laibujile]
+
+sentences:
+  - id: train-late
+    items: [gaotie, wandianle]
+    german: Der Schnellzug hat Verspätung.
+  - id: seat-here
+    items: [zheli, you-have, zuowei, ma]
+    german: Ist hier ein Platz frei?
+  - id: no-luggage
+    items: [wo, meiyou, xingli]
+    german: Ich habe kein Gepäck.
+  - id: hurry
+    items: [kuai-fast, laibujile]
+    german: Schnell, sonst wird es zu spät!

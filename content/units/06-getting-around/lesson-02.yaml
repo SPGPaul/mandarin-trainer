@@ -1,0 +1,63 @@
+id: getting-around-2
+unit: getting-around
+order: 2
+title: Links oder rechts?
+
+# Auf dem Weg zur Bank
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 请问，银行怎么走？
+    pinyin: qǐngwèn, yínháng zěnme zǒu?
+    german: Entschuldigung, wie komme ich zur Bank?
+  - speaker: Passant
+    hanzi: 一直走，到路口往左走。
+    pinyin: yìzhí zǒu, dào lùkǒu wǎng zuǒ zǒu.
+    german: Immer geradeaus und an der Kreuzung nach links.
+    items: [yizhizou, lukou, wangzuozou]
+  - speaker: Du
+    learner: true
+    hanzi: 往左走？不是往右走？
+    pinyin: wǎng zuǒ zǒu? bú shì wǎng yòu zǒu?
+    german: Nach links? Nicht nach rechts?
+    items: [wangyouzou]
+  - speaker: Passant
+    hanzi: 不是。往左走，银行在右边。
+    pinyin: bú shì. wǎng zuǒ zǒu, yínháng zài yòubian.
+    german: Nein. Nach links, und die Bank ist dann rechts.
+    items: [youbian]
+  - speaker: Du
+    learner: true
+    hanzi: 好。银行旁边有什么？
+    pinyin: hǎo. yínháng pángbiān yǒu shénme?
+    german: Gut. Was ist neben der Bank?
+    items: [pangbian]
+  - speaker: Passant
+    hanzi: 左边是超市，对面是地铁站。
+    pinyin: zuǒbian shì chāoshì, duìmiàn shì dìtiězhàn.
+    german: Links ist ein Supermarkt, gegenüber die U-Bahn-Station.
+    items: [zuobian, duimian]
+  - speaker: Du
+    learner: true
+    hanzi: 好，谢谢！
+    pinyin: hǎo, xièxie!
+    german: Gut, danke!
+
+newItems: [yizhizou, lukou, wangzuozou, wangyouzou, youbian, pangbian, zuobian, duimian]
+
+sentences:
+  - id: supermarket-right
+    items: [chaoshi, zai-at, youbian]
+    german: Der Supermarkt ist rechts.
+  - id: crossing-right
+    items: [dao-until, lukou, wangyouzou]
+    german: An der Kreuzung nach rechts.
+  - id: bank-beside-supermarket
+    items: [yinhang, zai-at, chaoshi, pangbian]
+    german: Die Bank ist neben dem Supermarkt.
+  - id: station-opposite
+    items: [ditiezhan, zai-at, duimian]
+    german: Die U-Bahn-Station ist gegenüber.
+  - id: toilet-left
+    items: [xishoujian, zai-at, zuobian]
+    german: Die Toilette ist links.

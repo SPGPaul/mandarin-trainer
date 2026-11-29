@@ -126,6 +126,15 @@ describe('planAudio', () => {
     expect(clips.filter((c) => c.text === 'chá')).toHaveLength(1)
   })
 
+  it('drills the syllables around an erhua syllable but not the erhua one (在这儿停 zài zhèr tíng)', () => {
+    const items: Item[] = [
+      { id: 'zaizherting', hanzi: '在这儿停', pinyin: 'zài zhèr tíng', german: 'hier halten', kind: 'phrase', level: 'travel', source: 'ai' },
+    ]
+    const { manifest } = planAudio(course([], items))
+
+    expect(Object.keys(manifest.syllables).sort()).toEqual(['ting2', 'zai4'])
+  })
+
   it('names clips by text + phonemes: the same audio is one file, a changed override is a new one', () => {
     const sentences = [{ id: 'just-tea', items: ['cha'], german: 'Tee.' }]
     const before = planAudio(course([lesson({ sentences })]))

@@ -1,0 +1,66 @@
+id: getting-around-3
+unit: getting-around
+order: 3
+title: Im Taxi
+
+# Im Taxi zum Flughafen
+scene:
+  - speaker: Fahrer
+    hanzi: 你好，去哪儿？
+    pinyin: nǐ hǎo, qù nǎr?
+    german: Hallo, wohin?
+  - speaker: Du
+    learner: true
+    hanzi: 师傅，去机场。请打表。
+    pinyin: shīfu, qù jīchǎng. qǐng dǎbiǎo.
+    german: Zum Flughafen, bitte. Und bitte das Taxameter einschalten.
+    items: [shifu, jichang, qingdabiao]
+  - speaker: Fahrer
+    hanzi: 好。
+    pinyin: hǎo.
+    german: Gut.
+  - speaker: Du
+    learner: true
+    hanzi: 到机场要多长时间？
+    pinyin: dào jīchǎng yào duō cháng shíjiān?
+    german: Wie lange dauert es bis zum Flughafen?
+    items: [duochangshijian]
+  - speaker: Fahrer
+    hanzi: 四十分钟。现在堵车。
+    pinyin: sìshí fēnzhōng. xiànzài dǔchē.
+    german: Vierzig Minuten. Gerade ist Stau.
+    items: [duche]
+  - speaker: Fahrer
+    hanzi: ……到了！
+    pinyin: … dào le!
+    german: … Wir sind da!
+    items: [daole]
+  - speaker: Du
+    learner: true
+    hanzi: 好，在这儿停吧。多少钱？
+    pinyin: hǎo, zài zhèr tíng ba. duōshao qián?
+    german: Gut, halt bitte hier. Was macht das?
+    items: [zaizherting]
+  - speaker: Fahrer
+    hanzi: 九十块。扫码吧。
+    pinyin: jiǔshí kuài. sǎomǎ ba.
+    german: Neunzig Kuai. Zahl am besten per QR-Code.
+
+newItems: [shifu, jichang, qingdabiao, duochangshijian, duche, daole, zaizherting]
+
+sentences:
+  - id: to-airport
+    items: [qu-go, jichang]
+    german: Zum Flughafen.
+  - id: meter-please
+    items: [shifu, qingdabiao]
+    german: Bitte das Taxameter einschalten.
+  - id: traffic-jam-now
+    items: [xianzai, duche]
+    german: Gerade ist Stau.
+  - id: how-long-airport
+    items: [qu-go, jichang, duochangshijian]
+    german: Wie lange braucht man zum Flughafen?
+  - id: stop-here
+    items: [shifu, zaizherting]
+    german: Halt bitte hier.

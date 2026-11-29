@@ -2100,3 +2100,632 @@
   kind: word
   level: 2
   source: handedict
+
+# Unit 6 Getting around
+# Lesson 1 Wo ist die U-Bahn?
+- id: ditiezhan
+  hanzi: 地铁站
+  pinyin: dìtiězhàn
+  german: U-Bahn-Station
+  kind: word
+  level: 2
+  source: handedict
+
+- id: nar-where
+  hanzi: 哪儿
+  pinyin: nǎr
+  german: wo, wohin
+  kind: word
+  level: 1
+  source: handedict
+  phonemes: na↓ɚ   # Kokoro gives 儿 a second tone; it only adds the r
+
+- id: qu-go
+  hanzi: 去
+  pinyin: qù
+  german: gehen, fahren (nach)
+  kind: word
+  level: 1
+  source: handedict
+
+- id: yuan-far
+  hanzi: 远
+  pinyin: yuǎn
+  german: weit, weit weg
+  kind: word
+  level: 1
+  source: handedict
+
+- id: zoulu
+  hanzi: 走路
+  pinyin: zǒulù
+  german: zu Fuß gehen
+  kind: word
+  level: 1
+  source: handedict
+
+- id: fenzhong
+  hanzi: 分钟
+  pinyin: fēnzhōng
+  german: Minute
+  kind: word
+  level: 2
+  source: handedict
+
+- id: zenmezou
+  hanzi: 怎么走
+  pinyin: zěnme zǒu
+  german: Wie komme ich dahin?
+  kind: phrase
+  level: travel
+  source: wikivoyage
+
+- id: nar-there
+  hanzi: 那儿
+  pinyin: nàr
+  german: dort
+  kind: word
+  level: 1
+  source: handedict
+  phonemes: na↘ɚ   # Kokoro gives 儿 a second tone; it only adds the r
+
+# Lesson 2 Links oder rechts?
+- id: yizhizou
+  hanzi: 一直走
+  pinyin: yìzhí zǒu
+  german: immer geradeaus
+  kind: phrase
+  level: travel
+  source: wikivoyage
+
+- id: lukou
+  hanzi: 路口
+  pinyin: lùkǒu
+  german: Kreuzung
+  kind: word
+  level: 1
+  source: handedict
+
+- id: wangzuozou
+  hanzi: 往左走
+  pinyin: wǎng zuǒ zǒu
+  german: nach links gehen
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: wa↗ŋ ʦwo↗ ʦou↓   # Kokoro reads three third tones; force the natural wáng zuó zǒu (third-tone sandhi)
+
+- id: wangyouzou
+  hanzi: 往右走
+  pinyin: wǎng yòu zǒu
+  german: nach rechts gehen
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: youbian
+  hanzi: 右边
+  pinyin: yòubian
+  german: rechts, rechte Seite
+  kind: word
+  level: 1
+  source: handedict
+  phonemes: jou↘pjɛn   # Kokoro gives 边 a first tone; it is neutral
+
+- id: pangbian
+  hanzi: 旁边
+  pinyin: pángbiān
+  german: neben, daneben
+  kind: word
+  level: 1
+  source: handedict
+
+- id: zuobian
+  hanzi: 左边
+  pinyin: zuǒbian
+  german: links, linke Seite
+  kind: word
+  level: 1
+  source: handedict
+  phonemes: ʦwo↓pjɛn   # Kokoro gives 边 a first tone; it is neutral
+
+- id: duimian
+  hanzi: 对面
+  pinyin: duìmiàn
+  german: gegenüber
+  kind: word
+  level: 2
+  source: handedict
+
+# Lesson 3 Im Taxi
+- id: shifu
+  hanzi: 师傅
+  pinyin: shīfu
+  german: Meister (Anrede für Fahrer)
+  kind: word
+  level: 5
+  source: wikivoyage
+  phonemes: ʂɨ→fu   # Kokoro gives 傅 a fourth tone; it is neutral
+
+- id: jichang
+  hanzi: 机场
+  pinyin: jīchǎng
+  german: Flughafen
+  kind: word
+  level: 1
+  source: handedict
+
+- id: qingdabiao
+  hanzi: 请打表
+  pinyin: qǐng dǎbiǎo
+  german: Bitte das Taxameter einschalten.
+  kind: phrase
+  level: travel
+  source: wikivoyage
+  phonemes: ʨʰi↗ŋ ta↗pjau↓   # Kokoro reads three third tones; force the natural qíng dá biǎo (third-tone sandhi)
+
+- id: duochangshijian
+  hanzi: 多长时间
+  pinyin: duō cháng shíjiān
+  german: Wie lange?
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: two→ꭧʰa↗ŋ ʂɨ↗ʨjɛ→n   # Kokoro reads 长 as zhǎng; it is cháng here
+
+- id: duche
+  hanzi: 堵车
+  pinyin: dǔchē
+  german: Stau
+  kind: word
+  level: 4
+  source: handedict
+
+- id: daole
+  hanzi: 到了
+  pinyin: dào le
+  german: Wir sind da.
+  kind: phrase
+  level: travel
+  source: wikivoyage
+
+- id: zaizherting
+  hanzi: 在这儿停
+  pinyin: zài zhèr tíng
+  german: Halt hier.
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: ʦai↘ ꭧɤ↘ɚ tʰi↗ŋ   # Kokoro gives 儿 a second tone; it only adds the r
+
+# Lesson 4 Ein Auto per App
+- id: dache
+  hanzi: 打车
+  pinyin: dǎchē
+  german: ein Taxi nehmen
+  kind: word
+  level: 1
+  source: handedict
+
+- id: chuzuche
+  hanzi: 出租车
+  pinyin: chūzūchē
+  german: Taxi
+  kind: word
+  level: 2
+  source: handedict
+
+- id: didi
+  hanzi: 滴滴
+  pinyin: Dīdī
+  german: Didi (Fahrdienst-App)
+  kind: phrase
+  level: travel
+  source: cc-cedict
+
+- id: nizainar
+  hanzi: 你在哪儿
+  pinyin: nǐ zài nǎr
+  german: Wo bist du?
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: ni↓ ʦai↘ na↓ɚ   # Kokoro gives 儿 a second tone; it only adds the r
+
+- id: dizhi
+  hanzi: 地址
+  pinyin: dìzhǐ
+  german: Adresse
+  kind: word
+  level: 4
+  source: handedict
+
+- id: menkou
+  hanzi: 门口
+  pinyin: ménkǒu
+  german: Eingang, vor der Tür
+  kind: word
+  level: 1
+  source: handedict
+
+- id: womashangdao
+  hanzi: 我马上到
+  pinyin: wǒ mǎshàng dào
+  german: Ich bin gleich da.
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: wo↗ ma↓ʂa↘ŋ tau↘   # Kokoro reads wo↓ ma↓; force the natural wó mǎ (third-tone sandhi)
+
+- id: che
+  hanzi: 车
+  pinyin: chē
+  german: Auto, Wagen
+  kind: word
+  level: 1
+  source: handedict
+
+# Lesson 5 Mit der U-Bahn
+- id: zuo-ride
+  hanzi: 坐
+  pinyin: zuò
+  german: sitzen; fahren (mit)
+  kind: word
+  level: 1
+  source: handedict
+
+- id: ditie
+  hanzi: 地铁
+  pinyin: dìtiě
+  german: U-Bahn
+  kind: word
+  level: 2
+  source: handedict
+
+- id: jihaoxian
+  hanzi: 几号线
+  pinyin: jǐ hào xiàn
+  german: Welche Linie?
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: huan
+  hanzi: 换
+  pinyin: huàn
+  german: wechseln; umsteigen
+  kind: word
+  level: 2
+  source: handedict
+
+- id: zhan
+  hanzi: 站
+  pinyin: zhàn
+  german: Station, Haltestelle
+  kind: word
+  level: 1
+  source: handedict
+
+- id: xiayizhan
+  hanzi: 下一站
+  pinyin: xià yí zhàn
+  german: nächste Station
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: ɕja↘ i↗ꭧa↘n   # Kokoro reads yī zhàn; force the spoken yí zhàn
+
+- id: xiache
+  hanzi: 下车
+  pinyin: xiàchē
+  german: aussteigen
+  kind: word
+  level: 1
+  source: handedict
+
+- id: chukou
+  hanzi: 出口
+  pinyin: chūkǒu
+  german: Ausgang
+  kind: word
+  level: 2
+  source: handedict
+
+# Lesson 6 Eine Fahrkarte kaufen
+- id: haiyoupiaoma
+  hanzi: 还有票吗
+  pinyin: hái yǒu piào ma
+  german: Gibt es noch Fahrkarten?
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: jidiande
+  hanzi: 几点的
+  pinyin: jǐ diǎn de
+  german: um wie viel Uhr?
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: ʨi↗tjɛ↓n tɤ   # Kokoro reads ʨi↓tjɛ↓n; force the natural jí diǎn (third-tone sandhi)
+
+- id: gaotie
+  hanzi: 高铁
+  pinyin: gāotiě
+  german: Schnellzug
+  kind: word
+  level: 4
+  source: wikivoyage
+
+- id: chufa
+  hanzi: 出发
+  pinyin: chūfā
+  german: abfahren, losfahren
+  kind: word
+  level: 2
+  source: handedict
+
+- id: erdengzuo
+  hanzi: 二等座
+  pinyin: èr děng zuò
+  german: zweite Klasse
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: zhang-sheet
+  hanzi: 张
+  pinyin: zhāng
+  german: Stück (Zählwort für Fahrkarten, Papier)
+  kind: word
+  level: 3
+  source: handedict
+
+- id: piao
+  hanzi: 票
+  pinyin: piào
+  german: Fahrkarte, Ticket
+  kind: word
+  level: 1
+  source: handedict
+
+# Lesson 7 Der Zug hat Verspätung
+- id: jianpiao
+  hanzi: 检票
+  pinyin: jiǎnpiào
+  german: Fahrkarten kontrollieren, Einlass
+  kind: word
+  level: travel
+  source: handedict
+
+- id: wandianle
+  hanzi: 晚点了
+  pinyin: wǎndiǎn le
+  german: Es hat Verspätung.
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: wa↗ntjɛ↓n lɤ   # Kokoro reads wa↓ntjɛ↓n; force the natural wán diǎn (third-tone sandhi)
+
+- id: xingli
+  hanzi: 行李
+  pinyin: xíngli
+  german: Gepäck
+  kind: word
+  level: 3
+  source: handedict
+  phonemes: ɕi↗ŋli   # Kokoro gives 李 a third tone; it is neutral
+
+- id: zuowei
+  hanzi: 座位
+  pinyin: zuòwèi
+  german: Sitzplatz
+  kind: word
+  level: 2
+  source: handedict
+
+- id: kaishijianpiao
+  hanzi: 开始检票
+  pinyin: kāishǐ jiǎnpiào
+  german: Das Einsteigen beginnt.
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: kʰai→ʂɨ↗ ʨjɛ↓npʰjau↘   # Kokoro reads ʂɨ↓ ʨjɛ↓n; force the natural kāishí jiǎn (third-tone sandhi)
+
+- id: kuai-fast
+  hanzi: 快
+  pinyin: kuài
+  german: schnell
+  kind: word
+  level: 1
+  source: handedict
+
+- id: laibujile
+  hanzi: 来不及了
+  pinyin: lái bu jí le
+  german: Das schaffen wir nicht mehr!
+  kind: phrase
+  level: travel
+  source: cc-cedict
+  phonemes: lai↗puʨi↗ lɤ   # Kokoro stresses 不 as bù; it is neutral here
+
+# Lesson 8 Mit dem Bus
+- id: zuojilu
+  hanzi: 坐几路
+  pinyin: zuò jǐ lù
+  german: Welche Buslinie?
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: lu-road
+  hanzi: 路
+  pinyin: lù
+  german: Straße; (Bus-)Linie
+  kind: word
+  level: 1
+  source: handedict
+
+- id: gongjiaoche
+  hanzi: 公交车
+  pinyin: gōngjiāochē
+  german: Bus
+  kind: word
+  level: 2
+  source: wikivoyage
+
+- id: chezhan
+  hanzi: 车站
+  pinyin: chēzhàn
+  german: Haltestelle, Bahnhof
+  kind: word
+  level: 1
+  source: handedict
+
+- id: malu
+  hanzi: 马路
+  pinyin: mǎlù
+  german: Straße
+  kind: word
+  level: 1
+  source: handedict
+
+- id: shangche
+  hanzi: 上车
+  pinyin: shàngchē
+  german: einsteigen
+  kind: word
+  level: 1
+  source: handedict
+
+- id: qinggaosuwo
+  hanzi: 请告诉我
+  pinyin: qǐng gàosu wǒ
+  german: Sag mir bitte Bescheid.
+  kind: phrase
+  level: travel
+  source: ai
+  phonemes: ʨʰi↓ŋ kau↘su wo↓   # Kokoro gives 诉 a fourth tone; it is neutral
+
+# Lesson 9 Am Flughafen
+- id: feiji
+  hanzi: 飞机
+  pinyin: fēijī
+  german: Flugzeug
+  kind: word
+  level: 1
+  source: handedict
+
+- id: hangban
+  hanzi: 航班
+  pinyin: hángbān
+  german: Flug
+  kind: word
+  level: 4
+  source: handedict
+
+- id: kaochuangdezuowei
+  hanzi: 靠窗的座位
+  pinyin: kào chuāng de zuòwèi
+  german: Fensterplatz
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: tuoyun
+  hanzi: 托运
+  pinyin: tuōyùn
+  german: (Gepäck) aufgeben
+  kind: word
+  level: travel
+  source: handedict
+
+- id: dengjikou
+  hanzi: 登机口
+  pinyin: dēngjīkǒu
+  german: Gate, Flugsteig
+  kind: word
+  level: travel
+  source: handedict
+
+- id: qifei
+  hanzi: 起飞
+  pinyin: qǐfēi
+  german: abfliegen, starten
+  kind: word
+  level: 2
+  source: handedict
+
+- id: yilupingan
+  hanzi: 一路平安
+  pinyin: yílù píng'ān
+  german: Gute Reise!
+  kind: phrase
+  level: travel
+  source: ai
+
+# Lesson 10 Ich habe mich verlaufen
+- id: womilule
+  hanzi: 我迷路了
+  pinyin: wǒ mílù le
+  german: Ich habe mich verlaufen.
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: huochezhan
+  hanzi: 火车站
+  pinyin: huǒchēzhàn
+  german: Bahnhof
+  kind: word
+  level: travel
+  source: handedict
+
+- id: fujin
+  hanzi: 附近
+  pinyin: fùjìn
+  german: in der Nähe
+  kind: word
+  level: 4
+  source: handedict
+
+- id: jin-near
+  hanzi: 近
+  pinyin: jìn
+  german: nah
+  kind: word
+  level: 2
+  source: handedict
+
+- id: qi-ride
+  hanzi: 骑
+  pinyin: qí
+  german: fahren (Rad), reiten
+  kind: word
+  level: 2
+  source: handedict
+
+- id: zixingche
+  hanzi: 自行车
+  pinyin: zìxíngchē
+  german: Fahrrad
+  kind: word
+  level: 2
+  source: handedict
+
+- id: jiuzaiqianmian
+  hanzi: 就在前面
+  pinyin: jiù zài qiánmiàn
+  german: gleich da vorne
+  kind: phrase
+  level: travel
+  source: ai
+
+- id: ditu
+  hanzi: 地图
+  pinyin: dìtú
+  german: Karte, Stadtplan
+  kind: word
+  level: 1
+  source: handedict

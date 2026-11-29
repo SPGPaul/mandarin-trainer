@@ -1,0 +1,65 @@
+id: getting-around-8
+unit: getting-around
+order: 8
+title: Mit dem Bus
+
+# An der Bushaltestelle
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 请问，去天安门坐几路？
+    pinyin: qǐngwèn, qù Tiān'ānmén zuò jǐ lù?
+    german: Entschuldigung, welcher Bus fährt zum Tian'anmen?
+    items: [zuojilu]
+  - speaker: Frau
+    hanzi: 坐十路公交车。
+    pinyin: zuò shí lù gōngjiāochē.
+    german: Nimm den Bus Nummer 10.
+    items: [lu-road, gongjiaoche]
+  - speaker: Du
+    learner: true
+    hanzi: 车站在哪儿？
+    pinyin: chēzhàn zài nǎr?
+    german: Wo ist die Haltestelle?
+    items: [chezhan]
+  - speaker: Frau
+    hanzi: 在马路对面。
+    pinyin: zài mǎlù duìmiàn.
+    german: Auf der anderen Straßenseite.
+    items: [malu]
+  - speaker: Fahrer
+    hanzi: 上车吧！两块钱。
+    pinyin: shàngchē ba! liǎng kuài qián.
+    german: Steig ein! Zwei Kuai.
+    items: [shangche]
+  - speaker: Du
+    learner: true
+    hanzi: 好。师傅，到天安门请告诉我。
+    pinyin: hǎo. shīfu, dào Tiān'ānmén qǐng gàosu wǒ.
+    german: Gut. Sag mir bitte Bescheid, wenn wir am Tian'anmen sind.
+    items: [qinggaosuwo]
+  - speaker: Fahrer
+    hanzi: 好。……天安门到了！
+    pinyin: hǎo. … Tiān'ānmén dào le!
+    german: Gut. … Tian'anmen, wir sind da!
+  - speaker: Du
+    learner: true
+    hanzi: 谢谢！
+    pinyin: xièxie!
+    german: Danke!
+
+newItems: [zuojilu, lu-road, gongjiaoche, chezhan, malu, shangche, qinggaosuwo]
+
+sentences:
+  - id: take-bus
+    items: [wo, zuo-ride, gongjiaoche]
+    german: Ich fahre mit dem Bus.
+  - id: stop-across-street
+    items: [chezhan, zai-at, malu, duimian]
+    german: Die Haltestelle ist auf der anderen Straßenseite.
+  - id: get-on-here
+    items: [zai-at, zheli, shangche]
+    german: Hier einsteigen.
+  - id: tell-me-when-there
+    items: [daole, qinggaosuwo]
+    german: Sag mir bitte Bescheid, wenn wir da sind.

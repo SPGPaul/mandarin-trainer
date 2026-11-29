@@ -1,0 +1,66 @@
+id: getting-around-9
+unit: getting-around
+order: 9
+title: Am Flughafen
+
+# Beim Check-in am Flughafen
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 你好，我坐飞机去成都。
+    pinyin: nǐ hǎo, wǒ zuò fēijī qù Chéngdū.
+    german: Hallo, ich fliege nach Chengdu.
+    items: [feiji]
+  - speaker: Angestellte
+    hanzi: 请给我你的护照。几点的航班？
+    pinyin: qǐng gěi wǒ nǐ de hùzhào. jǐ diǎn de hángbān?
+    german: Gib mir bitte deinen Pass. Um wie viel Uhr geht dein Flug?
+    items: [hangban]
+  - speaker: Du
+    learner: true
+    hanzi: 下午三点。我要靠窗的座位。
+    pinyin: xiàwǔ sān diǎn. wǒ yào kào chuāng de zuòwèi.
+    german: Um drei Uhr nachmittags. Ich möchte einen Fensterplatz.
+    items: [kaochuangdezuowei]
+  - speaker: Angestellte
+    hanzi: 好。有行李托运吗？
+    pinyin: hǎo. yǒu xíngli tuōyùn ma?
+    german: Gut. Hast du Gepäck zum Aufgeben?
+    items: [tuoyun]
+  - speaker: Du
+    learner: true
+    hanzi: 有，这个。
+    pinyin: yǒu, zhège.
+    german: Ja, das hier.
+  - speaker: Angestellte
+    hanzi: 登机口是二十号。
+    pinyin: dēngjīkǒu shì èrshí hào.
+    german: Dein Gate ist Nummer 20.
+    items: [dengjikou]
+  - speaker: Du
+    learner: true
+    hanzi: 飞机三点起飞吗？
+    pinyin: fēijī sān diǎn qǐfēi ma?
+    german: Fliegt das Flugzeug um drei ab?
+    items: [qifei]
+  - speaker: Angestellte
+    hanzi: 对。一路平安！
+    pinyin: duì. yílù píng'ān!
+    german: Ja. Gute Reise!
+    items: [yilupingan]
+
+newItems: [feiji, hangban, kaochuangdezuowei, tuoyun, dengjikou, qifei, yilupingan]
+
+sentences:
+  - id: plane-takeoff-when
+    items: [feiji, ji-how-many, dian-oclock, qifei]
+    german: Um wie viel Uhr fliegt das Flugzeug ab?
+  - id: gate-where
+    items: [dengjikou, zai-at, nar-where]
+    german: Wo ist das Gate?
+  - id: check-luggage
+    items: [wo, you-have, xingli, tuoyun]
+    german: Ich habe Gepäck zum Aufgeben.
+  - id: flight-late
+    items: [hangban, wandianle]
+    german: Der Flug hat Verspätung.

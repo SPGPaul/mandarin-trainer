@@ -21,6 +21,8 @@ const UNMARK = new Map<string, [string, Tone]>(
 const INITIAL = '(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?'
 const FINAL = '(?:iang|iong|uang|ang|eng|ing|ong|ian|iao|uai|uan|üan|ai|ei|ao|ou|an|en|er|ia|ie|iu|in|ua|uo|ui|un|üe|ün|ue|a|o|e|i|u|ü)'
 const SYLLABLE = new RegExp(`^${INITIAL}${FINAL}$`)
+/** A syllable that may end in erhua -r (zhèr, nǎr, diǎnr). */
+const ERHUA_SYLLABLE = new RegExp(`^${INITIAL}${FINAL}r?$`)
 
 /** Reads an authored drill syllable (`ma3`, `nü3`), or undefined when it is not a Pinyin syllable with a tone 1–4. */
 export function drillSyllable(key: string): DrillSyllable | undefined {
@@ -42,8 +44,12 @@ function lastVowel(letters: string): number {
   return -1
 }
 
-/** Splits tone-marked Pinyin into exactly `count` syllables, or undefined when it can't. */
-function splitSyllables(pinyin: string, count: number): string[] | undefined {
+/**
+ * Splits tone-marked Pinyin into exactly `count` syllables, or undefined when it can't.
+ * With `erhua`, a syllable may end in -r.
+ */
+function splitSyllables(pinyin: string, count: number, erhua = false): string[] | undefined {
+  const syllable = erhua ? ERHUA_SYLLABLE : SYLLABLE
   const words = pinyin.normalize('NFC').toLowerCase().split(/[^\p{L}]+/u).filter(Boolean)
   const toneless = (s: string) => [...s].map((c) => UNMARK.get(c)?.[0] ?? c).join('')
   const split = (word: string, n: number): string[][] => {
@@ -52,7 +58,7 @@ function splitSyllables(pinyin: string, count: number): string[] | undefined {
     const out: string[][] = []
     for (let end = Math.min(word.length, 6); end >= 1; end--) {
       const head = word.slice(0, end)
-      if (!SYLLABLE.test(toneless(head)) || [...head].filter((c) => UNMARK.has(c)).length > 1) continue
+      if (!syllable.test(toneless(head)) || [...head].filter((c) => UNMARK.has(c)).length > 1) continue
       for (const rest of split(word.slice(end), n - 1)) out.push([head, ...rest])
     }
     return out
@@ -74,18 +80,38 @@ function splitSyllables(pinyin: string, count: number): string[] | undefined {
 const HAN = /\p{Script=Han}/u
 
 /**
+ * An Item's characters paired with their syllables, or undefined when they can't be paired.
+ * A 儿 after another character is erhua: it adds -r to the syllable before (在这儿停 zài zhèr tíng)
+ * and has no syllable of its own. Plain splitting would get it wrong by cutting zài into zà + i.
+ */
+function pairSyllables(item: Pick<Item, 'hanzi' | 'pinyin'>): { chars: string[]; syllables: string[] } | undefined {
+  const all = [...item.hanzi].filter((c) => HAN.test(c))
+  const chars = all.filter((c, i) => !(c === '儿' && i > 0))
+  if (chars.length < all.length) {
+    const syllables = splitSyllables(item.pinyin, chars.length, true)
+    if (syllables) return { chars, syllables }
+  }
+  const syllables = splitSyllables(item.pinyin, all.length)
+  return syllables && { chars: all, syllables }
+}
+
+/** True for an erhua syllable (zhèr), which a drill leaves out: it is not a syllable on its own. */
+const isErhua = (letters: string) => letters.length > 2 && letters.endsWith('r')
+
+/**
  * The syllables of an Item that a tone drill can test, in their base tone: 不 and 一 are
- * written with their spoken tone (bú là) but drilled as bù and yī. Neutral-tone syllables are left out.
+ * written with their spoken tone (bú là) but drilled as bù and yī. Neutral-tone and erhua syllables are left out.
  */
 export function drillSyllables(item: Pick<Item, 'hanzi' | 'pinyin'>): DrillSyllable[] {
-  const chars = [...item.hanzi].filter((c) => HAN.test(c))
-  const syllables = splitSyllables(item.pinyin, chars.length)
-  if (!syllables) return []
+  const paired = pairSyllables(item)
+  if (!paired) return []
+  const { chars, syllables } = paired
   return syllables.flatMap((syllable, i) => {
     const hanzi = chars[i]
     const mark = [...syllable].map((c) => UNMARK.get(c)).find(Boolean)
     if (!mark) return []
     const letters = [...syllable].map((c) => UNMARK.get(c)?.[0] ?? c).join('')
+    if (isErhua(letters)) return []
     let tone = mark[1]
     if (hanzi === '不') tone = 4
     if (hanzi === '一') tone = 1
@@ -98,7 +124,7 @@ export function drillSyllables(item: Pick<Item, 'hanzi' | 'pinyin'>): DrillSylla
  * nearly as a second tone, though the Pinyin keeps the third.
  */
 export function thirdTonesMeet(item: Pick<Item, 'hanzi' | 'pinyin'>): boolean {
-  const syllables = splitSyllables(item.pinyin, [...item.hanzi].filter((c) => HAN.test(c)).length) ?? []
+  const syllables = pairSyllables(item)?.syllables ?? []
   const tones = syllables.map((s) => [...s].map((c) => UNMARK.get(c)?.[1]).find(Boolean))
   return tones.some((t, i) => t === 3 && tones[i + 1] === 3)
 }

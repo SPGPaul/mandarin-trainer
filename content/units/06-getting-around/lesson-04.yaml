@@ -1,0 +1,63 @@
+id: getting-around-4
+unit: getting-around
+order: 4
+title: Ein Auto per App
+
+# Vor dem Supermarkt mit Wang Li
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 我们打车吧？
+    pinyin: wǒmen dǎchē ba?
+    german: Nehmen wir ein Taxi?
+    items: [dache]
+  - speaker: Wang Li
+    hanzi: 这里出租车很少。用滴滴吧！
+    pinyin: zhèlǐ chūzūchē hěn shǎo. yòng Dīdī ba!
+    german: Hier gibt es kaum Taxis. Nimm Didi!
+    items: [chuzuche, didi]
+  - speaker: Fahrer
+    hanzi: 喂，你在哪儿？
+    pinyin: wèi, nǐ zài nǎr?
+    german: Hallo, wo bist du?
+    items: [nizainar]
+  - speaker: Du
+    learner: true
+    hanzi: 我在这个地址，超市门口。
+    pinyin: wǒ zài zhège dìzhǐ, chāoshì ménkǒu.
+    german: Ich bin an dieser Adresse, vor dem Supermarkt.
+    items: [dizhi, menkou]
+  - speaker: Fahrer
+    hanzi: 好，我马上到。
+    pinyin: hǎo, wǒ mǎshàng dào.
+    german: Gut, ich bin gleich da.
+    items: [womashangdao]
+  - speaker: Fahrer
+    hanzi: 我到了，白色的车。
+    pinyin: wǒ dào le, báisè de chē.
+    german: Ich bin da, das weiße Auto.
+    items: [che]
+  - speaker: Du
+    learner: true
+    hanzi: 看到了！
+    pinyin: kàndào le!
+    german: Ich sehe dich!
+
+newItems: [dache, chuzuche, didi, nizainar, dizhi, menkou, womashangdao, che]
+
+sentences:
+  - id: we-take-taxi
+    items: [women, dache]
+    german: Wir nehmen ein Taxi.
+  - id: at-entrance
+    items: [wo, zai-at, menkou]
+    german: Ich bin am Eingang.
+  - id: have-address
+    items: [ni, you-have, dizhi, ma]
+    german: Hast du die Adresse?
+  - id: few-taxis
+    items: [chuzuche, hen, shao-few]
+    german: Es gibt kaum Taxis.
+  - id: use-didi
+    items: [wo, yong, didi]
+    german: Ich nehme Didi.

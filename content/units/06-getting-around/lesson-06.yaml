@@ -1,0 +1,60 @@
+id: getting-around-6
+unit: getting-around
+order: 6
+title: Eine Fahrkarte kaufen
+
+# Am Fahrkartenschalter im Bahnhof
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 你好，明天去上海，还有票吗？
+    pinyin: nǐ hǎo, míngtiān qù Shànghǎi, hái yǒu piào ma?
+    german: Hallo, gibt es für morgen nach Shanghai noch Fahrkarten?
+    items: [haiyoupiaoma]
+  - speaker: Schalterin
+    hanzi: 有。几点的？
+    pinyin: yǒu. jǐ diǎn de?
+    german: Ja. Um wie viel Uhr?
+    items: [jidiande]
+  - speaker: Du
+    learner: true
+    hanzi: 上午。有高铁吗？
+    pinyin: shàngwǔ. yǒu gāotiě ma?
+    german: Am Vormittag. Gibt es einen Schnellzug?
+    items: [gaotie]
+  - speaker: Schalterin
+    hanzi: 有，十点出发。二等座可以吗？
+    pinyin: yǒu, shí diǎn chūfā. èr děng zuò kěyǐ ma?
+    german: Ja, er fährt um zehn ab. Ist zweite Klasse in Ordnung?
+    items: [chufa, erdengzuo]
+  - speaker: Du
+    learner: true
+    hanzi: 可以。我要两张票。
+    pinyin: kěyǐ. wǒ yào liǎng zhāng piào.
+    german: Ja. Ich möchte zwei Fahrkarten.
+    items: [zhang-sheet, piao]
+  - speaker: Schalterin
+    hanzi: 请给我你们的护照。
+    pinyin: qǐng gěi wǒ nǐmen de hùzhào.
+    german: Gebt mir bitte eure Pässe.
+  - speaker: Du
+    learner: true
+    hanzi: 好，给你。
+    pinyin: hǎo, gěi nǐ.
+    german: Gut, bitte.
+
+newItems: [haiyoupiaoma, jidiande, gaotie, chufa, erdengzuo, zhang-sheet, piao]
+
+sentences:
+  - id: tickets-tomorrow
+    items: [mingtian, haiyoupiaoma]
+    german: Gibt es für morgen noch Fahrkarten?
+  - id: train-departs-when
+    items: [gaotie, ji-how-many, dian-oclock, chufa]
+    german: Wann fährt der Schnellzug ab?
+  - id: second-class
+    items: [woyao, erdengzuo]
+    german: Ich möchte zweite Klasse.
+  - id: three-tickets
+    items: [san-three, zhang-sheet, piao]
+    german: Drei Fahrkarten.

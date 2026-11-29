@@ -1,0 +1,67 @@
+id: getting-around-10
+unit: getting-around
+order: 10
+title: Ich habe mich verlaufen
+
+# Unterwegs mit dem Leihfahrrad
+scene:
+  - speaker: Du
+    learner: true
+    hanzi: 不好意思，我迷路了。
+    pinyin: bù hǎoyìsi, wǒ mílù le.
+    german: Entschuldigung, ich habe mich verlaufen.
+    items: [womilule]
+  - speaker: Passant
+    hanzi: 你去哪儿？
+    pinyin: nǐ qù nǎr?
+    german: Wohin willst du?
+  - speaker: Du
+    learner: true
+    hanzi: 火车站。近吗？
+    pinyin: huǒchēzhàn. jìn ma?
+    german: Zum Bahnhof. Ist es nah?
+    items: [huochezhan, jin-near]
+  - speaker: Passant
+    hanzi: 很远。附近没有地铁站，你可以骑自行车。
+    pinyin: hěn yuǎn. fùjìn méiyǒu dìtiězhàn, nǐ kěyǐ qí zìxíngchē.
+    german: Ziemlich weit. Hier in der Nähe gibt es keine U-Bahn, aber du kannst mit dem Fahrrad fahren.
+    items: [fujin, qi-ride, zixingche]
+  - speaker: Du
+    learner: true
+    hanzi: 自行车在哪儿？
+    pinyin: zìxíngchē zài nǎr?
+    german: Wo gibt es Fahrräder?
+  - speaker: Passant
+    hanzi: 就在前面。用手机扫码。
+    pinyin: jiù zài qiánmiàn. yòng shǒujī sǎomǎ.
+    german: Gleich da vorne. Du scannst den Code mit dem Handy.
+    items: [jiuzaiqianmian]
+  - speaker: Du
+    learner: true
+    hanzi: 好！火车站怎么走？
+    pinyin: hǎo! huǒchēzhàn zěnme zǒu?
+    german: Gut! Wie komme ich zum Bahnhof?
+  - speaker: Passant
+    hanzi: 你看地图，一直走。
+    pinyin: nǐ kàn dìtú, yìzhí zǒu.
+    german: Schau auf die Karte, immer geradeaus.
+    items: [ditu]
+
+newItems: [womilule, huochezhan, fujin, jin-near, qi-ride, zixingche, jiuzaiqianmian, ditu]
+
+sentences:
+  - id: station-near
+    items: [huochezhan, jin-near, ma]
+    german: Ist der Bahnhof nah?
+  - id: supermarket-nearby
+    items: [fujin, you-have, chaoshi, ma]
+    german: Gibt es hier in der Nähe einen Supermarkt?
+  - id: ride-bike
+    items: [wo, qi-ride, zixingche]
+    german: Ich fahre Fahrrad.
+  - id: metro-just-ahead
+    items: [ditiezhan, jiuzaiqianmian]
+    german: Die U-Bahn-Station ist gleich da vorne.
+  - id: lost
+    items: [duibuqi, womilule]
+    german: Entschuldigung, ich habe mich verlaufen.

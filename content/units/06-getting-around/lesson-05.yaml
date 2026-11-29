@@ -1,0 +1,67 @@
+id: getting-around-5
+unit: getting-around
+order: 5
+title: Mit der U-Bahn
+
+# In der U-Bahn mit Wang Li
+scene:
+  - speaker: Wang Li
+    hanzi: 我们坐地铁去吧。
+    pinyin: wǒmen zuò dìtiě qù ba.
+    german: Lass uns mit der U-Bahn fahren.
+    items: [zuo-ride, ditie]
+  - speaker: Du
+    learner: true
+    hanzi: 好！坐几号线？
+    pinyin: hǎo! zuò jǐ hào xiàn?
+    german: Gut! Welche Linie?
+    items: [jihaoxian]
+  - speaker: Wang Li
+    hanzi: 一号线。
+    pinyin: yī hào xiàn.
+    german: Linie 1.
+  - speaker: Du
+    learner: true
+    hanzi: 要换吗？
+    pinyin: yào huàn ma?
+    german: Müssen wir umsteigen?
+    items: [huan]
+  - speaker: Wang Li
+    hanzi: 不要换，坐五站。
+    pinyin: bú yào huàn, zuò wǔ zhàn.
+    german: Nein, fünf Stationen ohne Umsteigen.
+    items: [zhan]
+  - speaker: Durchsage
+    hanzi: 下一站，天安门东。
+    pinyin: xià yí zhàn, Tiān'ānmén Dōng.
+    german: Nächste Station – Tian'anmen Ost.
+    items: [xiayizhan]
+  - speaker: Wang Li
+    hanzi: 我们下车吧。出口在那儿。
+    pinyin: wǒmen xiàchē ba. chūkǒu zài nàr.
+    german: Lass uns aussteigen. Der Ausgang ist dort.
+    items: [xiache, chukou]
+  - speaker: Du
+    learner: true
+    hanzi: 好，走吧！
+    pinyin: hǎo, zǒu ba!
+    german: Gut, gehen wir!
+
+newItems: [zuo-ride, ditie, jihaoxian, huan, zhan, xiayizhan, xiache, chukou]
+
+sentences:
+  - id: take-metro
+    items: [wo, zuo-ride, ditie]
+    german: Ich fahre mit der U-Bahn.
+  - id: exit-where
+    items: [chukou, zai-at, nar-where]
+    german: Wo ist der Ausgang?
+  - id: get-off-next
+    items: [women, xiayizhan, xiache]
+    german: Wir steigen an der nächsten Station aus.
+  - id: change-where
+    items: [zai-at, nar-where, huan]
+    german: Wo steigt man um?
+  - id: how-many-stops
+    items: [zuo-ride, ji-how-many, zhan]
+    german: Wie viele Stationen?
