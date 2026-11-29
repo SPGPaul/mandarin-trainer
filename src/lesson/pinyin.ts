@@ -4,8 +4,8 @@ export type Tone = 1 | 2 | 3 | 4
 
 /** One syllable of an Item, as a tone drill asks for it. */
 export interface DrillSyllable {
-  /** The character, e.g. `辣`. */
-  hanzi: string
+  /** The character, e.g. `辣`; none for an authored Unit 0 drill syllable. */
+  hanzi?: string
   /** Tone-marked base tone, e.g. `là`; 不 is always `bù`, 一 always `yī`. */
   pinyin: string
   tone: Tone
@@ -21,6 +21,14 @@ const UNMARK = new Map<string, [string, Tone]>(
 const INITIAL = '(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?'
 const FINAL = '(?:iang|iong|uang|ang|eng|ing|ong|ian|iao|uai|uan|üan|ai|ei|ao|ou|an|en|er|ia|ie|iu|in|ua|uo|ui|un|üe|ün|ue|a|o|e|i|u|ü)'
 const SYLLABLE = new RegExp(`^${INITIAL}${FINAL}$`)
+
+/** Reads an authored drill syllable (`ma3`, `nü3`), or undefined when it is not a Pinyin syllable with a tone 1–4. */
+export function drillSyllable(key: string): DrillSyllable | undefined {
+  const match = /^(\p{L}+)([1-4])$/u.exec(key.normalize('NFC'))
+  if (!match || !SYLLABLE.test(match[1])) return undefined
+  const tone = Number(match[2]) as Tone
+  return { pinyin: markTone(match[1], tone), tone, key: `${match[1]}${tone}` }
+}
 
 /** Puts `tone`'s mark on toneless letters: on a or e, on the o of ou, otherwise on the last vowel. */
 export function markTone(letters: string, tone: Tone): string {
@@ -83,6 +91,16 @@ export function drillSyllables(item: Pick<Item, 'hanzi' | 'pinyin'>): DrillSylla
     if (hanzi === '一') tone = 1
     return [{ hanzi, pinyin: markTone(letters, tone), tone, key: `${letters}${tone}` }]
   })
+}
+
+/**
+ * True when two third tones meet in an Item (你好 nǐ hǎo, 可以 kěyǐ): the first is spoken
+ * nearly as a second tone, though the Pinyin keeps the third.
+ */
+export function thirdTonesMeet(item: Pick<Item, 'hanzi' | 'pinyin'>): boolean {
+  const syllables = splitSyllables(item.pinyin, [...item.hanzi].filter((c) => HAN.test(c)).length) ?? []
+  const tones = syllables.map((s) => [...s].map((c) => UNMARK.get(c)?.[1]).find(Boolean))
+  return tones.some((t, i) => t === 3 && tones[i + 1] === 3)
 }
 
 /**

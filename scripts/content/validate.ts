@@ -1,4 +1,5 @@
 import type { Course, Item, Lesson, Stage, StageNumber, Unit } from '../../src/content/types.ts'
+import { drillSyllable } from '../../src/lesson/pinyin.ts'
 import type { Dictionaries, Dictionary } from './dictionary.ts'
 import { matchesCedict, uncoveredChars } from './pinyin.ts'
 import { boolean, integer, list, object, oneOf, optional, string, type Schema } from './schema.ts'
@@ -75,7 +76,11 @@ const lessonSchema = object({
   newItems: itemIds,
   sentences: optional(list(object({ id: string, items: list(string, { min: 1 }), german: string }))),
   pinned: optional(list(object({ type: oneOf(EXERCISE_TYPES), items: list(string, { min: 1 }) }))),
+  drills: optional(object({ tones: optional(list(string)), sounds: optional(list(list(string, { min: 2 }))) })),
 })
+
+/** The Unit at this place in the path is Unit 0 (Pinyin & tones): its tone Lessons have no Scene. */
+const UNIT_0_ORDER = 0
 
 interface CourseFile {
   stages: { stage: StageNumber; title: string; budget: { words: number; phrases: number } }[]
@@ -91,6 +96,7 @@ interface LessonFile {
   newItems: string[]
   sentences?: Lesson['sentences']
   pinned?: Lesson['pinned']
+  drills?: Partial<Lesson['drills']>
 }
 
 function pinyinError(hanzi: string, pinyin: string, cedict: Dictionary): string | undefined {
@@ -184,7 +190,23 @@ export function validateCourse(raw: RawCourse, dicts: Dictionaries): ValidationR
       newItems: data.newItems,
       sentences: data.sentences ?? [],
       pinned: data.pinned ?? [],
+      drills: { tones: data.drills?.tones ?? [], sounds: data.drills?.sounds ?? [] },
     }
+
+    if (lesson.scene.length === 0 && unit && unit.order !== UNIT_0_ORDER) {
+      errors.push({ file, at: 'scene', message: 'a Lesson needs a Scene (only Unit 0 tone Lessons go without)' })
+    }
+    const checkSyllable = (key: string, at: string) => {
+      if (!drillSyllable(key)) errors.push({ file, at, message: `"${key}" is not a Pinyin syllable with a tone digit 1–4 (ma3, nü3)` })
+    }
+    lesson.drills.tones.forEach((key, i) => checkSyllable(key, `drills.tones[${i}]`))
+    lesson.drills.sounds.forEach((set, i) => {
+      const syllable = uniqueness(errors, 'syllable in this set')
+      set.forEach((key, j) => {
+        checkSyllable(key, `drills.sounds[${i}][${j}]`)
+        syllable(key, file, `drills.sounds[${i}][${j}]`)
+      })
+    })
 
     lesson.scene.forEach((line, i) => {
       const pinyin = pinyinError(line.hanzi, line.pinyin, dicts.cedict)

@@ -46,6 +46,17 @@ export interface PinnedExercise {
   items: string[]
 }
 
+/**
+ * Authored drills on syllables heard alone, for Unit 0 tone Lessons. A syllable is written
+ * as toneless Pinyin with a tone digit 1–4 (`ma3`, `nü3`).
+ */
+export interface Drills {
+  /** One tone drill each: hear the syllable, pick its tone. */
+  tones: string[]
+  /** Sets of similar syllables (zhi1, chi1, shi1): hear one of them, pick which. */
+  sounds: string[][]
+}
+
 export interface Lesson {
   id: string
   unit: string
@@ -57,6 +68,8 @@ export interface Lesson {
   newItems: string[]
   sentences: TileSentence[]
   pinned: PinnedExercise[]
+  /** Empty except in Unit 0 tone Lessons. */
+  drills: Drills
 }
 
 export interface Unit {

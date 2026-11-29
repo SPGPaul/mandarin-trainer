@@ -28,6 +28,7 @@ function lesson(overrides: Partial<Lesson> = {}): Lesson {
     newItems: [],
     sentences: [],
     pinned: [],
+    drills: { tones: [], sounds: [] },
     ...overrides,
   }
 }
@@ -99,6 +100,17 @@ describe('planAudio', () => {
     const { manifest } = planAudio(course())
 
     expect(Object.keys(manifest.syllables).sort()).toEqual(['bu4', 'cha2', 'la4', 'wo3', 'yao4'])
+  })
+
+  it("gives every syllable of a tone Lesson's drills a clip alone, forced to its tone through Pinyin, shared with Items", () => {
+    const drills = { tones: ['ma3', 'cha2'], sounds: [['zhi1', 'chi1', 'shi1'], ['nü3', 'nu3']] }
+    const { clips, manifest } = planAudio(course([lesson({ drills })]))
+
+    const syllable = (key: string) => clips.find((c) => c.file === manifest.syllables[key])
+    expect(syllable('ma3')).toMatchObject({ text: 'mǎ', segments: [{ text: 'mǎ', pinyin: 'ma3' }] })
+    expect(syllable('nü3')).toMatchObject({ text: 'nǚ', segments: [{ text: 'nǚ', pinyin: 'nü3' }] })
+    for (const key of ['zhi1', 'chi1', 'shi1', 'nu3']) expect(syllable(key)).toBeDefined()
+    expect(clips.filter((c) => c.text === 'chá')).toHaveLength(1)
   })
 
   it('gives no drill clip to a neutral-tone syllable, and one clip to a syllable shared by Items', () => {

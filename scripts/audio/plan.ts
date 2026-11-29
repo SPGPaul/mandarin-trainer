@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import type { Course, Item } from '../../src/content/types.ts'
-import { drillSyllables } from '../../src/lesson/pinyin.ts'
+import { drillSyllable, drillSyllables, type DrillSyllable } from '../../src/lesson/pinyin.ts'
 
 /**
  * A piece of a clip: Hanzi for Kokoro to read, phonemes it speaks as given, or one Pinyin
@@ -87,17 +87,23 @@ export function planAudio(course: Course): AudioPlan {
     return c.file
   }
 
+  const addSyllable = (syllable: DrillSyllable) => {
+    manifest.syllables[syllable.key] ??= add(syllable.pinyin, [{ text: syllable.pinyin, pinyin: syllable.key }])
+  }
+
   const items = Object.values(course.items)
   const overrides = items.filter((item) => item.phonemes)
   for (const item of items) {
     manifest.items[item.id] = add(item.hanzi, [itemSegment(item)])
-    for (const syllable of drillSyllables(item)) {
-      manifest.syllables[syllable.key] ??= add(syllable.pinyin, [{ text: syllable.pinyin, pinyin: syllable.key }])
-    }
+    drillSyllables(item).forEach(addSyllable)
   }
 
   const lessons = course.stages.flatMap((s) => s.units.flatMap((u) => u.lessons))
   for (const lesson of lessons) {
+    for (const key of [...lesson.drills.tones, ...lesson.drills.sounds.flat()]) {
+      const syllable = drillSyllable(key)
+      if (syllable) addSyllable(syllable)
+    }
     if (lesson.scene.length > 0) {
       manifest.lines[lesson.id] = lesson.scene.map((line) => add(line.hanzi, segmentText(line.hanzi, overrides)))
     }

@@ -32,4 +32,21 @@ describe('the committed audio/', () => {
     expect(drill('la4')).toEqual([{ text: 'là', pinyin: 'la4' }])
     expect(plan.manifest.syllables.bu2).toBeUndefined()
   })
+
+  it('speaks every Unit 0 drill syllable alone, forced to its tone through Pinyin', () => {
+    const unit0 = course.stages[0].units.find((u) => u.id === 'pinyin')!
+    const keys = unit0.lessons.flatMap((l) => [...l.drills.tones, ...l.drills.sounds.flat()])
+
+    expect(keys.length).toBeGreaterThan(30)
+    for (const key of keys) {
+      const segments = plan.clips.find((c) => c.file === plan.manifest.syllables[key])?.segments
+      expect(segments, key).toEqual([{ text: expect.any(String), pinyin: key }])
+    }
+  })
+
+  it('speaks the Unit 0 sandhi Items from forced phonemes, with the natural rising first syllable', () => {
+    const segments = (id: string) => plan.clips.find((c) => c.file === plan.manifest.items[id])?.segments
+    expect(segments('keyi')).toEqual([{ text: '可以', phonemes: 'kʰɤ↗i↓' }])
+    expect(segments('xishoujian')).toEqual([{ text: '洗手间', phonemes: 'ɕi↗ʂou↓ʨjɛ→n' }])
+  })
 })

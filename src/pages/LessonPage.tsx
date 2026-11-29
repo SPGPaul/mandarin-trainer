@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { course } from '../content/index.ts'
 import type { Course, Lesson } from '../content/types.ts'
-import { answer, current, next, progress, result, startLesson, type Answer, type LessonRun, type Step } from '../lesson/engine.ts'
+import { answer, current, next, progress, result, sandhiItem, startLesson, type Answer, type LessonRun, type Step } from '../lesson/engine.ts'
 import { useProgress, type SaveStatus } from '../progress/ProgressContext.tsx'
 import { EndScreen } from './lesson/EndScreen.tsx'
 import { ExerciseView, RolePlayView } from './lesson/ExerciseView.tsx'
+import { SandhiHint } from './lesson/SandhiHint.tsx'
+import { markSandhiHintSeen, sandhiHintSeen } from './lesson/sandhiHintSeen.ts'
 import { Scene } from './lesson/Scene.tsx'
 
 const allLessons = (c: Course) => c.stages.flatMap((s) => s.units.flatMap((u) => u.lessons))
@@ -36,7 +38,9 @@ function solution(step: Step, lesson: Lesson): string {
     case 'listen':
       return `${item(e.item).hanzi} (${item(e.item).pinyin}) = ${item(e.item).german}`
     case 'tone':
-      return `${e.syllable.hanzi} = ${e.syllable.pinyin}`
+      return e.syllable.hanzi ? `${e.syllable.hanzi} = ${e.syllable.pinyin}` : e.syllable.pinyin
+    case 'sound':
+      return e.syllable.pinyin
     case 'tiles-zh':
       return e.answer.map((id) => item(id).hanzi).join('')
     case 'tiles-de':
@@ -68,8 +72,12 @@ function PlayLesson({ lesson }: { lesson: Lesson }) {
     setFinished({ result: final, save: 'saving' })
     finishLesson(lesson.id, final, redo).saved.then(() => setFinished((f) => f && { ...f, save: 'saved' }))
   }, [step.type, run, lesson.id, saved.completedLessons, finishLesson])
+  // The one-time third-tone sandhi hint, on the first step where two third tones meet.
+  const sandhi = sandhiItem(course, lesson, step)
+  const hint = sandhi !== undefined && !sandhiHintSeen() ? course.items[sandhi] : undefined
 
   const advance = () => {
+    if (hint) markSandhiHintSeen()
     setRun(next(run))
     setGiven(undefined)
     setFeedback(undefined)
@@ -105,6 +113,7 @@ function PlayLesson({ lesson }: { lesson: Lesson }) {
 
       {/* A new key per step resets the views' own selection state. */}
       <div key={`${run.index}/${run.steps.length}`}>
+        {hint && <SandhiHint item={hint} />}
         {step.type === 'scene' && <Scene course={course} lesson={lesson} />}
         {step.type === 'exercise' && (
           <>

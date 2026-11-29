@@ -71,12 +71,14 @@ function Listen({ exercise, course, onChange, locked }: ViewProps<Extract<Exerci
   )
 }
 
-function ToneDrill({ exercise, onChange, locked }: ViewProps<Extract<Exercise, { kind: 'tone' }>>) {
+/** Hear one syllable alone and pick its spelling: by tone (Welcher Ton?) or among similar sounds. */
+function SyllableDrill({ exercise, onChange, locked }: ViewProps<Extract<Exercise, { kind: 'tone' | 'sound' }>>) {
   const audio = useAudio()
+  const tone = exercise.kind === 'tone'
   return (
     <>
-      <h2 className="text-xl font-bold">Welcher Ton?</h2>
-      <p className="text-sm text-mute">Eine Silbe allein, im Grundton.</p>
+      <h2 className="text-xl font-bold">{tone ? 'Welcher Ton?' : 'Welche Silbe hörst du?'}</h2>
+      <p className="text-sm text-mute">{tone ? 'Eine Silbe allein, im Grundton.' : 'Achte auf den Anlaut.'}</p>
       <div className="my-4">
         <SpeakerButton big onClick={() => audio.syllable(exercise.syllable.key)} />
       </div>
@@ -248,7 +250,8 @@ export function ExerciseView(props: ViewProps<Exercise>) {
     case 'listen':
       return <Listen {...props} exercise={exercise} />
     case 'tone':
-      return <ToneDrill {...props} exercise={exercise} />
+    case 'sound':
+      return <SyllableDrill {...props} exercise={exercise} />
     case 'tiles-zh':
       return <TilesZh {...props} exercise={exercise} />
     case 'tiles-de':

@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import manifest from '../../audio/manifest.json'
 import { App } from '../App.tsx'
 import type { AudioPlayer } from '../audio/player.ts'
@@ -16,18 +16,21 @@ function fakePlayer() {
   return { played, player }
 }
 
-async function openLesson() {
+async function openLesson(lessonId = LESSON) {
   const backend = createFakeBackend([{ username: 'paul', password: 'pw', displayName: 'Paul' }])
   await backend.signIn('paul', 'pw')
   const audio = fakePlayer()
-  render(
-    <MemoryRouter initialEntries={[`/lesson/${LESSON}`]}>
+  const view = render(
+    <MemoryRouter initialEntries={[`/lesson/${lessonId}`]}>
       <App backend={backend} audio={audio.player} />
     </MemoryRouter>,
   )
-  await screen.findByRole('heading', { name: 'Im Restaurant bestellen' })
-  return { user: userEvent.setup(), played: audio.played }
+  if (lessonId === LESSON) await screen.findByRole('heading', { name: 'Im Restaurant bestellen' })
+  else await screen.findByRole('progressbar')
+  return { user: userEvent.setup(), played: audio.played, unmount: view.unmount }
 }
+
+beforeEach(() => localStorage.clear())
 
 describe('playing a Lesson', () => {
   it('opens with the Scene: tapping a line plays it and reveals its German', async () => {
@@ -85,6 +88,62 @@ describe('playing a Lesson', () => {
     const { user } = await openLesson()
     await user.click(screen.getByRole('link', { name: 'Lektion beenden' }))
     expect(await screen.findByRole('heading', { name: 'Lernen' })).toBeInTheDocument()
+  })
+})
+
+describe('a Unit 0 tone Lesson', () => {
+  it('has no Scene: tone and sound drills on syllables heard alone, in their own clips, to the end screen', async () => {
+    const { user, played } = await openLesson('pinyin-2')
+    expect(screen.queryByRole('button', { name: 'Jetzt üben' })).not.toBeInTheDocument()
+
+    const seen = new Set<string>()
+    for (let guard = 0; guard < 40 && !screen.queryByRole('heading', { name: 'Lektion geschafft!' }); guard++) {
+      const heading = screen.getByRole('heading', { level: 2 }).textContent!
+      seen.add(heading)
+      await user.click(screen.getByRole('button', { name: 'Anhören' }))
+      expect(Object.values(manifest.syllables)).toContain(played.at(-1))
+      await answerSomehow(user, heading)
+      await user.click(screen.getByRole('button', { name: 'Prüfen' }))
+      expect(screen.getByRole('status')).toHaveTextContent(/Richtig!|Nicht ganz\./)
+      await user.click(screen.getByRole('button', { name: 'Weiter' }))
+    }
+
+    expect(seen).toEqual(new Set(['Welcher Ton?', 'Welche Silbe hörst du?']))
+    expect(screen.getByText(/^\+1[05] XP$/)).toBeInTheDocument()
+    // No Item was practised, so there is nothing to grade.
+    expect(screen.queryByRole('list', { name: 'Bewertung pro Wort' })).not.toBeInTheDocument()
+  }, 30_000)
+})
+
+describe('the third-tone sandhi hint', () => {
+  const HINT = { name: 'Zwei dritte Töne' }
+
+  it('shows once, the first time two third tones meet, and never again', async () => {
+    const { user, unmount } = await openLesson('pinyin-4')
+
+    let shown = 0
+    for (let guard = 0; guard < 40 && !screen.queryByRole('heading', { name: 'Lektion geschafft!' }); guard++) {
+      const hint = screen.queryByRole('note', HINT)
+      if (hint) {
+        shown++
+        expect(hint).toHaveTextContent(/可以|洗手间/)
+        expect(hint).toHaveTextContent(/zweiter Ton/)
+      }
+      await answerSomehow(user, screen.getByRole('heading', { level: 2 }).textContent!)
+      await user.click(screen.getByRole('button', { name: 'Prüfen' }))
+      await user.click(screen.getByRole('button', { name: 'Weiter' }))
+    }
+    expect(shown).toBe(1)
+    unmount()
+
+    // 你好 in Unit 1's first Scene: already explained.
+    await openLesson('hello-1')
+    expect(screen.queryByRole('note', HINT)).not.toBeInTheDocument()
+  }, 30_000)
+
+  it('shows in the Scene where it first comes up (你好)', async () => {
+    await openLesson('hello-1')
+    expect(screen.getByRole('note', HINT)).toHaveTextContent('你好')
   })
 })
 

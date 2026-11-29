@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Course, Item, Lesson } from '../content/types.ts'
-import { answer, current, next, progress, result, startLesson, type Answer, type Exercise, type LessonRun, type Step } from './engine.ts'
+import { answer, current, next, progress, result, sandhiItem, startLesson, type Answer, type Exercise, type LessonRun, type Step } from './engine.ts'
 
 // A copy of the Unit 4 sample Lesson, so content edits don't move these tests.
 const ITEMS: Item[] = [
@@ -45,12 +45,33 @@ const LESSON: Lesson = {
     { id: 'not-spicy-thanks', items: ['bula', 'xiexie'], german: 'Nicht scharf, danke.' },
   ],
   pinned: [],
+  drills: { tones: [], sounds: [] },
+}
+
+// A Unit 0 tone Lesson: no Scene, built around syllables heard alone.
+const TONE_LESSON: Lesson = {
+  id: 'pinyin-1',
+  unit: 'pinyin',
+  stage: 1,
+  order: 1,
+  title: 'Die vier Töne',
+  scene: [],
+  newItems: [],
+  sentences: [],
+  pinned: [],
+  drills: {
+    tones: ['ma1', 'ma2', 'ma3', 'ma4', 'nü3', 'lü4'],
+    sounds: [
+      ['zhi1', 'chi1', 'shi1'],
+      ['ji1', 'qi1', 'xi1'],
+    ],
+  },
 }
 
 function course(lesson: Lesson = LESSON): Course {
   return {
     items: Object.fromEntries(ITEMS.map((item) => [item.id, item])),
-    stages: [{ stage: 1, title: 'Survival', units: [{ id: 'food-drink', stage: 1, order: 4, title: 'Essen', lessons: [lesson] }] }],
+    stages: [{ stage: 1, title: 'Survival', units: [{ id: lesson.unit, stage: 1, order: 4, title: 'Essen', lessons: [lesson] }] }],
   }
 }
 
@@ -82,6 +103,7 @@ function rightAnswer(step: Step): Answer {
     case 'listen':
       return { choice: e.item }
     case 'tone':
+    case 'sound':
       return { choice: e.syllable.pinyin }
     case 'tiles-zh':
     case 'tiles-de':
@@ -99,6 +121,7 @@ function wrongAnswer(step: Step): Answer {
     case 'listen':
       return { choice: e.options.find((o) => o !== e.item)! }
     case 'tone':
+    case 'sound':
       return { choice: e.options.find((o) => o !== e.syllable.pinyin)! }
     case 'tiles-zh':
     case 'tiles-de':
@@ -315,6 +338,80 @@ describe('generated Exercises', () => {
     const all = steps(start({}, lesson))
     expect(all[0].type).toBe('exercise')
     expect(all.some((s) => s.type === 'role-play')).toBe(false)
+  })
+})
+
+describe('a tone Lesson (Unit 0)', () => {
+  const run = () => start({}, TONE_LESSON)
+
+  it('is only Exercises: no Scene and no Role-play', () => {
+    const all = steps(run())
+    expect(all.length).toBeGreaterThan(0)
+    expect(all.every((s) => s.type === 'exercise')).toBe(true)
+  })
+
+  it('drills the tone of every authored syllable, heard alone, against its four toned spellings', () => {
+    const tones = exercisesOf(run(), 'tone')
+
+    expect(tones.map((e) => e.syllable.key).sort()).toEqual(['lü4', 'ma1', 'ma2', 'ma3', 'ma4', 'nü3'])
+    const nü = tones.find((e) => e.syllable.key === 'nü3')!
+    expect(nü.syllable).toMatchObject({ pinyin: 'nǚ', tone: 3 })
+    expect(nü.options).toEqual(['nǖ', 'nǘ', 'nǚ', 'nǜ'])
+    expect(nü.items).toEqual([])
+  })
+
+  it('asks which of a set of similar syllables is heard, once per set, playing any one of them', () => {
+    const sounds = exercisesOf(run(), 'sound')
+
+    expect(sounds).toHaveLength(2)
+    expect(sounds.map((e) => [...e.options].sort())).toEqual(
+      expect.arrayContaining([
+        ['chī', 'shī', 'zhī'],
+        ['jī', 'qī', 'xī'],
+      ]),
+    )
+    for (const e of sounds) {
+      expect(e.options).toContain(e.syllable.pinyin)
+      expect(e.items).toEqual([])
+    }
+    const heard = new Set(
+      [1, 2, 3, 4, 5, 6, 7, 8].flatMap((seed) => exercisesOf(start({ random: seeded(seed) }, TONE_LESSON), 'sound')).map((e) => e.syllable.key),
+    )
+    expect(heard.size).toBeGreaterThan(2)
+  })
+
+  it('takes the spelling of the heard syllable as the right answer to a sound drill', () => {
+    let r = run()
+    while (current(r).type !== 'done' && !isKind('sound')(current(r))) r = next(r)
+    const e = (current(r) as Extract<Step, { type: 'exercise' }>).exercise as Extract<Exercise, { kind: 'sound' }>
+
+    expect(answer(r, { choice: e.syllable.pinyin }, { ms: 1000 }).correct).toBe(true)
+    expect(answer(r, { choice: e.options.find((o) => o !== e.syllable.pinyin)! }, { ms: 1000 }).correct).toBe(false)
+  })
+
+  it('earns XP for a clean finish, with no Item to grade', () => {
+    expect(result(play(run()).run)).toEqual({ grades: {}, mistakes: 0, xp: 15 })
+  })
+})
+
+describe('the third-tone sandhi hint', () => {
+  const keyi: Item = { id: 'keyi', hanzi: '可以', pinyin: 'kěyǐ', german: 'darf ich?', kind: 'word', level: 2, source: 'handedict' }
+  const withKeyi = (lesson: Lesson): Course => ({ ...course(lesson), items: { ...course(lesson).items, keyi } })
+  const exercise = (items: string[]): Step => ({ type: 'exercise', exercise: { kind: 'match', items }, retry: false })
+
+  it('names the Item of a step where two third tones meet: 可以 kěyǐ, 你好 nǐ hǎo', () => {
+    expect(sandhiItem(withKeyi(LESSON), LESSON, exercise(['shui', 'keyi']))).toBe('keyi')
+    expect(sandhiItem(course(), LESSON, exercise(['nihao']))).toBe('nihao')
+  })
+
+  it('names none where no two third tones meet: 水 shuǐ, 买单 mǎidān, 我要 wǒ yào', () => {
+    expect(sandhiItem(course(), LESSON, exercise(['shui', 'maidan', 'woyao']))).toBeUndefined()
+    expect(sandhiItem(course(), LESSON, { type: 'scene' })).toBeUndefined()
+  })
+
+  it('looks at the Items highlighted in the Scene for the Scene step', () => {
+    const lesson: Lesson = { ...LESSON, scene: [...LESSON.scene, line('Du', '可以吗？', 'kěyǐ ma?', 'Darf ich?', ['keyi'])] }
+    expect(sandhiItem(withKeyi(lesson), lesson, { type: 'scene' })).toBe('keyi')
   })
 })
 

@@ -166,7 +166,14 @@ describe('validateCourse', () => {
     function secondLesson(raw: RawCourse, data: Record<string, unknown>) {
       raw.lessons.push({
         file: 'units/food-drink/lesson-02.yaml',
-        data: { id: 'food-drink-2', unit: 'food-drink', order: 2, newItems: [], ...data },
+        data: {
+          id: 'food-drink-2',
+          unit: 'food-drink',
+          order: 2,
+          scene: [{ speaker: 'Du', learner: true, hanzi: '水？', pinyin: 'shuǐ?', german: 'Wasser?' }],
+          newItems: [],
+          ...data,
+        },
       })
     }
 
@@ -220,6 +227,49 @@ describe('validateCourse', () => {
       ;(raw.course as any).stages[0].budget = { words: 2, phrases: 1 }
 
       expect(validateCourse(raw, dictionaries()).errors).toEqual([])
+    })
+  })
+
+  describe('Unit 0 tone Lessons', () => {
+    const TONES = 'units/pinyin/lesson-01.yaml'
+    function withToneLesson(lesson: Record<string, unknown> = {}): RawCourse {
+      const raw = goodCourse()
+      ;(raw.course as any).units.unshift({ id: 'pinyin', stage: 1, order: 0, title: 'Pinyin & Töne' })
+      raw.lessons.push({
+        file: TONES,
+        data: { id: 'pinyin-1', unit: 'pinyin', order: 1, newItems: [], drills: { tones: ['ma1', 'nü3'], sounds: [['zhi1', 'chi1', 'shi1']] }, ...lesson },
+      })
+      return raw
+    }
+
+    it('accepts a Lesson without a Scene in Unit 0 (order 0), with its drills', () => {
+      const result = validateCourse(withToneLesson(), dictionaries())
+
+      expect(result.errors).toEqual([])
+      const lesson = result.course!.stages[0].units.find((u) => u.id === 'pinyin')!.lessons[0]
+      expect(lesson).toMatchObject({ scene: [], drills: { tones: ['ma1', 'nü3'], sounds: [['zhi1', 'chi1', 'shi1']] } })
+      expect(result.course!.stages[0].units[1].lessons[0].drills).toEqual({ tones: [], sounds: [] })
+    })
+
+    it('rejects a Lesson without a Scene outside Unit 0', () => {
+      const raw = goodCourse()
+      delete (raw.lessons[0].data as any).scene
+
+      expect(validateCourse(raw, dictionaries()).errors).toEqual([
+        { file: 'units/food-drink/lesson-01.yaml', at: 'scene', message: expect.stringContaining('needs a Scene') },
+      ])
+    })
+
+    it.each<[string, Record<string, unknown>, string, string]>([
+      ['a tone drill that is no Pinyin syllable', { tones: ['ma1', 'mx2'], sounds: [] }, 'drills.tones[1]', 'not a Pinyin syllable'],
+      ['a tone drill without a tone 1–4', { tones: ['ma5'], sounds: [] }, 'drills.tones[0]', 'not a Pinyin syllable'],
+      ['a sound drill that is no Pinyin syllable', { tones: [], sounds: [['zhi1', 'chy1']] }, 'drills.sounds[0][1]', 'not a Pinyin syllable'],
+      ['a sound set of one syllable', { tones: [], sounds: [['zhi1']] }, 'drills.sounds[0]', 'at least 2'],
+      ['a sound set with a syllable twice', { tones: [], sounds: [['zhi1', 'zhi1']] }, 'drills.sounds[0][1]', 'duplicate'],
+    ])('rejects %s', (_, drills, at, message) => {
+      expect(validateCourse(withToneLesson({ drills }), dictionaries()).errors).toEqual([
+        { file: TONES, at, message: expect.stringContaining(message) },
+      ])
     })
   })
 

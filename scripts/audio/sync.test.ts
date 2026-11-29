@@ -14,7 +14,7 @@ const ITEMS: Item[] = [
 
 function course(items: Item[] = ITEMS): Course {
   const scene = [{ speaker: 'Du', learner: true, hanzi: '不辣，谢谢。', pinyin: 'bú là, xièxie.', german: 'Nicht scharf, danke.', items: ['bula'] }]
-  const lesson = { id: 'food-drink-1', unit: 'food-drink', stage: 1 as const, order: 1, scene, newItems: [], sentences: [], pinned: [] }
+  const lesson = { id: 'food-drink-1', unit: 'food-drink', stage: 1 as const, order: 1, scene, newItems: [], sentences: [], pinned: [], drills: { tones: [], sounds: [] } }
   return {
     items: Object.fromEntries(items.map((item) => [item.id, item])),
     stages: [{ stage: 1, title: 'Survival', units: [{ id: 'food-drink', stage: 1, order: 4, title: 'Essen', lessons: [lesson] }] }],

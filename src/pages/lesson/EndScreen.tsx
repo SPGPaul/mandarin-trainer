@@ -24,23 +24,26 @@ export function EndScreen({ course, result, save }: { course: Course; result: Le
       <p role="status" aria-live="polite" className="mt-2 text-sm text-mute">
         {save === 'saved' ? 'Gespeichert ✓' : 'Wird gespeichert …'}
       </p>
-      <section className="mt-3 rounded-2xl border border-line bg-card p-4">
-        <h2 className="font-bold">So lief es</h2>
-        <ul aria-label="Bewertung pro Wort" className="mt-2 divide-y divide-line">
-          {Object.entries(result.grades).map(([id, grade]) => (
-            <li key={id} className="flex items-center justify-between gap-3 py-2">
-              <span className="text-2xl">
-                <ItemRuby item={course.items[id]} />
-              </span>
-              <span className="flex-1 text-sm text-mute">{course.items[id].german}</span>
-              <span className={`font-bold ${GRADE[grade].className}`} title={GRADE[grade].note}>
-                {GRADE[grade].label}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-2 text-xs text-mute">Nochmal = Fehler · Schwer = Hilfe genutzt oder langsam · Gut = sauber</p>
-      </section>
+      {/* A Unit 0 tone Lesson drills syllables only: no Item to grade. */}
+      {Object.keys(result.grades).length > 0 && (
+        <section className="mt-3 rounded-2xl border border-line bg-card p-4">
+          <h2 className="font-bold">So lief es</h2>
+          <ul aria-label="Bewertung pro Wort" className="mt-2 divide-y divide-line">
+            {Object.entries(result.grades).map(([id, grade]) => (
+              <li key={id} className="flex items-center justify-between gap-3 py-2">
+                <span className="text-2xl">
+                  <ItemRuby item={course.items[id]} />
+                </span>
+                <span className="flex-1 text-sm text-mute">{course.items[id].german}</span>
+                <span className={`font-bold ${GRADE[grade].className}`} title={GRADE[grade].note}>
+                  {GRADE[grade].label}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs text-mute">Nochmal = Fehler · Schwer = Hilfe genutzt oder langsam · Gut = sauber</p>
+        </section>
+      )}
       <Link to="/" className="mt-4 block rounded-2xl bg-accent p-3.5 text-center font-bold text-on-accent">
         Fertig
       </Link>

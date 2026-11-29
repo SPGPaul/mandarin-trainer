@@ -1,13 +1,18 @@
 // The Lesson engine: pure and UI-independent. It turns a Lesson into its steps
 // (Scene → Exercises → missed Exercises once → Role-play), takes answers, and grades the session.
 import type { Course, Item, Lesson, PinnedExercise, SceneLine } from '../content/types.ts'
-import { drillSyllables, markTone, type DrillSyllable, type Tone } from './pinyin.ts'
+import { drillSyllable, drillSyllables, markTone, thirdTonesMeet, type DrillSyllable, type Tone } from './pinyin.ts'
 
 export type Exercise =
   /** Hear an Item, pick its German. `options` are Item ids. */
   | { kind: 'listen'; item: string; options: string[]; items: string[] }
-  /** Hear one syllable of an Item alone, pick its base tone. `options` are the four toned spellings. */
-  | { kind: 'tone'; item: string; syllable: DrillSyllable; options: string[]; items: string[] }
+  /**
+   * Hear one syllable alone, pick its base tone. `options` are the four toned spellings.
+   * The syllable is from an Item, or authored in a Unit 0 tone Lesson (no `item`).
+   */
+  | { kind: 'tone'; item?: string; syllable: DrillSyllable; options: string[]; items: string[] }
+  /** Hear one of a set of similar syllables (zhī, chī, shī) alone, pick which. `options` are their toned spellings. */
+  | { kind: 'sound'; syllable: DrillSyllable; options: string[]; items: string[] }
   /** Given the German, build the Chinese from Item tiles. `answer` and `bank` are Item ids. */
   | { kind: 'tiles-zh'; sentence: string; german: string; answer: string[]; bank: string[]; items: string[] }
   /** Given the Chinese (audio and text), build the German from word tiles. */
@@ -97,10 +102,13 @@ function listen(item: Item, lesson: Lesson, course: Course, random: () => number
   return { kind: 'listen', item: item.id, options, items: [item.id] }
 }
 
-function tone(item: Item, syllable: DrillSyllable): Exercise {
+/** A tone drill on one syllable of an Item, or on an authored syllable of its own (no Item). */
+function tone(item: Item | undefined, syllable: DrillSyllable): Exercise {
   const letters = syllable.key.slice(0, -1)
   const options = ([1, 2, 3, 4] as Tone[]).map((t) => markTone(letters, t))
-  return { kind: 'tone', item: item.id, syllable, options, items: [item.id] }
+  return item
+    ? { kind: 'tone', item: item.id, syllable, options, items: [item.id] }
+    : { kind: 'tone', syllable, options, items: [] }
 }
 
 function tilesZh(sentence: Lesson['sentences'][number], lesson: Lesson, random: () => number): Exercise {
@@ -161,7 +169,20 @@ function practice(lesson: Lesson, course: Course, random: () => number): Exercis
     random,
   ).slice(0, TONE_DRILLS)
   const tiles = lesson.sentences.map((s, i) => (i % 2 === 0 ? tilesZh(s, lesson, random) : tilesDe(s, lesson, random)))
-  const queues = [listens, tones, tiles]
+  const toneDrills = shuffle(
+    lesson.drills.tones.flatMap((key) => {
+      const syllable = drillSyllable(key)
+      return syllable ? [tone(undefined, syllable)] : []
+    }),
+    random,
+  )
+  const soundDrills = lesson.drills.sounds.flatMap((set): Exercise[] => {
+    const syllables = set.flatMap((key) => drillSyllable(key) ?? [])
+    if (syllables.length < 2) return []
+    const heard = syllables[Math.floor(random() * syllables.length)]
+    return [{ kind: 'sound', syllable: heard, options: shuffle(syllables.map((s) => s.pinyin), random), items: [] }]
+  })
+  const queues = [listens, tones, tiles, toneDrills, soundDrills]
   const mixed: Exercise[] = []
   while (queues.some((q) => q.length > 0)) for (const q of queues) if (q.length > 0) mixed.push(q.shift()!)
   const matchItems = shuffle(lesson.newItems, random).slice(0, MATCH_PAIRS)
@@ -231,6 +252,7 @@ function isCorrect(step: Step, given: Answer): boolean {
     case 'listen':
       return 'choice' in given && given.choice === e.item
     case 'tone':
+    case 'sound':
       return 'choice' in given && given.choice === e.syllable.pinyin
     case 'tiles-zh':
     case 'tiles-de':
@@ -289,6 +311,15 @@ export function result(run: LessonRun): LessonResult {
 
 const RANK: Record<Grade, number> = { again: 0, hard: 1, good: 2 }
 const worse = (a: Grade | undefined, b: Grade): Grade => (a !== undefined && RANK[a] < RANK[b] ? a : b)
+
+/**
+ * The first Item of a step in which two third tones meet (你好), for the one-time hint that
+ * the audio differs from the Pinyin. For the Scene step, its highlighted Items count.
+ */
+export function sandhiItem(course: Course, lesson: Lesson, step: Step): string | undefined {
+  const ids = step.type === 'scene' ? lesson.scene.flatMap((l) => l.items) : stepItems(step)
+  return ids.find((id) => course.items[id] && thirdTonesMeet(course.items[id]))
+}
 
 /** How far through the Lesson the Learner is, 0 to 1. */
 export function progress(run: LessonRun): number {
